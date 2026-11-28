@@ -18,9 +18,13 @@ Status: founding guardrails, 28 November 2026. This document consolidates founde
 | C10 | Sustainable low-cost marketplace, open interfaces and auditable decisions | Unapproved spending, misleading free-cost promises, unnecessary centralisation |
 | C11 | Exact wordmark and sharing prefix: ılIıı Bandwidth and ılIıı Artist Name | ASCII substitution, old paired-@ branding, unrelated projects |
 
+| C12 | Public platform is monochrome; signed-up users choose their own colour scheme | Imposed corporate palette, profiling from theme choices |
+| C13 | Artists control and directly host their own complete websites; central footprint is minimal | Centrally controlled artist layouts, mandatory platform runtime, relaying artist pages |
+| C14 | Equal creator votes and AI-assisted deliberation govern discovery | Company, donor or AI control of algorithm policy, weighted votes, autonomous deployment |
+
 ## Product decision test
 For every feature, ask: Does it make creators more independent? Does it give new talent meaningful opportunities? Does it protect listener choice? Does it lower barriers? Does it create genuine connection? Does it make costs and rights understandable? Could someone leave without losing their work? What happens to the least resourced participant?
 If a feature undermines a commitment, stop and raise the conflict. Do not disguise a business-model change as a technical refactor.
 
 ## Authority and change control
-Founder decisions outrank proposed designs, default conventions and AI-generated suggestions. Changes to the constitution, brand, recommendation objectives, financial model, age policy, rights policy or production deployment require explicit founder approval. Record approved changes with rationale and date in DECISIONS.md; preserve history. Technical teams may make reversible implementation choices within scope, documenting trade-offs. No claim of actual legal company formation, trademark registration, charitable status or licensed music distribution.
+Founder decisions outrank proposed designs, default conventions and AI-generated suggestions. During prototype, changes to the constitution, brand, recommendation objectives, financial model, age policy, rights policy or production deployment require explicit founder approval. The intended long-term authority for routine discovery policy is the equal-vote creator community, not the founder, operator or AI; the governance charter and transition require approval. See GOVERNANCE.md and PERSONALISATION.md. Record approved changes with rationale and date in DECISIONS.md; preserve history. Technical teams may make reversible implementation choices within scope, documenting trade-offs. No claim of actual legal company formation, trademark registration, charitable status or licensed music distribution.
