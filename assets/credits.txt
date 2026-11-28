@@ -3,7 +3,7 @@ BANDWIDTH PROTOTYPE MEDIA
 Studio photograph by cottonbro studio, “A Band Performing in a Recording Studio”.
 Source: https://www.pexels.com/photo/a-band-performing-in-a-recording-studio-7090872/
 Licence: https://www.pexels.com/license/
-The website uses a resized grayscale derivative. The pictured people illustrate
+The website uses a resized colour image displayed in grayscale for guests. The pictured people illustrate
 a recording studio and are not presented as Bandwidth members.
 
 All three cover images and recordings were originally generated for this demo.

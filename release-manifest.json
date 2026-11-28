@@ -16,14 +16,14 @@
     "artists/soft/track.mp3": "dd1cf890ee8d60414f3846e805e68369e7e10b5d5208530b29a2a40e7e5f7082",
     "assets/app.js": "db45ef7341d7a49e9c085ab656198bbb392af0b3ac5d9c40156776f1b110bbed",
     "assets/catalogue.js": "369bd53da28db1e7c7912c95ad0957064c9564289b75241b67dd29476153d403",
-    "assets/credits.txt": "dafca38cd7fee2646a78e453ae4eb75da46ba76657615074978c9e4405a6f942",
+    "assets/credits.txt": "fe0a2e0c93a6e0a2c4273e5a7cc77d5fa62c9d8ec5888eb1cf1b72e0fb2ecdf3",
     "assets/icons.svg": "72496033b2107ae97145a511ed312fe5e3b468eae2b4206f71d7eb6a7fd571dd",
     "assets/inter-license.txt": "5dd548d31a85f756e01d63e00d7faf1e324103ed3e9102fcbbabf2cc2db6dd39",
     "assets/inter.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
     "assets/mark.svg": "fedab2a84c014a4ce4ab4b8cc8620bccb97e8abb6a83922f1e18dc08312c030b",
     "assets/midnight-site.zip": "882bfd0ed154a3ddfa1f68899112dbb63b69d0a0229ddefb6f70709223c361b0",
-    "assets/site.css": "b4c3a27a5d2cbd017965ff59782458e35b29febc8a653cd9f777a19ee92d510c",
-    "assets/studio.webp": "be2d91586a0fd153e98b0cc392958f0e3b2bdbdb7272c0efd26979ab83c4062a",
+    "assets/site.css": "1322ef6d70a47938fd0db7e37d4557bce0e170b875be2736a7000864beccd460",
+    "assets/studio.webp": "19ed7a8c8a410af622b00049be621c984919d3b4241811048dfc61d549754521",
     "index.html": "8f5638713a85b0b5464d88c8de588890d3149aa1e966182ea96d17664c1e6c96"
   }
 }
