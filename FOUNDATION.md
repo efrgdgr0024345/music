@@ -11,10 +11,14 @@ Music belongs to its creators. Bandwidth exists to give creative people control 
 - Continuous playback should pre-buffer the next song directly from its artist's host, under listener and artist controls.
 - Reduce algorithmic promotion for already popular artists to create opportunities for underexposed talent, analogous to competitive balancing in Australian football. Do not penalise intentional listening, search, purchases or follows.
 - Artists can share stories, beliefs, culture, history, creative process, places played, upcoming events and tickets; disclosure is voluntary.
+- Zero-cost entry for people without money, including young artists using shared or borrowed devices. No mandatory paid cloud account; free-start access must be sustainable and discovery-neutral.
+- Kindness button for short encouragement messages, with voluntary receipt and age-appropriate safety.
+- Enable established artists to help finance emerging artists' promotion and positive development; the specific financial mechanism is not yet approved.
 - Exact brand and sharing convention are documented in BRAND.md.
+- See CONSTITUTION.md and COMMUNITY.md for the consolidated requirements; DECISIONS.md records approved versus proposed directions.
 
 ## Proposed operating model
-Free or nominal starter hosting contribution; transparent usage allowances; voluntary support or optional services to sustain the marketplace. No compulsory commission is the proposed principle, not a final fee schedule. Direct artist payment, free streaming, previews, paid downloads, album purchases, donations, memberships and pay-what-you-want are candidate options. Do not confuse sales proceeds with statutory or contractual royalties.
+A genuinely free starter allowance, with optional contributions or paid additional capacity; transparent usage allowances; voluntary support or optional services to sustain the marketplace. No compulsory commission is the proposed principle, not a final fee schedule. Direct artist payment, free streaming, previews, paid downloads, album purchases, donations, memberships and pay-what-you-want are candidate options. Do not confuse sales proceeds with statutory or contractual royalties.
 
 ## Trade-offs
 Direct delivery limits central bandwidth costs but does not eliminate application hosting, support, moderation, payment, compliance or shared storage costs. Provider outages, configuration mistakes, unexpected bills and migration failure must be handled. Network effects and listener acquisition are major adoption challenges. Exposure is valuable but artists must choose whether to incur delivery costs.
