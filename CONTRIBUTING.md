@@ -1,6 +1,6 @@
 # Working on Bandwidth
 
-Read README.md, CONSTITUTION.md, FOUNDATION.md, ARCHITECTURE.md, DISCOVERY.md, BRAND.md, COMMUNITY.md, ROADMAP.md, SECURITY.md, ACCEPTANCE.md, DECISIONS.md and AGENTS.md.
+Read README.md, CONSTITUTION.md, FOUNDATION.md, ARCHITECTURE.md, DISCOVERY.md, BRAND.md, COMMUNITY.md, ROADMAP.md, SECURITY.md, ACCEPTANCE.md, DECISIONS.md AGENTS.md, PERSONALISATION.md and GOVERNANCE.md.
 
 Use small reviewable branches/PRs. State the problem, affected commitments, proposed solution, alternatives, tests, cost/security/privacy impact, limitations and rollback. Include screenshots for UX changes. Keep meaningful commit history and update relevant documentation. Use synthetic or licensed fixtures and credit upstream code. Public repository is not permission to copy music or use code without applicable licence; licence decision remains open.
 
