@@ -14,10 +14,10 @@ const toast = get("toast");
 const iconUrl = new URL("icons.svg", import.meta.url).href;
 const storagePrefix = "bandwidth.demo.v1.";
 let toastTimer;
+let appearanceRun = 0;
 let queryGenre = "";
 let activeTrack = tracks[0];
 let queue = tracks.slice(0, 2).map((track) => track.id);
-let previewTheme = "original";
 
 function getPreference(key) {
   try {
@@ -224,6 +224,7 @@ function changeTrack(offset, play) {
 
 function drawAppearance() {
   const root = get("palette-options");
+  const selected = document.documentElement.dataset.theme ?? "original";
   const options = palettes.map((name) => {
     const key = name.toLowerCase();
     const button = document.createElement("button");
@@ -231,7 +232,7 @@ function drawAppearance() {
     button.className = "palette-button";
     button.dataset.theme = key;
     button.dataset.action = "pick-theme";
-    button.setAttribute("aria-pressed", String(key === previewTheme));
+    button.setAttribute("aria-pressed", String(key === selected));
     const colours = document.createElement("span");
     colours.className = "palette-colours";
     colours.setAttribute("aria-hidden", "true");
@@ -240,7 +241,7 @@ function drawAppearance() {
     return button;
   });
   root.replaceChildren(...options);
-  get("theme-preview").dataset.theme = previewTheme;
+  get("theme-preview").dataset.theme = selected;
 }
 
 function applyTheme(theme) {
@@ -253,17 +254,56 @@ function applyTheme(theme) {
   }
 }
 
+function selectAppearance(theme, dialog) {
+  const root = document.documentElement;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const selected = root.dataset.theme;
+  const run = ++appearanceRun;
+  const paint = () => {
+    if (run !== appearanceRun) return;
+    applyTheme(theme);
+    setPreference("appearance", theme);
+  };
+  const finish = () => {
+    if (run !== appearanceRun) return;
+    root.classList.remove("palette-transition", "palette-fallback");
+    notify("Your Bandwidth, in your colours.");
+  };
+
+  dialog.close();
+  if (reducedMotion || theme === selected) {
+    paint();
+    finish();
+    return;
+  }
+
+  if (document.startViewTransition && CSS.registerProperty
+      && CSS.supports("mask-image", "radial-gradient(black, transparent)")) {
+    root.classList.add("palette-transition");
+    const transition = document.startViewTransition(paint);
+    transition.ready.catch(() => {});
+    transition.finished.then(finish, finish);
+    return;
+  }
+
+  paint();
+  root.classList.add("palette-fallback");
+  const wave = document.querySelector(".palette-wave");
+  const animation = wave.getAnimations().find((item) => item.animationName === "palette-fallback");
+  if (animation) animation.finished.then(finish, finish);
+  else finish();
+}
+
 function openDialog(id) {
   if (id === "queue") drawQueue();
   if (id === "library") drawLibrary();
-  if (id === "appearance") {
-    previewTheme = document.documentElement.dataset.theme ?? "original";
-    drawAppearance();
-  }
+  if (id === "appearance") drawAppearance();
   get(id).showModal();
 }
 
 function endDemo(button) {
+  appearanceRun += 1;
+  document.documentElement.classList.remove("palette-transition", "palette-fallback");
   applyTheme(null);
   setPreference("appearance", null);
   setPreference("saved", null);
@@ -385,19 +425,7 @@ const actions = {
     drawQueue();
     resetTrackListFocus(get("queue-list"), track, "queue-up");
   },
-  "pick-theme": (button) => {
-    previewTheme = button.dataset.theme;
-    get("theme-preview").dataset.theme = previewTheme;
-    for (const option of get("palette-options").querySelectorAll("button")) {
-      option.setAttribute("aria-pressed", String(option === button));
-    }
-  },
-  "apply-theme": (button) => {
-    applyTheme(previewTheme);
-    setPreference("appearance", previewTheme);
-    button.closest("dialog").close();
-    notify("Personal palette applied.");
-  },
+  "pick-theme": (button) => selectAppearance(button.dataset.theme, button.closest("dialog")),
   "end-demo": endDemo,
   kindness: (_button, track) => {
     get("kindness-target").textContent = track
@@ -442,6 +470,14 @@ get("genres").addEventListener("click", (event) => {
 });
 search.addEventListener("input", drawTracks);
 balance.addEventListener("change", drawTracks);
+
+function auditionPalette(event) {
+  const option = event.target.closest('button[data-action="pick-theme"]');
+  if (option) get("theme-preview").dataset.theme = option.dataset.theme;
+}
+
+get("palette-options").addEventListener("focusin", auditionPalette);
+get("palette-options").addEventListener("pointerover", auditionPalette);
 
 get("kindness-presets").addEventListener("click", (event) => {
   const button = event.target.closest("button");

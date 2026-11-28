@@ -1,6 +1,6 @@
 # Bandwidth listening preview
 
-The preview pairs a monochrome public catalogue with colour palettes chosen in simulated signup. Try the player, queue, genre filters, search, saved music, Kindness, artist dashboard and hosting export, Forward Fund calculator and creator ballot. The artist sites are separately portable examples. They bring their own layout, artwork and audio and do not need the catalogue application to run.
+The preview pairs a monochrome public catalogue with colour palettes chosen in simulated signup. A palette choice sends a water-like ripple across the listening space. With reduced motion, the colours apply immediately. Try the player, queue, genre filters, search, saved music, Kindness, artist dashboard and hosting export, Forward Fund calculator and creator ballot. The artist sites are separately portable examples. They bring their own layout, artwork and audio and do not need the catalogue application to run.
 
 ## First install on EasyAI
 

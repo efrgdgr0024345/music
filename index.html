@@ -184,6 +184,7 @@
       <audio id="audio" preload="none"></audio>
     </div>
   </aside>
+  <div class="palette-wave" aria-hidden="true"></div>
   <div id="toast" class="toast" role="status"></div>
 
   <dialog id="queue" class="dialog" aria-labelledby="queue-title">
@@ -206,7 +207,7 @@
 
   <dialog id="appearance" class="dialog dialog-wide" aria-labelledby="appearance-title">
     <div class="dialog-heading"><h2 id="appearance-title">Make Bandwidth yours.</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close appearance">×</button></div>
-    <p class="muted">Simulated signup. No account is created. Pick a palette to preview your listening space.</p>
+    <p class="muted">Simulated signup. Choose the colours for your listening space.</p>
     <div id="palette-options" class="palette-options" role="group" aria-label="Personal colour palettes"></div>
     <div id="theme-preview" class="theme-preview" data-personalised="true" data-theme="original">
       <span class="wordmark"><span class="mark" aria-hidden="true">ılIıı</span> Bandwidth</span>
@@ -214,7 +215,6 @@
       <div class="theme-preview-row"><span>Discover</span><span>New voices</span><span>Saved music</span></div>
     </div>
     <div class="actions dialog-actions">
-      <button class="button button-light" type="button" data-action="apply-theme">Use this theme in demo</button>
       <button class="button button-outline" type="button" data-action="end-demo">End demo and clear saved settings</button>
     </div>
   </dialog>
