@@ -40,6 +40,8 @@ Start with [CONSTITUTION.md](CONSTITUTION.md), the founding guardrails. Read the
 - [Creator governance](GOVERNANCE.md)
 - [Research side notes: creative provenance and live-performance check-ins](RESEARCH_NOTES.md)
 - [Visual design pack, panel mockups, colour tokens and photo references](design/README.md)
+- [Conversation archive](chatlog.html) — chronological founder prompts, condensed replies and reconstructed interactive visuals
+- [Standalone visual gallery](design/gallery.html) — 39 concept panels, calculators and design references
 - [Codex instructions](AGENTS.md)
 
 Standalone project. Current phase: founding documentation and prototype planning; no production service or licensed catalogue implied.
