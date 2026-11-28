@@ -35,5 +35,8 @@ D12's palette is superseded as the default by D18; it is retained only as inspir
 | D25 | CONFIRMED | Explore voluntary listener check-ins at local live performances to support human creativity and small venues; research side note |
 | D26 | PROPOSED | Signing keys, trusted timestamps, portable verification, signed event codes and bounded creator-approved discovery signals; see RESEARCH_NOTES.md. Protocols and scoring remain open. No expansion of M1 scope. |
 
+| D27 | CONFIRMED | Explore artist-controlled Open Studios where audiences voluntarily observe artists creating music together live; future research, not an M1 requirement |
+| D28 | PROPOSED | Independent live delivery, consent-based collaboration, optional kindness/questions, portable signed creative history and artist-controlled archives; protocols and costs remain open |
+
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.
