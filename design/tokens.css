@@ -1,0 +1,24 @@
+/* Reference tokens, not production stylesheet. Guest always monochrome.
+   Personal themes activate only after sign-up/demo onboarding. Artist-owned
+   websites do not need these tokens. Check contrast for all actual pairings. */
+:root {
+  color-scheme: dark;
+  --bw-bg: #000000; --bw-panel: #171717; --bw-panel-raised: #222222;
+  --bw-text: #ffffff; --bw-muted: #bdbdbd; --bw-border: #555555;
+  --bw-accent: #ffffff; --bw-on-accent: #000000; --bw-focus: #ffffff;
+  --bw-radius: 12px; --bw-space: 8px; --bw-control-min: 44px;
+  --bw-font: Inter, system-ui, sans-serif;
+}
+[data-theme="paper"][data-personalised="true"] { color-scheme: light; --bw-bg:#fff; --bw-panel:#eaeaea; --bw-panel-raised:#f5f5f5; --bw-text:#171717; --bw-muted:#444; --bw-border:#777; --bw-accent:#333; --bw-on-accent:#fff; --bw-focus:#333; }
+[data-theme="ocean"][data-personalised="true"] { --bw-bg:#10242e; --bw-panel:#203d4d; --bw-panel-raised:#294958; --bw-text:#f1f9ff; --bw-muted:#c5dce5; --bw-border:#7599a9; --bw-accent:#65c7e8; --bw-on-accent:#10242e; --bw-focus:#65c7e8; }
+[data-theme="earth"][data-personalised="true"] { color-scheme:light; --bw-bg:#eee5d4; --bw-panel:#ded0bc; --bw-panel-raised:#fff4e6; --bw-text:#332820; --bw-muted:#59493c; --bw-border:#927d68; --bw-accent:#a44d32; --bw-on-accent:#fff; --bw-focus:#a44d32; }
+[data-theme="forest"][data-personalised="true"] { --bw-bg:#142b23; --bw-panel:#254638; --bw-panel-raised:#305442; --bw-text:#f2f8e9; --bw-muted:#c4d8c9; --bw-border:#779787; --bw-accent:#a6d17a; --bw-on-accent:#142b23; --bw-focus:#a6d17a; }
+[data-theme="sunset"][data-personalised="true"] { --bw-bg:#30202a; --bw-panel:#503343; --bw-panel-raised:#614350; --bw-text:#fff3e6; --bw-muted:#e8c9ca; --bw-border:#af818f; --bw-accent:#f5a36d; --bw-on-accent:#30202a; --bw-focus:#f5a36d; }
+[data-theme="electric"][data-personalised="true"] { --bw-bg:#17142a; --bw-panel:#30284c; --bw-panel-raised:#40345d; --bw-text:#f7f4ff; --bw-muted:#d0c4ef; --bw-border:#9386bb; --bw-accent:#bc9bff; --bw-on-accent:#17142a; --bw-focus:#bc9bff; }
+[data-theme="coastal"][data-personalised="true"] { color-scheme:light; --bw-bg:#e4f2ef; --bw-panel:#c8e0dc; --bw-panel-raised:#f0faf8; --bw-text:#183f40; --bw-muted:#365c5c; --bw-border:#6b9692; --bw-accent:#246d68; --bw-on-accent:#fff; --bw-focus:#246d68; }
+.bw-shell { background:var(--bw-bg); color:var(--bw-text); font-family:var(--bw-font); }
+.bw-panel { background:var(--bw-panel); border:1px solid var(--bw-border); border-radius:var(--bw-radius); padding:16px; }
+.bw-shell :focus-visible { outline:2px solid var(--bw-focus); outline-offset:3px; }
+.bw-shell button { min-height:var(--bw-control-min); }
+.bw-guest img, .bw-guest video { filter:grayscale(1); }
+@media (prefers-reduced-motion:reduce) { .bw-shell *, .bw-shell *::before, .bw-shell *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
