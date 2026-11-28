@@ -7,9 +7,12 @@ Exact tagline: **Your Bandwidth - Your ideas - Your Royalties**
 Share label: **ılIıı ARTIST NAME** (or song/album/event title), linking to a stable music page. The logo is both a company identity and share prefix.
 Three promises: artist-owned hosting/distribution; creative freedom; financial control, subject to rights and obligations.
 
+## Confirmed visual direction — supersedes earlier palette
+Public central platform strictly black, white and greyscale until signup. During onboarding users select their own colour panels, including monochrome, and can change them later. Independent artist websites are controlled and served by artists and may use any palette, regardless of guest theme. See PERSONALISATION.md. The earlier palette below is retained only as optional user-selectable inspiration, never a platform default.
+
 ## Design direction (proposed)
 Natural for existing music-app users without cloning Spotify. Human, welcoming, curious, independent record-store editorial feel. Charcoal #191C1B, warm canvas #F3EFE5, terracotta #D9754A, golden ochre #E6B94F, deep teal #387E79. Inter for interface and Fraunces for editorial headings are candidates. Verify font rendering and contrast; artwork supplies most colour. Accessible keyboard, screen-reader labels (Bandwidth rather than reading individual bars), responsive layouts, reduced motion. Keep actual text logo for copying; optional vector rendition must remain consistent.
-Concept A: charcoal/ochre everyday player. B: cream/terracotta artist stories. C: teal ownership dashboard. All one coherent brand; not final assets.
+Concept A: charcoal/ochre everyday player. B: cream/terracotta artist stories. C: teal ownership dashboard. Optional user themes only; not mandatory branding or artist-site design.
 Listener headline candidate: The world has more to hear. Artist headline: Own your sound. Supporting line: We provide the connection. You own the bandwidth.
 Five-second test: I can listen here; discover unfamiliar music; real people are behind it. Artists quickly understand they own/control hosting, distribution and earnings.
 
