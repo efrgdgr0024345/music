@@ -379,7 +379,7 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   mix-blend-mode: normal;
 }
 .palette-transition::view-transition-new(root) {
-  animation: spread-palette 2350ms cubic-bezier(.38, .14, .35, 1) both;
+  animation: spread-palette 3600ms cubic-bezier(.35, .12, .65, .88) both;
   mix-blend-mode: normal;
   mask-image: radial-gradient(circle at 100% 0%,
     #000 0,
@@ -394,7 +394,7 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   );
 }
 .palette-transition::view-transition-group(palette-wave) {
-  animation: spread-palette 2350ms cubic-bezier(.38, .14, .35, 1) both;
+  animation: spread-palette 3600ms cubic-bezier(.35, .12, .65, .88) both;
   background-image: radial-gradient(circle at 100% 0%,
     transparent calc(var(--water-radius) - 142px),
     color-mix(in srgb, var(--accent) 18%, transparent) calc(var(--water-radius) - 117px),
@@ -428,7 +428,7 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
     transparent 61%
   );
   transform-origin: top right;
-  animation: palette-fallback 2100ms cubic-bezier(.38, .14, .35, 1) both;
+  animation: palette-fallback 3300ms cubic-bezier(.35, .12, .65, .88) both;
 }
 @keyframes palette-fallback {
   from { transform: scale(.02); opacity: .9; }

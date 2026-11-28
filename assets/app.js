@@ -224,7 +224,7 @@ function changeTrack(offset, play) {
 
 function drawAppearance() {
   const root = get("palette-options");
-  const selected = document.documentElement.dataset.theme ?? "original";
+  const selected = document.documentElement.dataset.theme;
   const options = palettes.map((name) => {
     const key = name.toLowerCase();
     const button = document.createElement("button");
@@ -241,7 +241,9 @@ function drawAppearance() {
     return button;
   });
   root.replaceChildren(...options);
-  get("theme-preview").dataset.theme = selected;
+  const remembered = getPreference("appearance");
+  get("theme-preview").dataset.theme = selected
+    ?? (palettes.some((palette) => palette.toLowerCase() === remembered) ? remembered : "original");
 }
 
 function applyTheme(theme) {
@@ -537,7 +539,6 @@ function locateTrack() {
   }
 }
 
-applyTheme(getPreference("appearance"));
 drawTracks();
 renderPlayer();
 updateFund();

@@ -1,5 +1,7 @@
 # Codex project instructions
 
+The Bandwidth repository is `https://github.com/efrgdgr0024345/music/`. The EasyAI preview is `https://easyai.com.au/music/` and its checked updater is `https://easyai.com.au/music/loader.php`. Verify hosted changes on these URLs.
+
 Read README.md, CONSTITUTION.md, FOUNDATION.md, ARCHITECTURE.md, DISCOVERY.md, BRAND.md, COMMUNITY.md, ROADMAP.md, SECURITY.md, ACCEPTANCE.md, DECISIONS.md, CONTRIBUTING.md, PERSONALISATION.md and GOVERNANCE.md before changing code. CONSTITUTION.md defines the binding project commitments; DECISIONS.md distinguishes confirmed decisions from proposals. Founder requirements take precedence over proposed implementation details. This is a standalone project. Preserve the exact UTF-8 logo and tagline. Do not clone Spotify. Keep humans in control and make exit/migration easy.
 
 ## Visual references
