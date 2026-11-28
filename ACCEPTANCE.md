@@ -1,6 +1,6 @@
 # Requirements and acceptance checks
 
-Use C01–C11 in CONSTITUTION.md as traceability IDs. Mark each check PASS/FAIL/BLOCKED/NOT RUN with evidence, environment and commit. Do not turn a design demo into a production claim.
+Use C01–C14 in CONSTITUTION.md as traceability IDs. Mark each check PASS/FAIL/BLOCKED/NOT RUN with evidence, environment and commit. Do not turn a design demo into a production claim.
 
 | Check | Commitment | Evidence |
 |---|---|---|
@@ -20,6 +20,11 @@ Use C01–C11 in CONSTITUTION.md as traceability IDs. Mark each check PASS/FAIL/
 | Artist export and reversible changes | C01,C09 | Export completeness, restore/rollback test |
 | No leaked secrets, cross-tenant access or unbounded remote fetch | C09,C10 | Security review, negative tests |
 | Costs and legal rights accurately represented | C01,C10 | Updated provider assumptions, legal review and budget approval |
+
+| Public UI monochrome; after signup choose/persist/reset accessible personal palette | C12 | Guest screenshots, theme tests, no theme-derived ranking |
+| Artist's entire website runs directly from own origin with independent layout and export | C13 | Origin network trace, offline-central test, session isolation and migration |
+| Equal creator votes regardless of income, hosting or catalogue size; no AI votes | C14 | Duplicate ballot and equal weighting tests, reviewable summaries and minority views |
+| Algorithm changes are auditable, approved, tested and reversible | C14,C05,C09 | Proposal-to-release trace, rollback test, direct playback unchanged |
 
 ## Release gates
 Prototype: local/static demo, no real accounts or funds, licensed fixtures, documented limitations. Pilot: explicit founder sign-off, approved budget, consent, security/privacy/licensing/safeguarding review, incident response, rollback, tested backups. Production: all applicable checks pass, support and moderation capacity, approved financial governance, trademark/domain clearance, operating budget and qualified review. Block on missing critical evidence. Use a release checklist in each PR; do not declare an entire milestone complete from screenshots alone.
