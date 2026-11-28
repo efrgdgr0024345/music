@@ -39,6 +39,7 @@ Start with [CONSTITUTION.md](CONSTITUTION.md), the founding guardrails. Read the
 - [Personalisation and artist-owned websites](PERSONALISATION.md)
 - [Creator governance](GOVERNANCE.md)
 - [Research side notes: creative provenance and live-performance check-ins](RESEARCH_NOTES.md)
+- [Visual design pack, panel mockups, colour tokens and photo references](design/README.md)
 - [Codex instructions](AGENTS.md)
 
 Standalone project. Current phase: founding documentation and prototype planning; no production service or licensed catalogue implied.
