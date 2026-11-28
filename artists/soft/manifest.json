@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "fixture": true,
+  "artist": {
+    "id": "soft",
+    "name": "Soft Static",
+    "site": "index.html"
+  },
+  "tracks": [
+    {
+      "id": "room-in-the-rain",
+      "title": "A Room in the Rain",
+      "durationSeconds": 33,
+      "audio": "track.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 397052,
+      "sha256": "dd1cf890ee8d60414f3846e805e68369e7e10b5d5208530b29a2a40e7e5f7082",
+      "artwork": "cover.webp",
+      "allowPrefetch": false,
+      "provenance": "Original synthetic recording generated for the Bandwidth prototype."
+    }
+  ]
+}

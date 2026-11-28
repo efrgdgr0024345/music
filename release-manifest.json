@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "loader_sha256": "43aabe9fd87a215d6b5071ba51b1404e5a700c3f97c945c2349cec60b39daf22",
+  "files": {
+    "artists/field/cover.webp": "0ef44733ad2b41426ac2ad3cc598adce3a03d022c57d76ea2fe82a1e14bfa3d3",
+    "artists/field/index.html": "703c3267e6348b6a7bfa8ec931a4f40911f1a3ce78ddbf2af9a5a98e4d95f492",
+    "artists/field/manifest.json": "f27647c899af81f1d18b339bcc60ce158ca6f8970fd2f78866f53752b2ab45ff",
+    "artists/field/track.mp3": "8aa25f099e0182503206a5ecb34bd306e3022a73d5e4bdd315766ba1fbd18c7c",
+    "artists/midnight/cover.webp": "3a7eebd811611ab95d3d12b37f92caf9d4f6d96cf889c4bca4407115cea32779",
+    "artists/midnight/index.html": "4588a1e298c8d16b87ff693cdc86dd9b579e5aefb2d9578cfdd8cc6cf060b3c8",
+    "artists/midnight/manifest.json": "36d9edacf83e9786fed3228160c4529f17fec0a4b9c9e3b980c38490eaf9540b",
+    "artists/midnight/track.mp3": "fbfbbea922de807ae5cdb628abf84772012c7dc8a607c2a4b1f01359afe8903b",
+    "artists/soft/cover.webp": "266e3cdb48561e082f0bfd82f3fa81d1d57eec96a9ec9cf26019df9a36a9df8c",
+    "artists/soft/index.html": "7bb3daa835b146564f685dae73e88f9e3c1358b25709cd0f919d6827f0c59389",
+    "artists/soft/manifest.json": "9edafa85f148342549de9ed895da4eab1e1c091518e5ec793b7b9fa13abf451a",
+    "artists/soft/track.mp3": "dd1cf890ee8d60414f3846e805e68369e7e10b5d5208530b29a2a40e7e5f7082",
+    "assets/app.js": "a2d1cc5077ea879a1b28debbbd395a92fc7abb3ee292add82c48050a107463c9",
+    "assets/catalogue.js": "369bd53da28db1e7c7912c95ad0957064c9564289b75241b67dd29476153d403",
+    "assets/credits.txt": "dafca38cd7fee2646a78e453ae4eb75da46ba76657615074978c9e4405a6f942",
+    "assets/icons.svg": "72496033b2107ae97145a511ed312fe5e3b468eae2b4206f71d7eb6a7fd571dd",
+    "assets/inter-license.txt": "5dd548d31a85f756e01d63e00d7faf1e324103ed3e9102fcbbabf2cc2db6dd39",
+    "assets/inter.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "assets/mark.svg": "fedab2a84c014a4ce4ab4b8cc8620bccb97e8abb6a83922f1e18dc08312c030b",
+    "assets/midnight-site.zip": "882bfd0ed154a3ddfa1f68899112dbb63b69d0a0229ddefb6f70709223c361b0",
+    "assets/site.css": "886fc542839a8f34c0cbd1c57f11773423af9bf294d686825d1c16f34bb2289b",
+    "assets/studio.webp": "be2d91586a0fd153e98b0cc392958f0e3b2bdbdb7272c0efd26979ab83c4062a",
+    "index.html": "81e8ee7e2b7ad42c6ab2950b6dd0be5248628c0df12c6fc4a3a0736cb35eb100"
+  }
+}

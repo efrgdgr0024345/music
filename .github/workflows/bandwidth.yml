@@ -1,0 +1,35 @@
+name: Bandwidth website
+
+on:
+  push:
+    branches: [main, bandwidth-preview]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  bandwidth-site:
+    name: bandwidth-site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: curl, zip
+          coverage: none
+      - name: Check site and release manifest
+        run: |
+          node --check assets/app.js
+          node --test tools/site.test.mjs
+          node tools/release-manifest.mjs --check
+      - name: Check cPanel installation and self-update
+        run: |
+          php -l loader.php
+          php tools/loader.test.php

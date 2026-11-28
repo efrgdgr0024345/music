@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "fixture": true,
+  "artist": {
+    "id": "midnight",
+    "name": "Midnight Collective",
+    "site": "index.html"
+  },
+  "tracks": [
+    {
+      "id": "night-window",
+      "title": "Night Window",
+      "durationSeconds": 31,
+      "audio": "track.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 373292,
+      "sha256": "fbfbbea922de807ae5cdb628abf84772012c7dc8a607c2a4b1f01359afe8903b",
+      "artwork": "cover.webp",
+      "allowPrefetch": false,
+      "provenance": "Original synthetic recording generated for the Bandwidth prototype."
+    }
+  ]
+}

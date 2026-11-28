@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="ılIıı Midnight Collective">
+  <title>ılIıı Midnight Collective</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(24px, 6vw, 90px); background: #171624; color: #f5efdd; font: 1rem/1.65 system-ui,sans-serif; }
+    main { max-width: 940px; margin: auto; }
+    header { border-bottom: 1px solid #6d667a; padding-bottom: 10px; }
+    h1 { margin: 24px 0; font: 400 clamp(2.8rem, 8vw, 6.4rem)/.96 Georgia,serif; letter-spacing: -.07em; }
+    h2 { margin: 10px 0; font: 400 2.2rem/1.1 Georgia,serif; }
+    .record { display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px; align-items: center; }
+    img { width: 100%; height: auto; border-radius: 3px; }
+    audio { width: 100%; margin-top: 12px; }
+    a { color: #eab067; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    footer { border-top: 1px solid #6d667a; margin-top: 32px; padding-top: 12px; }
+    @media (max-width: 620px) { .record { grid-template-columns: 1fr; gap: 12px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>Local artist-site fixture · Fictional artist</header>
+    <h1>Midnight Collective</h1>
+    <article class="record">
+      <img src="cover.webp" width="720" height="480" alt="A hazy moon seen through a dark window">
+      <div><h2>Night Window</h2><p>Warm, slowly turning chords with a melody that feels a room away. An original synthetic recording made for this demo.</p>
+      <audio controls preload="none" src="track.mp3"> <a href="track.mp3">Download Night Window</a> </audio></div>
+    </article>
+    <p>In this fictional artist story, two friends built the track around the quiet between late-night radio songs. They shared the first mix from a borrowed laptop.</p>
+    <footer><a href="manifest.json">Catalogue manifest</a> · This portable example includes its own artwork and audio.</footer>
+  </main>
+</body>
+</html>
