@@ -22,5 +22,14 @@
 | D16 | OPEN | Payment provider and fund legal structure, fee schedule, accounting |
 | D17 | OPEN | Whether and how to support safe artist-owned PC hosting (separate from use of shared device to upload) |
 
+| D18 | CONFIRMED | Central public website strictly black and white/greyscale until signup; users choose colour panels after signup; personal themes replace the earlier corporate palette |
+| D19 | CONFIRMED | Artist controls the complete artist website, directly served from their cloud/service; central platform footprint must be minimal; free-start accommodation remains |
+| D20 | CONFIRMED | Dedicated creator algorithm feedback section; each person has equal voting weight; AI synthesises views of artists, poets and writers to evolve discovery |
+| D21 | PROPOSED | Human-reviewed AI summaries, explicit ballots, published policy versions, testing and rollback; no AI vote or unilateral deployment |
+| D22 | OPEN | Governance charter, eligibility including younger creators and band members, quorum, thresholds, identity verification, oversight and transition of authority |
+| D23 | PROPOSED | Independent artist origin navigation and optional sandboxed integration; exact theme panels and customisation controls |
+
+D12's palette is superseded as the default by D18; it is retained only as inspiration for optional personal themes.
+
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.
