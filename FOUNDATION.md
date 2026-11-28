@@ -14,8 +14,11 @@ Music belongs to its creators. Bandwidth exists to give creative people control 
 - Zero-cost entry for people without money, including young artists using shared or borrowed devices. No mandatory paid cloud account; free-start access must be sustainable and discovery-neutral.
 - Kindness button for short encouragement messages, with voluntary receipt and age-appropriate safety.
 - Enable established artists to help finance emerging artists' promotion and positive development; the specific financial mechanism is not yet approved.
+- Public central website is monochrome before signup; users choose personal colour panels after signup and can change them.
+- Artists have full design and content control of their own complete website, directly hosted on their cloud/service, with free starter accommodation and the smallest practicable central footprint.
+- Each creator can express views about the algorithm; equal person-level voting and AI-assisted synthesis of artists', poets' and writers' views govern its evolution. Formal governance implementation remains to be approved.
 - Exact brand and sharing convention are documented in BRAND.md.
-- See CONSTITUTION.md and COMMUNITY.md for the consolidated requirements; DECISIONS.md records approved versus proposed directions.
+- See CONSTITUTION.md, COMMUNITY.md, PERSONALISATION.md and GOVERNANCE.md for the consolidated requirements; DECISIONS.md records approved versus proposed directions.
 
 ## Proposed operating model
 A genuinely free starter allowance, with optional contributions or paid additional capacity; transparent usage allowances; voluntary support or optional services to sustain the marketplace. No compulsory commission is the proposed principle, not a final fee schedule. Direct artist payment, free streaming, previews, paid downloads, album purchases, donations, memberships and pay-what-you-want are candidate options. Do not confuse sales proceeds with statutory or contractual royalties.
