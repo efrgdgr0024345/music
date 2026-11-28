@@ -191,12 +191,15 @@ h3 { font-size: 1.18rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
     url("studio.webp");
   background-size: cover;
   background-position: center, center, 56% 30%;
+}
+html:not([data-personalised="true"]) .hero::before,
+html:not([data-personalised="true"]) .cover,
+html:not([data-personalised="true"]) #player-cover {
   filter: grayscale(1);
 }
 html[data-personalised="true"]:not([data-theme="original"], [data-theme="paper"]) .hero {
   --hero-ink: color-mix(in srgb, var(--background) 52%, #080808);
 }
-html[data-personalised="true"] .hero::before { filter: none; }
 .hero-content { padding: 42px clamp(26px, 5.15vw, 74px); }
 .eyebrow {
   display: flex;

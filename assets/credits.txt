@@ -7,6 +7,7 @@ The website uses a resized colour image displayed in grayscale for guests. The p
 a recording studio and are not presented as Bandwidth members.
 
 All three cover images and recordings were originally generated for this demo.
+The homepage displays the covers in grayscale until the visitor chooses a palette.
 The artist names and stories are fictional. See tools/generate-fixtures.py in
 the source repository for the synthesis and image-generation process.
 

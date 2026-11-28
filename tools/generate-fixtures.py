@@ -9,7 +9,7 @@ import wave
 import zipfile
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +19,13 @@ RELEASES = [
     ("midnight", "Midnight Collective", "night-window", "Night Window", 31),
     ("field", "Field Notes", "salt-lines", "Salt Lines", 29),
     ("soft", "Soft Static", "room-in-the-rain", "A Room in the Rain", 33),
+]
+
+# Midnight blues, warm salt dunes and violet electronic waveforms.
+COVER_PALETTES = [
+    ("#070c23", "#4079b2", "#ffebbf"),
+    ("#241221", "#ca704a", "#fff2c8"),
+    ("#100921", "#984ec4", "#ffe2f4"),
 ]
 
 CHORDS = [
@@ -132,7 +139,9 @@ def cover(index, target):
         luminance = 18 + glow + lines + grain + 13 * np.sin(x / 65 + y / 42)
         frame = Image.fromarray(luminance.clip(0, 255).astype("uint8")).filter(ImageFilter.GaussianBlur(.45))
 
-    frame.save(target, "WEBP", quality=83)
+    shadow, midtone, highlight = COVER_PALETTES[index]
+    colour = ImageOps.colorize(frame, shadow, highlight, midtone)
+    colour.save(target, "WEBP", quality=83)
 
 
 def main():
