@@ -1,0 +1,30 @@
+# Research side notes — creative provenance and live human connection
+
+Date: 28 November 2026. Founder-requested ideas for later exploration. These are not M1 deliverables or approved production mechanisms; do not delay the working demo. Preserve the existing constitution, creator governance and listener choice.
+
+## 1. Artist-owned cryptographic identity and creative provenance
+Objective: artists can use personalised cryptographic keys to establish evidence linking their identity to their artwork, music, writing and other creative work, and independently verify that evidence at a later date.
+
+Proposed design:
+- Generate a public/private signing key pair under the artist's control, ideally on a trusted personal device or hardware-backed keystore. Never require disclosure of the private key to Bandwidth or store it in GitHub, public metadata or on a shared PC. Do not derive keys from artist names or weak passwords.
+- Distinguish digital signatures (authenticity and integrity) from encryption (confidentiality). Use established cryptographic libraries and standards; evaluate Ed25519 and SHA-256 rather than inventing a cipher.
+- Sign a versioned manifest binding the exact file hash, work ID, creator public key fingerprint, asserted authorship/rights, version, and optional predecessor/collaborator references. Keep originals private if desired; publish only the evidence the creator authorises.
+- Obtain an independent trusted timestamp (e.g. evaluate RFC 3161 timestamping) or independently verifiable append-only publication evidence. A local date or signature alone cannot establish when a file first existed. Consider interoperable provenance approaches such as C2PA where applicable; check support before adoption.
+- Provide portable downloadable evidence and a standalone verifier that works without a Bandwidth account. Artist-hosted proofs and optional minimal public key/fingerprint directory; avoid a mandatory central archive or blockchain.
+- Support multi-creator signatures, version history, key rotation, revocation and secure backup/recovery; preserve historical verification and distinguish signing-time key status where reliable. Lost keys must not silently invalidate existing evidence or grant a new key ownership of old works.
+- Shared-device and no-money access: signing is optional and must not become a barrier to publication or fair exposure. Offer safe deferred signing or separately trusted devices, never persistent private keys on borrowed PCs.
+
+Limitations: a signature proves control of a signing key and integrity of signed bytes; a trusted timestamp supports existence by a date. Neither establishes legal copyright, original human creation, authorship, consent, priority over every competing claimant, or permission to use third-party work. Someone may sign stolen or AI-generated work. Identity binding, independent evidence, collaboration records and a fair rights dispute process are necessary. Exact hashes change when media is edited or transcoded; link derivative versions explicitly. Do not market this as conclusive proof of ownership or AI detection.
+
+## 2. Live performance check-ins — human connection and small venues
+Objective: allow listeners to voluntarily check in when they see a local artist perform, to recognise real-world creative activity and help audiences discover smaller local venues and performers. Use as one possible counterbalance to mass-produced low-effort AI content, not a definitive test of humanity.
+
+Proposed design:
+- Artist or participating venue publishes an event in its own catalogue. Listener scans a time-limited event QR code or enters a short code, with a no-smartphone/accessible alternative where practical. No purchase necessary where attendance is free.
+- Event challenge can be signed by the artist/venue, scoped to event and time, with nonce/replay controls. Deduplicate per attendee/event where appropriate; avoid requiring public real names. Consider optional venue confirmation and proportionate anti-fraud controls; collusion, shared codes and remote scans remain possible.
+- Listener can choose a private attendance receipt, send kindness, follow the artist or discover upcoming performances. Public sharing is optional. Default to aggregate, privacy-preserving venue/artist statistics, not a public location history. No continuous GPS, background tracking, mandatory selfies, facial recognition or device fingerprinting. Minimise retention and collect no precise location unless genuinely necessary and explicitly consented to. Protect minors, small groups and sensitive venues; suppress small aggregate counts when needed.
+- Potential creator-approved algorithm signal: recent independently corroborated live activity, bounded and nonexclusive; separate local discovery, small-venue listings and support for emerging acts. No automatic popularity multiplier for big concerts; assess opportunity relative to venue capacity and exposure. Never change user-directed playback, search, follows or purchases. No paid promotion in ranking.
+- Artists who cannot perform live, are remote, disabled, young, studio-based, anonymous, or lack local venues must retain equal opportunity and governance votes. A verified performance is not evidence that every track is human-created; no check-in does not imply AI creation. AI-assisted art and live human performance can coexist. Consider voluntary process/provenance disclosures separately, with creator review and appeals; avoid unreliable AI detectors and blanket bans.
+
+## Later research gates
+Prototype with synthetic signed manifests and fictional events; test tampering, wrong key, timestamp validation, rotation, offline verification, replay, shared codes, privacy and unequal access. Before production, review threat model, legal/privacy and youth safeguards, accessibility and venue workload. Any ranking impact must follow GOVERNANCE.md: creator proposals, AI-assisted summaries, equal votes, approved versioned tests and rollback. No live check-ins, actual keys, paid infrastructure or change to discovery policy in M1. Exact protocols, eligibility, retention and scoring remain open.
