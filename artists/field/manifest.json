@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "fixture": true,
+  "artist": {
+    "id": "field",
+    "name": "Field Notes",
+    "site": "index.html"
+  },
+  "tracks": [
+    {
+      "id": "salt-lines",
+      "title": "Salt Lines",
+      "durationSeconds": 29,
+      "audio": "track.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 349100,
+      "sha256": "8aa25f099e0182503206a5ecb34bd306e3022a73d5e4bdd315766ba1fbd18c7c",
+      "artwork": "cover.webp",
+      "allowPrefetch": false,
+      "provenance": "Original synthetic recording generated for the Bandwidth prototype."
+    }
+  ]
+}

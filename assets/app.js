@@ -1,0 +1,545 @@
+import { selectTracks, tracks } from "./catalogue.js";
+
+const symbol = "ılIıı";
+const palettes = ["Original", "Ocean", "Earth", "Forest", "Sunset", "Electric", "Paper", "Coastal"];
+const trackById = new Map(tracks.map((track) => [track.id, track]));
+const get = (id) => document.getElementById(id);
+const audio = get("audio");
+const seek = get("seek");
+const volume = get("volume");
+const search = get("catalogue-search");
+const balance = get("discovery-balance");
+const grid = get("tracks");
+const toast = get("toast");
+const iconUrl = new URL("icons.svg", import.meta.url).href;
+const storagePrefix = "bandwidth.demo.v1.";
+let toastTimer;
+let appearanceRun = 0;
+let queryGenre = "";
+let activeTrack = tracks[0];
+let queue = tracks.slice(0, 2).map((track) => track.id);
+
+function getPreference(key) {
+  try {
+    return JSON.parse(localStorage.getItem(storagePrefix + key));
+  } catch {
+    return null;
+  }
+}
+
+function setPreference(key, value) {
+  try {
+    if (value === null) localStorage.removeItem(storagePrefix + key);
+    else localStorage.setItem(storagePrefix + key, JSON.stringify(value));
+  } catch {
+    // Preferences still work in the current tab when storage is unavailable.
+  }
+}
+
+const storedTracks = getPreference("saved");
+const savedTracks = new Set(Array.isArray(storedTracks) ? storedTracks.filter((id) => trackById.has(id)) : []);
+
+function notify(message) {
+  const parent = document.querySelector("dialog[open]") ?? document.body;
+  if (toast.parentElement !== parent) parent.append(toast);
+  toast.textContent = message;
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => { toast.textContent = ""; }, 3600);
+}
+
+function attachIcon(button, icon) {
+  button.querySelector("use").setAttribute("href", iconUrl + "#" + icon);
+}
+
+function setButtonLabel(button, label) {
+  button.setAttribute("aria-label", label);
+  button.title = label;
+}
+
+function updateCardActions() {
+  const playing = !audio.paused && !audio.ended;
+  for (const card of grid.querySelectorAll(".release-card")) {
+    const track = trackById.get(card.dataset.track);
+    const play = card.querySelector(".card-play");
+    const save = card.querySelector(".save-button");
+    const isPlaying = playing && activeTrack === track;
+    attachIcon(play, isPlaying ? "pause" : "play");
+    setButtonLabel(play, (isPlaying ? "Pause " : "Play ") + track.title);
+    save.setAttribute("aria-pressed", String(savedTracks.has(track.id)));
+    setButtonLabel(save, "Save " + track.title);
+  }
+}
+
+function drawTracks() {
+  const displayed = selectTracks({ genre: queryGenre, query: search.value, balance: balance.checked });
+  const cards = displayed.map((track) => {
+    const card = get("track-card").content.firstElementChild.cloneNode(true);
+    card.id = "track-" + track.id;
+    card.dataset.track = track.id;
+    card.querySelector(".cover").src = track.cover;
+    card.querySelector(".cover-genre").textContent = track.genre;
+    card.querySelector(".track-title").textContent = track.title;
+    const artistLink = card.querySelector(".artist-link");
+    artistLink.id = "artist-" + track.artistId;
+    artistLink.href = track.artistPage;
+    artistLink.textContent = track.artist;
+    artistLink.setAttribute("aria-label", track.artist + " demo artist site (opens in a new tab)");
+    return card;
+  });
+
+  if (cards.length) grid.replaceChildren(...cards);
+  else {
+    const message = document.createElement("p");
+    message.className = "empty-state";
+    message.textContent = "No matches. Try another search or genre.";
+    grid.replaceChildren(message);
+  }
+
+  get("results-status").textContent = displayed.length + (displayed.length === 1 ? " track" : " tracks");
+  updateCardActions();
+}
+
+function trackListButton(text, action, track, extraClass = "") {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "text-button " + extraClass;
+  button.dataset.action = action;
+  button.dataset.track = track.id;
+  button.textContent = text;
+  return button;
+}
+
+function drawTrackList(list, ids, isQueue) {
+  if (!ids.length) {
+    const empty = document.createElement("li");
+    empty.className = "muted empty-row";
+    empty.textContent = isQueue ? "Add tracks from Discover." : "Save a track from Discover to see it here.";
+    list.replaceChildren(empty);
+    return;
+  }
+
+  const rows = ids.map((id, index) => {
+    const track = trackById.get(id);
+    const row = document.createElement("li");
+    const label = trackListButton(track.title + " · " + track.artist, "play-from-list", track, "track-row-title");
+    if (activeTrack === track) label.setAttribute("aria-current", "true");
+    const controls = document.createElement("div");
+    controls.className = "track-row-buttons";
+    if (isQueue && index > 0) {
+      const up = trackListButton("↑", "queue-up", track);
+      setButtonLabel(up, "Move " + track.title + " up");
+      controls.append(up);
+    }
+    const remove = trackListButton("Remove", isQueue ? "dequeue" : "save", track);
+    setButtonLabel(remove, "Remove " + track.title + (isQueue ? " from queue" : " from saved music"));
+    controls.append(remove);
+    row.append(label, controls);
+    return row;
+  });
+
+  list.replaceChildren(...rows);
+}
+
+function drawQueue() {
+  drawTrackList(get("queue-list"), queue, true);
+}
+
+function drawLibrary() {
+  drawTrackList(get("library-list"), [...savedTracks], false);
+}
+
+function toggleSaved(track) {
+  const wasSaved = savedTracks.delete(track.id);
+  if (!wasSaved) savedTracks.add(track.id);
+  setPreference("saved", [...savedTracks]);
+  updateCardActions();
+  const fromList = get("library").open;
+  if (fromList) {
+    drawLibrary();
+    get("library").querySelector(".track-row-title, .close-dialog")?.focus();
+  }
+  notify(wasSaved ? "Removed from saved music." : "Added to saved music.");
+}
+
+function clock(seconds) {
+  const value = Math.max(0, Math.floor(seconds || 0));
+  return Math.floor(value / 60) + ":" + String(value % 60).padStart(2, "0");
+}
+
+function updateTimeline() {
+  const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+  seek.disabled = duration === 0;
+  seek.max = String(duration);
+  seek.value = String(audio.currentTime);
+  get("elapsed").textContent = clock(audio.currentTime);
+  get("duration").textContent = clock(duration || activeTrack.duration);
+}
+
+function renderPlayer() {
+  const playing = !audio.paused && !audio.ended;
+  get("player-cover").src = activeTrack.cover;
+  get("player-title").textContent = activeTrack.title;
+  get("player-artist").textContent = activeTrack.artist;
+  attachIcon(get("play-toggle"), playing ? "pause" : "play");
+  setButtonLabel(get("play-toggle"), (playing ? "Pause " : "Play ") + activeTrack.title);
+  updateTimeline();
+  updateCardActions();
+}
+
+function playCurrent() {
+  if (audio.dataset.track !== activeTrack.id || audio.error) {
+    audio.src = activeTrack.audio;
+    audio.dataset.track = activeTrack.id;
+  }
+  const requested = activeTrack;
+  audio.play().catch((error) => {
+    if (requested === activeTrack && error.name !== "AbortError" && !audio.error) {
+      notify("Playback did not start. Press play to retry.");
+    }
+  });
+}
+
+function chooseTrack(track, play = true) {
+  if (!queue.includes(track.id)) queue.push(track.id);
+  if (activeTrack !== track) {
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.removeAttribute("data-track");
+    audio.load();
+    activeTrack = track;
+  }
+  renderPlayer();
+  if (play) playCurrent();
+}
+
+function changeTrack(offset, play) {
+  const position = queue.indexOf(activeTrack.id);
+  const target = position === -1 ? queue[0] : queue[position + offset];
+  if (target) {
+    chooseTrack(trackById.get(target), play);
+  } else if (offset < 0 && Number.isFinite(audio.duration)) {
+    audio.currentTime = 0;
+  }
+}
+
+function drawAppearance() {
+  const root = get("palette-options");
+  const selected = document.documentElement.dataset.theme ?? "original";
+  const options = palettes.map((name) => {
+    const key = name.toLowerCase();
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "palette-button";
+    button.dataset.theme = key;
+    button.dataset.action = "pick-theme";
+    button.setAttribute("aria-pressed", String(key === selected));
+    const colours = document.createElement("span");
+    colours.className = "palette-colours";
+    colours.setAttribute("aria-hidden", "true");
+    colours.append(document.createElement("span"), document.createElement("span"));
+    button.append(colours, name);
+    return button;
+  });
+  root.replaceChildren(...options);
+  get("theme-preview").dataset.theme = selected;
+}
+
+function applyTheme(theme) {
+  if (palettes.some((palette) => palette.toLowerCase() === theme)) {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.personalised = "true";
+  } else {
+    delete document.documentElement.dataset.theme;
+    delete document.documentElement.dataset.personalised;
+  }
+}
+
+function selectAppearance(theme, dialog) {
+  const root = document.documentElement;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const selected = root.dataset.theme;
+  const run = ++appearanceRun;
+  const paint = () => {
+    if (run !== appearanceRun) return;
+    applyTheme(theme);
+    setPreference("appearance", theme);
+  };
+  const finish = () => {
+    if (run !== appearanceRun) return;
+    root.classList.remove("palette-transition", "palette-fallback");
+    notify("Your Bandwidth, in your colours.");
+  };
+
+  dialog.close();
+  if (reducedMotion || theme === selected) {
+    paint();
+    finish();
+    return;
+  }
+
+  if (document.startViewTransition && CSS.registerProperty
+      && CSS.supports("mask-image", "radial-gradient(black, transparent)")) {
+    root.classList.add("palette-transition");
+    const transition = document.startViewTransition(paint);
+    transition.ready.catch(() => {});
+    transition.finished.then(finish, finish);
+    return;
+  }
+
+  paint();
+  root.classList.add("palette-fallback");
+  const wave = document.querySelector(".palette-wave");
+  const animation = wave.getAnimations().find((item) => item.animationName === "palette-fallback");
+  if (animation) animation.finished.then(finish, finish);
+  else finish();
+}
+
+function openDialog(id) {
+  if (id === "queue") drawQueue();
+  if (id === "library") drawLibrary();
+  if (id === "appearance") drawAppearance();
+  get(id).showModal();
+}
+
+function endDemo(button) {
+  appearanceRun += 1;
+  document.documentElement.classList.remove("palette-transition", "palette-fallback");
+  applyTheme(null);
+  setPreference("appearance", null);
+  setPreference("saved", null);
+  savedTracks.clear();
+  balance.checked = true;
+  get("starter-form").reset();
+  get("starter-result").textContent = "";
+  get("ballot").reset();
+  for (const element of get("ballot").elements) element.disabled = false;
+  get("ballot-result").textContent = "";
+  get("kindness-message").value = "";
+  updateKindness();
+  button.closest("dialog").close();
+  drawTracks();
+  notify("Demo settings cleared.");
+}
+
+function updateKindness() {
+  const field = get("kindness-message");
+  get("kindness-count").textContent = field.value.length + "/250 characters";
+  get("kindness").querySelector('[data-action="copy-kindness"]').disabled = !field.value.trim();
+  for (const option of get("kindness-presets").querySelectorAll("button")) {
+    option.setAttribute("aria-pressed", String(option.textContent === field.value));
+  }
+}
+
+async function copyText(text, label, field) {
+  try {
+    await navigator.clipboard.writeText(text);
+    notify(label);
+  } catch {
+    if (field) {
+      field.select();
+      field.focus();
+      notify("Text selected. Use your device’s copy command.");
+    } else {
+      get("share-title").textContent = "Copy the Bandwidth symbol";
+      get("share-text").value = text;
+      openDialog("share");
+      get("share-text").select();
+    }
+  }
+}
+
+function updateFund() {
+  const earnings = get("earnings").valueAsNumber;
+  const percent = get("contribution").valueAsNumber;
+  const share = earnings * percent / 100;
+  const aud = (value) => "A$" + value.toLocaleString("en-AU", { maximumFractionDigits: 2 });
+  get("earnings-value").value = aud(earnings);
+  get("contribution-value").value = percent + "%";
+  get("retains").value = aud(earnings - share);
+  get("supports").value = aud(share);
+  get("annual").value = aud(share * 12);
+  get("fund-meter").value = 100 - percent;
+}
+
+function shareTrack(track) {
+  const url = new URL(location.href);
+  url.hash = "track-" + track.id;
+  get("share-title").textContent = "Share " + track.title;
+  get("share-text").value = symbol + " " + track.title + " by " + track.artist + "\n" + url.href;
+  openDialog("share");
+}
+
+function resetTrackListFocus(list, track, action) {
+  const buttons = Array.from(list.querySelectorAll("button"));
+  const same = buttons.find((button) => button.dataset.track === track.id && button.dataset.action === action);
+  (same ?? buttons[0] ?? list.closest("dialog").querySelector(".close-dialog")).focus();
+}
+
+const actions = {
+  search: () => {
+    get("discover").scrollIntoView({ block: "start" });
+    search.focus({ preventScroll: true });
+  },
+  close: (button) => button.closest("dialog").close(),
+  "play-track": (_button, track) => {
+    if (track === activeTrack && !audio.paused) audio.pause();
+    else chooseTrack(track);
+  },
+  "play-from-list": (button, track) => {
+    chooseTrack(track);
+    button.closest("dialog").close();
+  },
+  "toggle-play": () => {
+    if (audio.paused) playCurrent();
+    else audio.pause();
+  },
+  previous: () => {
+    if (audio.currentTime > 3) audio.currentTime = 0;
+    else changeTrack(-1, !audio.paused);
+  },
+  next: () => changeTrack(1, !audio.paused),
+  mute: () => {
+    audio.muted = !audio.muted;
+    const button = document.querySelector('[data-action="mute"]');
+    attachIcon(button, audio.muted ? "muted" : "volume");
+    setButtonLabel(button, audio.muted ? "Unmute" : "Mute");
+  },
+  save: (_button, track) => toggleSaved(track),
+  enqueue: (_button, track) => {
+    if (queue.includes(track.id)) {
+      notify("This track is already in the queue.");
+      return;
+    }
+    queue.push(track.id);
+    notify("Added to the queue.");
+  },
+  dequeue: (_button, track) => {
+    queue = queue.filter((id) => id !== track.id);
+    drawQueue();
+    resetTrackListFocus(get("queue-list"), track, "dequeue");
+  },
+  "queue-up": (_button, track) => {
+    const index = queue.indexOf(track.id);
+    if (index <= 0) return;
+    [queue[index - 1], queue[index]] = [queue[index], queue[index - 1]];
+    drawQueue();
+    resetTrackListFocus(get("queue-list"), track, "queue-up");
+  },
+  "pick-theme": (button) => selectAppearance(button.dataset.theme, button.closest("dialog")),
+  "end-demo": endDemo,
+  kindness: (_button, track) => {
+    get("kindness-target").textContent = track
+      ? "Write a note of encouragement for " + track.artist + "."
+      : "Let an artist know what their music meant to you.";
+    openDialog("kindness");
+  },
+  "copy-kindness": () => {
+    const field = get("kindness-message");
+    return copyText(field.value, "Kindness message copied.", field);
+  },
+  share: (_button, track) => shareTrack(track),
+  "copy-share": () => {
+    const field = get("share-text");
+    return copyText(field.value, "Copied.", field);
+  },
+  "copy-logo": () => copyText(symbol, "Bandwidth symbol copied."),
+};
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.open) {
+    openDialog(button.dataset.open);
+  } else if (button.dataset.switch) {
+    button.closest("dialog").close();
+    openDialog(button.dataset.switch);
+  } else {
+    const id = button.dataset.track ?? button.closest("[data-track]")?.dataset.track;
+    actions[button.dataset.action]?.(button, trackById.get(id));
+  }
+});
+
+get("genres").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-genre]");
+  if (!button) return;
+  queryGenre = button.dataset.genre;
+  for (const chip of get("genres").querySelectorAll("button")) {
+    chip.setAttribute("aria-pressed", String(chip === button));
+  }
+  drawTracks();
+});
+search.addEventListener("input", drawTracks);
+balance.addEventListener("change", drawTracks);
+
+function auditionPalette(event) {
+  const option = event.target.closest('button[data-action="pick-theme"]');
+  if (option) get("theme-preview").dataset.theme = option.dataset.theme;
+}
+
+get("palette-options").addEventListener("focusin", auditionPalette);
+get("palette-options").addEventListener("pointerover", auditionPalette);
+
+get("kindness-presets").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  get("kindness-message").value = button.textContent;
+  updateKindness();
+});
+get("kindness-message").addEventListener("input", updateKindness);
+get("earnings").addEventListener("input", updateFund);
+get("contribution").addEventListener("input", updateFund);
+
+get("starter-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const artist = form.elements.artist.value.trim();
+  const title = form.elements.title.value.trim();
+  const file = form.elements.audio.files[0];
+  const result = get("starter-result");
+  if (!artist || !title) {
+    result.textContent = "Enter an artist name and track title.";
+    return;
+  }
+  if (!file || file.size === 0 || file.size > 20_000_000 || !/\.(mp3|wav|ogg|flac)$/i.test(file.name)) {
+    result.textContent = "Choose a non-empty MP3, WAV, Ogg or FLAC file under 20 MB.";
+    return;
+  }
+  result.textContent = "Demo catalogue entry ready for “" + title + "” by " + artist + ". The file stayed on this device.";
+});
+
+get("ballot").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const choice = form.elements.vote.value;
+  if (!choice) return;
+  get("ballot-result").textContent = "Demo choice recorded on this page: " + choice + ".";
+  for (const element of form.elements) element.disabled = true;
+});
+
+for (const event of ["play", "pause", "ended"]) audio.addEventListener(event, renderPlayer);
+for (const event of ["loadedmetadata", "durationchange", "timeupdate"]) audio.addEventListener(event, updateTimeline);
+audio.addEventListener("ended", () => changeTrack(1, true));
+audio.addEventListener("error", () => {
+  if (audio.dataset.track) notify("This track could not load. Choose another track or press play to retry.");
+});
+seek.addEventListener("input", () => { audio.currentTime = seek.valueAsNumber; });
+volume.addEventListener("input", () => { audio.volume = volume.valueAsNumber; });
+audio.volume = volume.valueAsNumber;
+
+function locateTrack() {
+  const id = location.hash.slice(1);
+  if (id.startsWith("track-") || id.startsWith("artist-")) {
+    get(id)?.scrollIntoView({ block: "center" });
+  }
+  for (const link of document.querySelectorAll(".main-nav a")) {
+    if (link.hash === location.hash) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+applyTheme(getPreference("appearance"));
+drawTracks();
+renderPlayer();
+updateFund();
+locateTrack();
+window.addEventListener("hashchange", locateTrack);

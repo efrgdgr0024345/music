@@ -44,4 +44,4 @@ Start with [CONSTITUTION.md](CONSTITUTION.md), the founding guardrails. Read the
 - [Standalone visual gallery](design/gallery.html) — 39 concept panels, calculators and design references
 - [Codex instructions](AGENTS.md)
 
-Standalone project. Current phase: founding documentation and prototype planning; no production service or licensed catalogue implied.
+Standalone project. The [Bandwidth listening preview](docs/PREVIEW.md) includes the first cPanel installer, original demo audio and local run instructions.

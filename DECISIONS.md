@@ -38,5 +38,9 @@ D12's palette is superseded as the default by D18; it is retained only as inspir
 | D27 | CONFIRMED | Explore artist-controlled Open Studios where audiences voluntarily observe artists creating music together live; future research, not an M1 requirement |
 | D28 | PROPOSED | Independent live delivery, consent-based collaboration, optional kindness/questions, portable signed creative history and artist-controlled archives; protocols and costs remain open |
 
+## Prototype delivery — 28 November 2026
+
+The founder requested Bandwidth’s usual one-file cPanel loader. The preview uses a checked GitHub commit and SHA-256 manifest to install the site and update the loader together. The AI Admin Research workspace is the temporary launch point. The website and installer use a dedicated child directory. This preserves the independent Bandwidth repository and the confirmed brand and hosting commitments (C09–C13).
+
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.
