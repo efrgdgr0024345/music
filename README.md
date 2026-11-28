@@ -7,11 +7,14 @@ Independent music discovery and sharing. We provide the connection; artists cont
 ## Founding principles
 - Artist ownership and portability, not platform dependency.
 - Familiar music listening experience without cloning Spotify.
+- Zero-cost entry for artists without money, including those using borrowed/shared devices; no credit card required for the free allowance.
 - Low-cost shared starter hosting with easy migration to artist-owned infrastructure and freedom to select compliant providers.
 - Direct audio delivery from the selected storage account to listeners, with seamless transitions between artists.
 - Artist-selected pricing and direct payment where feasible.
 - Fair discovery: progressively reduce automatic promotional advantage as exposure grows; never interfere with intentional searches or playback.
 - Human connection: voluntary artist stories, culture, beliefs, history, creative work, performances and ticket links.
+- Kindness messages: short, voluntary encouragement with youth safeguards.
+- Enable established artists to support emerging talent through a transparent funding mechanism; voluntary contributions are proposed, not approved financial policy.
 - Open standards, transparent recommendations, minimal costs, privacy and human control.
 
 ## Brand
@@ -19,10 +22,17 @@ Exact text logo: `ılIıı` (U+0131 U+006C U+0049 U+0131 U+0131).
 Wordmark: **ılIıı Bandwidth**. Share label: **ılIıı Artist Name**, linked to a stable artist or track URL. Supersedes paired-@ branding. Domain and trademark clearance remain undecided.
 
 ## Project documentation
+Start with [CONSTITUTION.md](CONSTITUTION.md), the founding guardrails. Read the [decision register](DECISIONS.md) to distinguish confirmed decisions from proposals.
+
 - [Foundation](FOUNDATION.md)
 - [Architecture](ARCHITECTURE.md)
 - [Discovery](DISCOVERY.md)
 - [Brand](BRAND.md)
+- [Community, free access, kindness and funding](COMMUNITY.md)
+- [Development roadmap](ROADMAP.md)
+- [Security, privacy and safeguarding](SECURITY.md)
+- [Acceptance tests and release gates](ACCEPTANCE.md)
+- [Contribution process](CONTRIBUTING.md)
 - [Codex instructions](AGENTS.md)
 
 Standalone project. Current phase: founding documentation and prototype planning; no production service or licensed catalogue implied.
