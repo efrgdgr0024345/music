@@ -201,7 +201,7 @@ h3 { font-size: 1.18rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
   font-size: clamp(3.15rem, 6vw, 6rem);
   font-weight: 770;
   line-height: .99;
-  letter-spacing: -.083em;
+  letter-spacing: -.071em;
 }
 .hero-description { max-width: 365px; color: var(--muted); font-size: clamp(.98rem, 1.3vw, 1.1rem); }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }

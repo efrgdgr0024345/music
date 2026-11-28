@@ -4,10 +4,10 @@ The preview pairs a monochrome public catalogue with colour palettes chosen in s
 
 ## First install on EasyAI
 
-1. Put the checked **loader.php** by itself into a new **aiadmin/bandwidth/** directory under the EasyAI document root.
+1. On the [AI Admin Research page](https://easyai.com.au/aiadmin/loader.php?view=research), select **Prepare Bandwidth installer** if the child installer has not been set up. For a manual install, put the checked **loader.php** by itself into a new **aiadmin/bandwidth/** directory under the EasyAI document root.
 2. Open [the Bandwidth installer](https://easyai.com.au/aiadmin/bandwidth/loader.php) over HTTPS and set and confirm a 6–12 digit installer PIN. Sign in on the next visit.
 3. Choose **Check GitHub** and **Install this checked commit**. Open [the Bandwidth preview](https://easyai.com.au/aiadmin/bandwidth/).
-4. The temporary launch point is the [AI Admin Research workspace](https://easyai.com.au/aiadmin/loader.php?view=research). The Research link uses the existing AI Admin release flow and appears once the Bandwidth child installation is present.
+4. The temporary launch point is the [AI Admin Research workspace](https://easyai.com.au/aiadmin/loader.php?view=research). The Research link appears once the Bandwidth child installation is present.
 
 The installer needs PHP 8.1 or newer, cURL and ZIP, verified HTTPS access to GitHub, and writable private storage above the document root on the same filesystem. It uses a separate PIN and private storage per installation. The child directory holds only the installer and the public demo. Upload into the child directory so the existing AI Admin entry point can still run.
 

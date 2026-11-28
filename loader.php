@@ -9,6 +9,7 @@ declare(strict_types=1);
 const BW_REPO = 'efrgdgr0024345/music';
 const BW_PREVIEW = 'bandwidth-preview';
 const BW_CHECK = 'bandwidth-site';
+const BW_VERSION = '0.1.1';
 const BW_LIMIT = 8 * 1024 * 1024;
 const BW_REQUIRED = ['index.html', 'assets/site.css', 'assets/app.js', 'assets/catalogue.js'];
 
@@ -29,7 +30,8 @@ function bwRequest(string $url, int $limit): string
         CURLOPT_SSL_VERIFYHOST => 2,
         CURLOPT_CONNECTTIMEOUT => 6,
         CURLOPT_TIMEOUT => 20,
-        CURLOPT_USERAGENT => 'Bandwidth-cPanel',
+        CURLOPT_USERAGENT => 'Bandwidth-cPanel/' . BW_VERSION,
+        CURLOPT_HTTPHEADER => ['Cache-Control: no-cache'],
         CURLOPT_WRITEFUNCTION => static function ($handle, string $chunk) use (&$body, $limit): int {
             if (strlen($body) + strlen($chunk) > $limit) {
                 return 0;
@@ -285,25 +287,27 @@ function bwActiveRelease(string $target): ?array
 
 function bwStage(string $target, string $private, string $sha, array $files): void
 {
-    $releases = "$target/bandwidth-releases";
-    bwDirectory($releases, 0755);
-    $destination = "$releases/$sha";
-    if (is_link($destination)) {
-        throw new BandwidthInstallerError('The release directory cannot be used safely.');
-    }
-    if (is_dir($destination)) {
-        foreach ($files as $path => $bytes) {
-            $installed = "$destination/$path";
-            if (realpath($installed) !== $installed || bwFile($installed, BW_LIMIT) !== $bytes) {
-                throw new BandwidthInstallerError('Existing release files differ from the checked commit.');
-            }
-        }
-        return;
-    }
-
-    $stage = "$private/release-" . bin2hex(random_bytes(8));
-    bwDirectory($stage, 0755);
+    $mask = umask(0022);
+    $stage = null;
     try {
+        $releases = "$target/bandwidth-releases";
+        bwDirectory($releases, 0755);
+        $destination = "$releases/$sha";
+        if (is_link($destination)) {
+            throw new BandwidthInstallerError('The release directory cannot be used safely.');
+        }
+        if (is_dir($destination)) {
+            foreach ($files as $path => $bytes) {
+                $installed = "$destination/$path";
+                if (realpath($installed) !== $installed || bwFile($installed, BW_LIMIT) !== $bytes) {
+                    throw new BandwidthInstallerError('Existing release files differ from the checked commit.');
+                }
+            }
+            return;
+        }
+
+        $stage = "$private/release-" . bin2hex(random_bytes(8));
+        bwDirectory($stage, 0755);
         foreach ($files as $path => $bytes) {
             $file = "$stage/$path";
             $directory = dirname($file);
@@ -316,7 +320,8 @@ function bwStage(string $target, string $private, string $sha, array $files): vo
             throw new BandwidthInstallerError('Could not publish the checked release files.');
         }
     } finally {
-        if (is_dir($stage)) {
+        umask($mask);
+        if ($stage !== null && is_dir($stage)) {
             $iterator = new RecursiveIteratorIterator(
                 new RecursiveDirectoryIterator($stage, FilesystemIterator::SKIP_DOTS),
                 RecursiveIteratorIterator::CHILD_FIRST
@@ -599,6 +604,7 @@ function bwPanel(string $directory, ?callable $request = null): void
   <?php elseif ($ready): ?>
     <section>
       <h2>Installed release</h2>
+      <p>Installer version <?= BW_VERSION ?></p>
       <?php if ($active): ?>
         <p><code><?= bwEscape($active['sha']) ?></code></p><p><a href="./">Open Bandwidth</a></p>
       <?php else: ?><p>Ready for the first install.</p><?php endif; ?>

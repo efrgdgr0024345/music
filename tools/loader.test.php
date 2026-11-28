@@ -94,7 +94,16 @@ try {
     expect(bwFile("$target/index.html", 1024) === 'Unmanaged page', 'An unrelated page was overwritten.');
     unlink("$target/index.html");
 
-    bwInstall($target, $private, $first, $payload);
+    $originalMask = umask(0077);
+    try {
+        bwInstall($target, $private, $first, $payload);
+        expect(umask() === 0077, 'The installation changed the caller’s umask.');
+        $public = "$target/bandwidth-releases/$older";
+        expect((fileperms("$public/assets") & 0777) === 0755, 'The release assets are not publicly traversable.');
+        expect((fileperms("$public/artists/midnight") & 0777) === 0755, 'Nested artist paths are not publicly traversable.');
+    } finally {
+        umask($originalMask);
+    }
     expect(bwActiveRelease($target) === $first, 'The first release did not activate.');
     expect(str_contains(bwFile("$target/index.html", 262144), "./bandwidth-releases/$older/assets/site.css"), 'The installed homepage points outside its release.');
 

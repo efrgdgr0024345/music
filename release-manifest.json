@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "loader_sha256": "43aabe9fd87a215d6b5071ba51b1404e5a700c3f97c945c2349cec60b39daf22",
+  "loader_sha256": "f6f826f5ce70adc6f3b84b93c894534e4266ae3282d22254669aa7da4ae2f3b0",
   "files": {
     "artists/field/cover.webp": "0ef44733ad2b41426ac2ad3cc598adce3a03d022c57d76ea2fe82a1e14bfa3d3",
     "artists/field/index.html": "703c3267e6348b6a7bfa8ec931a4f40911f1a3ce78ddbf2af9a5a98e4d95f492",
@@ -22,7 +22,7 @@
     "assets/inter.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
     "assets/mark.svg": "fedab2a84c014a4ce4ab4b8cc8620bccb97e8abb6a83922f1e18dc08312c030b",
     "assets/midnight-site.zip": "882bfd0ed154a3ddfa1f68899112dbb63b69d0a0229ddefb6f70709223c361b0",
-    "assets/site.css": "886fc542839a8f34c0cbd1c57f11773423af9bf294d686825d1c16f34bb2289b",
+    "assets/site.css": "a076003bed97ffb1857dac6240d5064d187200f1b574386edace6040ef55eb3d",
     "assets/studio.webp": "be2d91586a0fd153e98b0cc392958f0e3b2bdbdb7272c0efd26979ab83c4062a",
     "index.html": "81e8ee7e2b7ad42c6ab2950b6dd0be5248628c0df12c6fc4a3a0736cb35eb100"
   }
