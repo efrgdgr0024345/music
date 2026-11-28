@@ -1,9 +1,9 @@
 # Architecture — proposed, not implemented
 
 ## Separation
-Control plane: marketplace accounts, searchable catalogue, playlists, discovery, events, permissions, payment references, health status and minimal analytics.
+Control plane: minimum necessary marketplace accounts, opt-in searchable catalogue pointers, playlists, discovery, event pointers, permissions, payment references, health status and creator governance data. Minimise central storage and requests; collect no unnecessary site activity.
 Data plane: browser/player fetches audio directly from artist-controlled storage or the shared starter bucket. No marketplace audio proxy by default. Shared accounts still incur platform costs.
-Artist owns files and hosting account, not the public internet itself. Stable catalogue identifiers are independent of provider URLs.
+Artist owns files and hosting account, not the public internet itself. The artist's complete website (HTML/CSS/assets and music) is served directly by their cloud/service. Optional exportable templates; no mandatory central runtime or branding. Isolated free-start site hosting is the temporary exception. Migrate website and audio together. Never execute artist code in marketplace origin or forward marketplace credentials. See PERSONALISATION.md and GOVERNANCE.md. Stable catalogue identifiers are independent of provider URLs.
 
 ## Provider strategy
 Start with Cloudflare R2 Standard as a candidate for shared hosting (historically attractive egress pricing; recheck terms, request costs and quotas). Later adapters/templates for AWS S3, Backblaze B2, DigitalOcean Spaces, cPanel and ordinary HTTPS servers. No provider lock-in. Avoid requiring a VPS per artist.
