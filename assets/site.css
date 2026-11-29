@@ -129,6 +129,30 @@ h3 { font-size: 1.18rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
   background: var(--accent);
   color: var(--on-accent);
   transition: none;
+  position: relative;
+  overflow: hidden;
+}
+.choice-sweep:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  mask-image: linear-gradient(to bottom left,
+    #000 calc(var(--choice-reveal) - 16%),
+    transparent var(--choice-reveal));
+  animation: choice-sweep 3.6s ease-in-out both;
+  pointer-events: none;
+}
+@property --choice-reveal {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes choice-sweep {
+  from { --choice-reveal: 0%; }
+  to { --choice-reveal: 116%; }
 }
 .choice-button:hover { box-shadow: inset 0 0 0 1px currentColor; }
 .button-outline { border-color: var(--line); }

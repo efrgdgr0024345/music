@@ -12,9 +12,12 @@ const balance = get("discovery-balance");
 const grid = get("tracks");
 const toast = get("toast");
 const choiceButton = get("choice-button");
+const choiceSweep = get("choice-sweep");
+const reducedChoiceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const iconUrl = new URL("icons.svg", import.meta.url).href;
 const storagePrefix = "bandwidth.demo.v1.";
 let toastTimer;
+let choiceTimer;
 let appearanceRun = 0;
 let queryGenre = "";
 let activeTrack = tracks[0];
@@ -37,18 +40,55 @@ function setPreference(key, value) {
   }
 }
 
-function pickGuestChoiceTheme() {
-  const previous = getPreference("choice-theme");
+function pickGuestChoiceTheme(previous) {
   const available = palettes
     .map((name) => name.toLowerCase())
     .filter((key) => key !== "original" && key !== "paper" && key !== previous);
-  const choice = available[Math.floor(Math.random() * available.length)];
-  setPreference("choice-theme", choice);
-  return choice;
+  return available[Math.floor(Math.random() * available.length)];
 }
 
-const guestChoiceTheme = pickGuestChoiceTheme();
+let guestChoiceTheme = pickGuestChoiceTheme(getPreference("choice-theme"));
 choiceButton.dataset.theme = guestChoiceTheme;
+setPreference("choice-theme", guestChoiceTheme);
+
+function pauseGuestChoice() {
+  clearTimeout(choiceTimer);
+  choiceSweep.hidden = true;
+}
+
+function scheduleGuestChoice() {
+  pauseGuestChoice();
+  if (document.documentElement.dataset.personalised || document.hidden || reducedChoiceMotion.matches
+      || !CSS.registerProperty || !CSS.supports("mask-image", "linear-gradient(black, transparent)")) return;
+
+  choiceTimer = setTimeout(() => {
+    if (choiceButton.matches(":hover, :focus") || document.querySelector("dialog[open]")) {
+      scheduleGuestChoice();
+      return;
+    }
+    const next = pickGuestChoiceTheme(guestChoiceTheme);
+    choiceSweep.dataset.theme = next;
+    choiceSweep.hidden = false;
+    const animation = choiceSweep.getAnimations()[0];
+    const commit = () => {
+      if (choiceSweep.hidden) return;
+      guestChoiceTheme = next;
+      choiceButton.dataset.theme = next;
+      setPreference("choice-theme", next);
+      scheduleGuestChoice();
+    };
+    if (animation) animation.finished.then(commit, () => {});
+    else commit();
+  }, 4200);
+}
+
+choiceButton.addEventListener("focus", pauseGuestChoice);
+choiceButton.addEventListener("blur", scheduleGuestChoice);
+choiceButton.addEventListener("pointerenter", pauseGuestChoice);
+choiceButton.addEventListener("pointerleave", scheduleGuestChoice);
+document.addEventListener("visibilitychange", scheduleGuestChoice);
+reducedChoiceMotion.addEventListener("change", scheduleGuestChoice);
+scheduleGuestChoice();
 
 const storedTracks = getPreference("saved");
 const savedTracks = new Set(Array.isArray(storedTracks) ? storedTracks.filter((id) => trackById.has(id)) : []);
@@ -265,10 +305,12 @@ function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.personalised = "true";
     choiceButton.dataset.theme = theme;
+    pauseGuestChoice();
   } else {
     delete document.documentElement.dataset.theme;
     delete document.documentElement.dataset.personalised;
     choiceButton.dataset.theme = guestChoiceTheme;
+    scheduleGuestChoice();
   }
 }
 
