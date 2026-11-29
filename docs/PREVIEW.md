@@ -1,6 +1,6 @@
 # Bandwidth listening preview
 
-The preview pairs a monochrome public catalogue with colour palettes chosen in simulated signup. Each page load starts in monochrome with one rotating colour on the Why choice matters button. While browsing as a guest, the button cycles through those colours with a diagonal fade. The button follows the selected palette during simulated signup. Reduced motion keeps the guest button colour still. Choosing a palette sends a water-like ripple across the listening space. The last palette is remembered in the picker. With reduced motion, the colours apply immediately. Try the player, queue, genre filters, search, saved music, Kindness, artist dashboard and hosting export, Forward Fund calculator and creator ballot. The artist sites are separately portable examples. They bring their own layout, artwork and audio and do not need the catalogue application to run.
+The preview pairs a monochrome public catalogue with colour palettes chosen in simulated signup. Each page load starts in monochrome with one rotating colour on the Why choice matters button. While browsing as a guest, the button cycles through those colours with a diagonal fade. The button follows the selected palette during simulated signup. Reduced motion keeps the guest button colour still. Choosing a palette sends a water-like ripple across the listening space. Reloading the homepage clears the selected palette and other demo settings for a fresh test. With reduced motion, the colours apply immediately. Try the player, queue, genre filters, search, saved music, Kindness, artist dashboard and hosting export, Forward Fund calculator and creator ballot. The artist sites are separately portable examples. They bring their own layout, artwork and audio and do not need the catalogue application to run.
 
 ## First install on EasyAI
 
@@ -32,13 +32,13 @@ See [media credits](../assets/credits.txt) for photograph, font and generated-fi
 
 ## Preview scope
 
-The player uses original MP3 recordings. Personal themes, interests and saved tracks stay in browser storage and can be cleared from Appearance. The free-start form previews file metadata locally. Kindness copies a note, the Forward Fund does arithmetic, and the ballot records a choice on the current page. Accounts, public upload, payments, message delivery, live performances and live voting are later work.
+The player uses original MP3 recordings. Personal themes, interests and saved tracks can be cleared by reloading the homepage or ending the demo from Appearance. The free-start form previews file metadata locally. Kindness copies a note, the Forward Fund does arithmetic, and the ballot records a choice on the current page. Accounts, public upload, payments, message delivery, live performances and live voting are later work.
 
 Independent HTTPS artist and starter origins need authorised hosting before network delivery, bounded prebuffer, range seeking and migration can be verified across hosts. The included tests check local manifest integrity and stable IDs with rebased fixture URLs.
 
 ## Signup preferences
 
-**Join Bandwidth** opens the palette picker. The John F. Kennedy quotation starts to fade in half a second before the colour wash ends. The Bandwidth wordmark and “Giving back control to the artist is your choice” follow automatically. With reduced motion, the palette applies instantly and the scenes hold without fades.
+**Join Bandwidth** opens the palette picker. The John F. Kennedy quotation starts to fade in half a second before the colour wash ends and has a 6.24-second scene. The Bandwidth wordmark and “Giving back control to the artist is your choice” follow automatically. With reduced motion, the palette applies instantly and the scenes hold without fades.
 
 The interest screen starts with the **Local artists** slider, followed by Music, Poetry and Other interests. Selecting an interest makes space for its slider directly below the selected button. At 85 or higher, optional styles or topics fade in. The choices are editable from **Appearance → Your interests**. They stay in browser storage and the current catalogue order is independent of them.
 

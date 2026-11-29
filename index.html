@@ -198,7 +198,7 @@
         <button class="icon-button" type="button" data-open="library" aria-label="Saved music" title="Saved music"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#bookmark"></use></svg></button>
         <button class="icon-button" type="button" data-open="queue" aria-label="Play queue" title="Play queue"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#queue"></use></svg></button>
         <button class="icon-button volume-button" type="button" data-action="mute" aria-label="Mute" title="Mute"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#volume"></use></svg></button>
-        <input class="volume-input" id="volume" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="Volume">
+        <input class="volume-input" id="volume" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="Volume" autocomplete="off">
       </div>
       <audio id="audio" preload="none"></audio>
     </div>
@@ -220,14 +220,14 @@
   <dialog id="discovery-info" class="dialog" aria-labelledby="discovery-title">
     <div class="dialog-heading"><h2 id="discovery-title">How discovery works</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close discovery settings">×</button></div>
     <p>Fresh finds can put artists with fewer recent opportunities higher in the list. This preview uses fictional exposure counts. Search, saved music and the play queue follow your choices.</p>
-    <label class="check-row"><input id="discovery-balance" type="checkbox" checked> Give less-heard artists priority in suggestions</label>
+    <label class="check-row"><input id="discovery-balance" type="checkbox" autocomplete="off" checked> Give less-heard artists priority in suggestions</label>
     <button class="button button-outline" type="button" data-switch="governance">Explore creator governance</button>
   </dialog>
 
   <dialog id="signup-intro" class="dialog signup-intro" aria-labelledby="signup-intro-title" aria-describedby="signup-intro-scenes">
     <h2 id="signup-intro-title" class="sr-only">Welcome to Bandwidth</h2>
     <div id="signup-intro-scenes" class="signup-intro-scenes" aria-live="polite" aria-atomic="true">
-      <figure class="signup-quote" data-intro-scene="7800" hidden>
+      <figure class="signup-quote" data-intro-scene="6240" hidden>
         <blockquote><p>“If art is to nourish the roots of our culture, society must set the artist free to follow his vision wherever it takes him.”</p></blockquote>
         <figcaption>John F. Kennedy</figcaption>
       </figure>
@@ -241,7 +241,7 @@
       <div class="dialog-heading"><h2 id="listening-title">What moves you?</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close listening interests">×</button></div>
       <div class="interest-local">
         <div class="interest-label"><label for="local-artists">Local artists</label><output for="local-artists" aria-hidden="true">50%</output></div>
-        <input id="local-artists" type="range" min="0" max="100" step="5" value="50" autofocus>
+        <input id="local-artists" type="range" min="0" max="100" step="5" value="50" autocomplete="off" autofocus>
       </div>
       <div class="interest-topics">
         <details class="interest-topic" name="listening-topic" data-topic="music">
@@ -260,7 +260,7 @@
       <p id="interest-slider-hint" class="sr-only">Set your interest to 85 or higher to explore more specific styles or topics.</p>
     </div>
     <div class="actions listening-actions">
-      <small class="muted">Signup preview · Saved in this browser</small>
+      <small class="muted">Signup preview · Reload to reset</small>
       <button class="button button-light" type="button" data-action="close">Done</button>
     </div>
   </dialog>
@@ -302,7 +302,7 @@
       <button type="button" aria-pressed="false">I’m glad I discovered your music.</button>
     </div>
     <label class="stacked-label" for="kindness-message">Your message</label>
-    <textarea id="kindness-message" rows="3" maxlength="250" aria-describedby="kindness-count"></textarea>
+    <textarea id="kindness-message" rows="3" maxlength="250" aria-describedby="kindness-count" autocomplete="off"></textarea>
     <p class="muted compact" id="kindness-count">0/250 characters</p>
     <button class="button button-light" type="button" data-action="copy-kindness" disabled>Copy kindness message</button>
     <p class="muted compact">Preview only. This message stays on your device.</p>
@@ -311,7 +311,7 @@
   <dialog id="starter" class="dialog" aria-labelledby="starter-title">
     <div class="dialog-heading"><h2 id="starter-title">Publish your first track</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close free-start preview">×</button></div>
     <p class="muted">Free-start preview. Use a demo file to see the steps. Your file stays on this device.</p>
-    <form id="starter-form" class="stacked-form">
+    <form id="starter-form" class="stacked-form" autocomplete="off">
       <label>Artist name<input name="artist" type="text" maxlength="60" autocomplete="off" required></label>
       <label>Track title<input name="title" type="text" maxlength="80" autocomplete="off" required></label>
       <label>Audio file <span class="muted">(MP3, WAV, Ogg or FLAC, up to 20 MB in this demo)</span><input name="audio" type="file" accept=".mp3,.wav,.ogg,.flac" required></label>
@@ -339,9 +339,9 @@
     <div class="dialog-heading"><h2 id="fund-title">Bandwidth Forward Fund</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close Forward Fund">×</button></div>
     <p class="muted">Simulated voluntary contributions for emerging artists. Examples include recording, instruments, independent hosting and education.</p>
     <label class="range-label" for="earnings">Monthly artist earnings <output id="earnings-value" for="earnings">A$10,000</output></label>
-    <input id="earnings" type="range" min="0" max="100000" step="500" value="10000">
+    <input id="earnings" type="range" min="0" max="100000" step="500" value="10000" autocomplete="off">
     <label class="range-label" for="contribution">Voluntary contribution <output id="contribution-value" for="contribution">2%</output></label>
-    <input id="contribution" type="range" min="0" max="10" step="0.5" value="2">
+    <input id="contribution" type="range" min="0" max="10" step="0.5" value="2" autocomplete="off">
     <div class="fund-results">
       <div><span>Artist retains monthly</span><output id="retains" for="earnings contribution">A$9,800</output></div>
       <div><span>Supports emerging artists monthly</span><output id="supports" for="earnings contribution">A$200</output></div>
@@ -359,7 +359,7 @@
       <p>Give underexposed tracks more places in automatic suggestions while preserving deliberate listening choices.</p>
       <details><summary>Read the sample AI summary</summary><p>Supporters expect more openings for first releases. A minority asks that the policy consider relevance and the smaller catalogue available in some genres.</p></details>
     </article>
-    <form id="ballot" class="stacked-form">
+    <form id="ballot" class="stacked-form" autocomplete="off">
       <fieldset><legend>Demo ballot</legend>
         <label class="check-row"><input type="radio" name="vote" value="Support" required> Support</label>
         <label class="check-row"><input type="radio" name="vote" value="Request changes"> Request changes</label>

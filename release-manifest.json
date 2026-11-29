@@ -16,7 +16,7 @@
     "artists/soft/index.html": "7a90e54a84b196076bb19b37798291d17501839d828c6e105ee129ccc0e1e541",
     "artists/soft/manifest.json": "9edafa85f148342549de9ed895da4eab1e1c091518e5ec793b7b9fa13abf451a",
     "artists/soft/track.mp3": "dd1cf890ee8d60414f3846e805e68369e7e10b5d5208530b29a2a40e7e5f7082",
-    "assets/app.js": "be0e1c7471981676f4735afda272254e3ae53d9b4ef0084317aa80cd474a7af9",
+    "assets/app.js": "fa54e81042be1220a249dd332c2da14e7b6ef079028bd57b9f4df1f7d55c10a2",
     "assets/catalogue.js": "369bd53da28db1e7c7912c95ad0957064c9564289b75241b67dd29476153d403",
     "assets/choices.css": "ae60181fd45a20002ac7e89d11d03fe4f33baf73528a5d540fb07e990919d581",
     "assets/credits.txt": "3225093e257be969d4c00f1a137e910993298eac54cecbc875ac3521a069c572",
@@ -30,7 +30,7 @@
     "assets/signup-intro.js": "25e535e8509fda89e47a5741d7d80d0d9a1cb12fb05f4f26ef1ca2b50bb275ac",
     "assets/site.css": "0b4b5116f69c3160e32db3da3160f0086b1400dbfa1f3825123e79e4e56ff6bb",
     "assets/studio.webp": "19ed7a8c8a410af622b00049be621c984919d3b4241811048dfc61d549754521",
-    "index.html": "69eda997b5e4a9300256069dfdcfd29447dc8a09e2ec7c45b6784a50fc876d1d",
+    "index.html": "9eb9fa7adc444f3a2e5be53cec972c2d976baeeab4c0a18edd20d67793c50f70",
     "why-choice-matters.html": "7abd5b993f98459a4a21851881f6d53580a416c4e4ac3405838a46e3b7e503d4"
   }
 }

@@ -42,6 +42,20 @@ function setPreference(key, value) {
   }
 }
 
+if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+  for (const key of ["appearance", "interests", "saved"]) setPreference(key, null);
+  if (!location.hash) {
+    const scrollRestoration = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    window.addEventListener("pageshow", () => {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        history.scrollRestoration = scrollRestoration;
+      });
+    }, { once: true });
+  }
+}
+
 const clearListeningInterests = setupListeningInterests(
   get("listening"), get("interest-panel"), getPreference("interests"),
   (interests) => setPreference("interests", interests)
