@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "loader_sha256": "94c4415800a6f772c455c0c6fd3d9ddc03401b6fcfb8e1d3f7dce235170fd419",
+  "loader_sha256": "e12fe1ea8d3134fce956326d554ff4648134228e0b8ea5852822be184b2b7e93",
   "files": {
     "artists/field/cover.webp": "2b550df203e026fe4b6b15e184246828156a3755b3bd64120e869760c17b0c9b",
-    "artists/field/index.html": "703c3267e6348b6a7bfa8ec931a4f40911f1a3ce78ddbf2af9a5a98e4d95f492",
+    "artists/field/index.html": "0ab9c086b57fabb949375b486bb525e49688d3e734f64d3f1e01fc99e1ce901d",
     "artists/field/manifest.json": "f27647c899af81f1d18b339bcc60ce158ca6f8970fd2f78866f53752b2ab45ff",
     "artists/field/track.mp3": "8aa25f099e0182503206a5ecb34bd306e3022a73d5e4bdd315766ba1fbd18c7c",
     "artists/midnight/cover.webp": "ec3622bd4d875ba3678fb6505555575fed30da19cf6b53887c6d0f67fb68c650",
-    "artists/midnight/index.html": "4588a1e298c8d16b87ff693cdc86dd9b579e5aefb2d9578cfdd8cc6cf060b3c8",
+    "artists/midnight/index.html": "8854751acceb2405512c116c9eca02837ed5ca2bfbe5db728da06ab9ac74857a",
     "artists/midnight/manifest.json": "36d9edacf83e9786fed3228160c4529f17fec0a4b9c9e3b980c38490eaf9540b",
     "artists/midnight/track.mp3": "fbfbbea922de807ae5cdb628abf84772012c7dc8a607c2a4b1f01359afe8903b",
     "artists/soft/cover.webp": "30e6e560278d15d8eb8728af35a20016db402a380803f7fab387b6f5b6925be9",
-    "artists/soft/index.html": "7bb3daa835b146564f685dae73e88f9e3c1358b25709cd0f919d6827f0c59389",
+    "artists/soft/index.html": "7a90e54a84b196076bb19b37798291d17501839d828c6e105ee129ccc0e1e541",
     "artists/soft/manifest.json": "9edafa85f148342549de9ed895da4eab1e1c091518e5ec793b7b9fa13abf451a",
     "artists/soft/track.mp3": "dd1cf890ee8d60414f3846e805e68369e7e10b5d5208530b29a2a40e7e5f7082",
-    "assets/app.js": "558223ea860affb147677d95544bd7d7a6901a3f45e4a4880f7cee449052e804",
+    "assets/app.js": "5d563ed1258ec6db9523b3e9f7505f11605e09cdd9214ebf635b537eecc2e053",
     "assets/catalogue.js": "369bd53da28db1e7c7912c95ad0957064c9564289b75241b67dd29476153d403",
     "assets/choices.css": "ae60181fd45a20002ac7e89d11d03fe4f33baf73528a5d540fb07e990919d581",
     "assets/credits.txt": "6c6f780f16ebf2c618eb145003fc247d12661e0e3577fd84933eb1007511c88e",
@@ -22,10 +22,11 @@
     "assets/inter-license.txt": "5dd548d31a85f756e01d63e00d7faf1e324103ed3e9102fcbbabf2cc2db6dd39",
     "assets/inter.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
     "assets/mark.svg": "fedab2a84c014a4ce4ab4b8cc8620bccb97e8abb6a83922f1e18dc08312c030b",
-    "assets/midnight-site.zip": "9c80ef0cd60eea5b6c216431ae9c0cf654629d89abb8da7d2323046d08d00c00",
-    "assets/site.css": "7eefa8688c490c200cf04b7db32dce5eba763c6cfb81c3f40e33c7d40d459e5b",
+    "assets/meter.css": "33bc65b3f3debe62a0a41479ccb93e3dcaa948c4608689431b254eb1e81f1f0f",
+    "assets/midnight-site.zip": "41e2f2647c2ab936c4eb836a918d3890e7168762a428786ee96d2ccc69e74d13",
+    "assets/site.css": "100a62ff3d6500176276ed78eb82a8b1c8aa867c11c6c2447af102a77e58a4cf",
     "assets/studio.webp": "19ed7a8c8a410af622b00049be621c984919d3b4241811048dfc61d549754521",
-    "index.html": "20d2524ba94a249924a5e0059001cabdf5abb83e5fc0a806c5d2ad866830dff7",
-    "why-choice-matters.html": "8aee77382d70b8c782aca956a314f070379f1a90734e64330f2808e8e6279451"
+    "index.html": "1710a8a4b467c0c51341673ecbfffd46ecc1918b8cfa948fe598e46b7d629fb8",
+    "why-choice-matters.html": "7abd5b993f98459a4a21851881f6d53580a416c4e4ac3405838a46e3b7e503d4"
   }
 }

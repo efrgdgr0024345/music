@@ -62,3 +62,15 @@ test("portable artist manifests identify original, intact audio without changing
     assert.match(readFileSync(new URL(track.artistPage), "utf8"), /Local artist-site fixture/);
   }
 });
+
+
+test("standalone Bandwidth wordmarks use the shared meter and keep the exact symbol", () => {
+  const css = readFileSync(new URL("assets/meter.css", root), "utf8").trimEnd();
+  for (const path of ["loader.php", "artists/field/index.html", "artists/midnight/index.html", "artists/soft/index.html"]) {
+    const page = readFileSync(new URL(path, root), "utf8");
+    const mirrored = page.split("/* Bandwidth meter: start */\n")[1]?.split("    /* Bandwidth meter: end */")[0];
+    assert.ok(mirrored, path);
+    assert.equal(mirrored.replace(/^ {4}/gm, "").trimEnd(), css, path);
+    assert.match(page, /<span hidden>ılIıı<\/span><span class="mark-meter" aria-hidden="true">(?:<i><\/i>){5}<\/span>/, path);
+  }
+});

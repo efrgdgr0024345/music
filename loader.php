@@ -563,7 +563,7 @@ function bwPanel(string $directory, ?callable $request = null): void
     h1{font-size:clamp(2rem,7vw,3.7rem);line-height:1;letter-spacing:-.065em;margin:7px 0 16px}
     p{margin:10px 0;color:#c9c9c9}
     a{color:inherit;text-underline-offset:4px}
-    .mark{font-weight:750}
+    .mark{display:inline-flex;align-items:baseline;gap:.4em;font-weight:750}
     section{margin:16px 0;padding:18px;border:1px solid #444;background:#161616;border-radius:12px}
     label{display:grid;gap:5px;margin:8px 0 12px}
     input{font:inherit;padding:8px;border:1px solid #666;border-radius:6px;background:#101010;color:inherit}
@@ -573,11 +573,42 @@ function bwPanel(string $directory, ?callable $request = null): void
     .actions{display:flex;flex-wrap:wrap;gap:8px}
     .status{color:#fff;border-left:3px solid #aaa;padding-left:12px}
     code{overflow-wrap:anywhere}
+    /* Bandwidth meter: start */
+    .mark-meter {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: .12em;
+      height: .83em;
+    }
+    .mark-meter i {
+      width: .15em;
+      height: 100%;
+      background: currentColor;
+      transform: scaleY(var(--rest));
+      transform-origin: bottom;
+      animation: meter-level 1.27s steps(5, end) 3;
+      animation-delay: var(--delay);
+    }
+    .mark-meter i:nth-child(1) { --rest: .62; --delay: -.36s; }
+    .mark-meter i:nth-child(2) { --rest: .92; --delay: -.67s; }
+    .mark-meter i:nth-child(3) { --rest: 1; --delay: -.11s; }
+    .mark-meter i:nth-child(4) { --rest: .66; --delay: -.91s; }
+    .mark-meter i:nth-child(5) { --rest: .62; --delay: -1.1s; }
+    @keyframes meter-level {
+      0%, 100% { transform: scaleY(var(--rest)); }
+      25% { transform: scaleY(.44); }
+      50% { transform: scaleY(1); }
+      75% { transform: scaleY(.58); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mark-meter i { animation: none; }
+    }
+    /* Bandwidth meter: end */
   </style>
 </head>
 <body>
 <main>
-  <span class="mark">ılIıı Bandwidth</span>
+  <span class="mark"><span hidden>ılIıı</span><span class="mark-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Bandwidth</span>
   <h1>Website installer</h1>
   <p>Install and update the Bandwidth preview from a checked GitHub commit.</p>
   <?php if ($error !== ''): ?><p class="status" role="alert"><?= bwEscape($error) ?></p><?php endif; ?>

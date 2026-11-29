@@ -597,6 +597,12 @@ function locateTrack() {
   }
 }
 
+const footerMeter = document.querySelector(".site-footer .mark-meter");
+const footerMeterObserver = new IntersectionObserver(([entry]) => {
+  footerMeter.toggleAttribute("data-in-view", entry.isIntersecting);
+});
+footerMeterObserver.observe(footerMeter);
+
 drawTracks();
 renderPlayer();
 updateFund();
