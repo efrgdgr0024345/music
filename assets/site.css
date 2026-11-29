@@ -277,6 +277,29 @@ html[data-personalised="true"]:not([data-theme="original"], [data-theme="paper"]
   background: var(--surface);
   border-radius: 12px;
 }
+.poetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.1vw, 25px);
+}
+.poem-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: start;
+  padding: clamp(20px, 3.6vw, 42px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.poem-card h3 { font: 400 clamp(1.65rem, 4vw, 2.75rem)/1.1 Georgia, serif; letter-spacing: -.035em; }
+.poem-byline { margin-top: .4rem; color: var(--muted); font-size: .85rem; }
+.poem-card blockquote {
+  margin: clamp(1.25rem, 3vw, 2rem) 0;
+  font: italic clamp(1.05rem, 2.3vw, 1.3rem)/1.65 Georgia, serif;
+}
+@media (max-width: 580px) {
+  .poetry-grid { grid-template-columns: 1fr; }
+}
 .release-card { position: relative; overflow: hidden; min-width: 0; scroll-margin-top: 16px; }
 .release-card:target { outline: 2px solid var(--accent); outline-offset: 3px; }
 .cover-frame { position: relative; isolation: isolate; background: #292929; }

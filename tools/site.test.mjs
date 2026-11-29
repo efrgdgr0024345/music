@@ -66,7 +66,7 @@ test("portable artist manifests identify original, intact audio without changing
 
 test("standalone Bandwidth wordmarks use the shared meter and keep the exact symbol", () => {
   const css = readFileSync(new URL("assets/meter.css", root), "utf8").trimEnd();
-  for (const path of ["loader.php", "artists/field/index.html", "artists/midnight/index.html", "artists/soft/index.html"]) {
+  for (const path of ["loader.php", "artists/field/index.html", "artists/midnight/index.html", "artists/soft/index.html", "artists/mara-fen/index.html", "artists/rowan-quill/index.html"]) {
     const page = readFileSync(new URL(path, root), "utf8");
     const mirrored = page.split("/* Bandwidth meter: start */\n")[1]?.split("    /* Bandwidth meter: end */")[0];
     assert.ok(mirrored, path);

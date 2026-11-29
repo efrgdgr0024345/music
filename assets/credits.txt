@@ -11,4 +11,7 @@ The homepage displays the covers in grayscale until the visitor chooses a palett
 The artist names and stories are fictional. See tools/generate-fixtures.py in
 the source repository for the synthesis and image-generation process.
 
+The house I carry and A small weather are original poems written for this demo.
+Mara Fen and Rowan Quill are fictional poets.
+
 Inter is distributed under the SIL Open Font License 1.1. See inter-license.txt.
