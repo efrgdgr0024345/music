@@ -4,7 +4,7 @@ The preview pairs a monochrome public catalogue with colour palettes chosen in s
 
 ## First install on EasyAI
 
-1. For a fresh install, upload the checked **loader.php** into the **music/** directory under the EasyAI document root.
+1. For a fresh install, upload the [current loader.php](https://raw.githubusercontent.com/efrgdgr0024345/music/main/loader.php) into the **music/** directory under the EasyAI document root.
 2. Open [the Bandwidth installer](https://easyai.com.au/music/loader.php) over HTTPS and set and confirm a 6–12 digit installer PIN. Sign in on the next visit.
 3. Choose **Check GitHub** and **Install this checked commit**. Open [the Bandwidth preview](https://easyai.com.au/music/).
 
@@ -18,7 +18,7 @@ Use the same installer and PIN. The console shows the exact commit after its **b
 
 ## Run locally
 
-From the repository root, run **python3 -m http.server 8000** and open **http://localhost:8000/**. The relative-path build also works in a static web directory. Publish just **index.html**, **assets/** and **artists/** when using static hosting.
+From the repository root, run **python3 -m http.server 8000** and open **http://localhost:8000/**. The relative-path build also works in a static web directory. Publish just **index.html**, **why-choice-matters.html**, **assets/** and **artists/** when using static hosting.
 
 Regenerate the tracked manifest with **node tools/release-manifest.mjs** whenever website or loader files change. Local checks:
 

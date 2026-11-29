@@ -9,7 +9,7 @@ const artists = readdirSync(new URL("artists/", root), { withFileTypes: true })
     const path = "artists/" + entry.name + "/";
     return readdirSync(new URL(path, root)).map((name) => path + name);
   });
-const files = ["index.html", ...assets, ...artists].sort();
+const files = ["index.html", "why-choice-matters.html", ...assets, ...artists].sort();
 const digest = (path) => createHash("sha256").update(readFileSync(new URL(path, root))).digest("hex");
 const generated = JSON.stringify({
   schema: 1,

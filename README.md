@@ -5,6 +5,9 @@
 Independent music discovery and sharing. We provide the connection; artists control their music, hosting, distribution and earnings.
 
 ## Founding principles
+
+[Why These Choices Matter](WHY_CHOICES_MATTER.md) sets out the reasons behind Bandwidth’s design.
+
 - Artist ownership and portability, not platform dependency.
 - Familiar music listening experience without cloning Spotify.
 - Zero-cost entry for artists without money, including those using borrowed/shared devices; no credit card required for the free allowance.

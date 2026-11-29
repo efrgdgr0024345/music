@@ -16,6 +16,7 @@
     "artists/soft/track.mp3": "dd1cf890ee8d60414f3846e805e68369e7e10b5d5208530b29a2a40e7e5f7082",
     "assets/app.js": "3d2e67d2c65a4471bcb68e28fe93b5cf1c54b8eaa60d139ba33f3d506f3361a5",
     "assets/catalogue.js": "369bd53da28db1e7c7912c95ad0957064c9564289b75241b67dd29476153d403",
+    "assets/choices.css": "ae60181fd45a20002ac7e89d11d03fe4f33baf73528a5d540fb07e990919d581",
     "assets/credits.txt": "6c6f780f16ebf2c618eb145003fc247d12661e0e3577fd84933eb1007511c88e",
     "assets/icons.svg": "72496033b2107ae97145a511ed312fe5e3b468eae2b4206f71d7eb6a7fd571dd",
     "assets/inter-license.txt": "5dd548d31a85f756e01d63e00d7faf1e324103ed3e9102fcbbabf2cc2db6dd39",
@@ -24,6 +25,7 @@
     "assets/midnight-site.zip": "9c80ef0cd60eea5b6c216431ae9c0cf654629d89abb8da7d2323046d08d00c00",
     "assets/site.css": "1280c21a23fc1e8b743171ded88fa6664fb05ebe71cb5a0d1203960724041a78",
     "assets/studio.webp": "19ed7a8c8a410af622b00049be621c984919d3b4241811048dfc61d549754521",
-    "index.html": "28dbbea8d661fb542f2813764914a4c9045ccb7c2f638499e383a914944d3e2c"
+    "index.html": "325d273637e680e0e73757e5d39465d470267c18d9d67cbbdc205f7de78d51db",
+    "why-choice-matters.html": "b6ce36042a632dd4e0530f588a494fe0fe050d2696b557d6baf389d8330a68ca"
   }
 }

@@ -42,5 +42,13 @@ D12's palette is superseded as the default by D18; it is retained only as inspir
 
 The founder requested Bandwidth’s usual one-file cPanel loader. The preview uses a checked GitHub commit and SHA-256 manifest to install the site and update the loader together. The AI Admin Research workspace is the temporary launch point. The website and installer use a dedicated child directory. This preserves the independent Bandwidth repository and the confirmed brand and hosting commitments (C09–C13).
 
+## Design rationale — 29 November 2026
+
+| ID | Status | Decision |
+|---|---|---|
+| D29 | CONFIRMED | Use [Why These Choices Matter](WHY_CHOICES_MATTER.md) as core design guidance and explain it publicly. The guide covers voluntary platform support, community-run marketplaces and artist-controlled portable identity alongside the founding commitments. |
+
+The software licence, financial arrangements and identity implementation still require decisions. Any transfer involving listener data must respect their consent and privacy.
+
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.

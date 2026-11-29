@@ -4,6 +4,8 @@
 
 Reference assets and panel styling, not a production application or a mandatory artist-site template. The exact wordmark, public monochrome rule, post-signup personal colours and full artist control in BRAND.md / PERSONALISATION.md take precedence over any aesthetic proposal.
 
+Use [Why These Choices Matter](../WHY_CHOICES_MATTER.md) to guide product and design choices.
+
 ## Visual references
 - [Reconstructed conversation gallery](gallery.html) — 39 HTML/SVG concepts including historical branding, playback, calculators, dashboards, personal themes, kindness, governance and Open Studios; not a production app. Exact transient original photographs are unavailable.
 - [Guest home and persistent player](guest-home.svg)

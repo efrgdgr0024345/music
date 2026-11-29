@@ -23,6 +23,9 @@ Status: founding guardrails, 28 November 2026. This document consolidates founde
 | C14 | Equal creator votes and AI-assisted deliberation govern discovery | Company, donor or AI control of algorithm policy, weighted votes, autonomous deployment |
 
 ## Product decision test
+
+Use [Why These Choices Matter](WHY_CHOICES_MATTER.md) to understand the reasons behind these commitments and apply them to design reviews.
+
 For every feature, ask: Does it make creators more independent? Does it give new talent meaningful opportunities? Does it protect listener choice? Does it lower barriers? Does it create genuine connection? Does it make costs and rights understandable? Could someone leave without losing their work? What happens to the least resourced participant?
 If a feature undermines a commitment, stop and raise the conflict. Do not disguise a business-model change as a technical refactor.
 

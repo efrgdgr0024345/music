@@ -107,6 +107,9 @@ try {
     expect(bwActiveRelease($target) === $first, 'The first release did not activate.');
     expect(str_contains(bwFile("$target/index.html", 262144), "./bandwidth-releases/$older/assets/site.css"), 'The installed homepage points outside its release.');
 
+    expect(str_contains(bwFile("$target/index.html", 262144), "./bandwidth-releases/$older/why-choice-matters.html"), 'The homepage guide link does not resolve inside its release.');
+    expect(bwFile("$public/why-choice-matters.html", 262144) === $files['why-choice-matters.html'], 'The standalone guide was not installed intact.');
+
     $bad = packageRelease($directory, $newer, $files, $secondLoader, true);
     expectRejection(static fn() => bwPayload($newer, $private, static fn() => $bad), 'integrity check');
     expect(bwActiveRelease($target) === $first, 'A corrupted release changed the installed site.');
