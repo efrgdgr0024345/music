@@ -240,8 +240,11 @@
     <div class="listening-content">
       <div class="dialog-heading"><h2 id="listening-title">What moves you?</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close listening interests">×</button></div>
       <div class="interest-local">
-        <div class="interest-label"><label for="local-artists">Local artists</label><output for="local-artists" aria-hidden="true">50%</output></div>
-        <input id="local-artists" type="range" min="0" max="100" step="5" value="50" autocomplete="off" autofocus>
+        <label class="interest-label" for="local-artists">Local artists</label>
+        <div class="interest-scale">
+          <div class="interest-endpoints" aria-hidden="true"><span>Less</span><span>More</span></div>
+          <input id="local-artists" type="range" min="0" max="100" step="5" value="50" autocomplete="off" autofocus>
+        </div>
       </div>
       <div class="interest-topics">
         <details class="interest-topic" name="listening-topic" data-topic="music">
@@ -268,8 +271,11 @@
   <template id="interest-panel">
     <div class="interest-panel" hidden>
       <div class="interest-card">
-        <div class="interest-label"><label></label><output aria-hidden="true"></output></div>
-        <input type="range" min="0" max="100" step="5" aria-describedby="interest-slider-hint">
+        <label class="interest-label"></label>
+        <div class="interest-scale">
+          <div class="interest-endpoints" aria-hidden="true"><span>Less</span><span>More</span></div>
+          <input type="range" min="0" max="100" step="5" aria-describedby="interest-slider-hint">
+        </div>
         <div class="interest-styles" aria-hidden="true" inert>
           <div class="interest-styles-clip"><div class="chips" role="group"></div></div>
         </div>

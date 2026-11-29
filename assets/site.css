@@ -582,6 +582,15 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   overscroll-behavior: contain;
   padding: var(--listening-gutter) var(--listening-gutter) 0;
   scroll-padding-block: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 64%, var(--surface)) transparent;
+  scrollbar-gutter: stable both-edges;
+}
+.listening-content::-webkit-scrollbar { width: 8px; }
+.listening-content::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border: 2px solid var(--surface);
+  border-radius: 8px;
 }
 .interest-topics { margin-top: 16px; border-top: 1px solid var(--line); }
 .interest-topic + .interest-topic { border-top: 1px solid var(--line); }
@@ -629,16 +638,28 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   to { opacity: 1; transform: none; }
 }
 .interest-label {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
+  display: block;
   font-size: .85rem;
   font-weight: 650;
 }
-.interest-local label { font-size: .95rem; }
-.interest-label output { color: var(--muted); font-variant-numeric: tabular-nums; }
+.interest-local .interest-label { font-size: .95rem; }
+.interest-scale { position: relative; margin-top: 6px; border-radius: 6px; }
+.interest-endpoints {
+  position: absolute;
+  inset: 2px 0 auto;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1;
+  pointer-events: none;
+}
 .listening-dialog input[type="range"] { display: block; width: 100%; height: 44px; border-radius: 8px; }
-.listening-dialog input[type="range"]:focus-visible { outline-offset: -3px; }
+@supports selector(:has(*)) {
+  .interest-scale:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .interest-scale input:focus-visible { outline: none; }
+}
 @media (forced-colors: none) {
   .listening-dialog input[type="range"] {
     --interest-track: linear-gradient(to right, var(--accent) var(--interest-level, 50%), var(--line) var(--interest-level, 50%));

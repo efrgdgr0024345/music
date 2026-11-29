@@ -65,6 +65,7 @@ The software licence, financial arrangements and identity implementation still r
 | D33 | CONFIRMED | Include poets alongside other creators under For artists and remove their separate homepage section and menu item. |
 | D34 | CONFIRMED | Begin the quote in the last half-second of the wash. Lead the interest screen with Local artists and let interest buttons make space for their sliders and finer choices. |
 | D35 | CONFIRMED | Shorten the quote scene from 7.8 to 6.24 seconds and clear the demo preferences on homepage reload for fresh testing. |
+| D36 | CONFIRMED | Label the signup sliders Less and More above their tracks, and give signup a slimmer scrollbar. |
 
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.

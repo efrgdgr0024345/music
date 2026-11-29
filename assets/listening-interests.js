@@ -67,10 +67,9 @@ function readLevel(level) {
   return Number.isInteger(level) && level >= 0 && level <= 100 && level % 5 === 0 ? level : null;
 }
 
-function updateRange(slider, output) {
+function updateRange(slider) {
   const level = slider.valueAsNumber;
-  output.value = level + "%";
-  slider.style.setProperty("--interest-level", output.value);
+  slider.style.setProperty("--interest-level", level + "%");
   slider.setAttribute("aria-valuetext", level + " out of 100");
   return level;
 }
@@ -97,7 +96,6 @@ function addInterest(topic, template, definition, stored, preferences, persist) 
   const panel = template.content.firstElementChild.cloneNode(true);
   const slider = panel.querySelector("input");
   const label = panel.querySelector("label");
-  const output = panel.querySelector("output");
   const details = panel.querySelector(".interest-styles");
   const styleGroup = details.querySelector('[role="group"]');
 
@@ -107,7 +105,6 @@ function addInterest(topic, template, definition, stored, preferences, persist) 
   slider.setAttribute("aria-label", name + " interest");
   label.htmlFor = slider.id;
   label.textContent = name;
-  output.htmlFor.add(slider.id);
   styleGroup.setAttribute("aria-label", name + " details");
 
   const styleButtons = styles.map((style) => {
@@ -126,7 +123,7 @@ function addInterest(topic, template, definition, stored, preferences, persist) 
   styleGroup.append(...styleButtons);
 
   function updateLevel() {
-    const hidden = updateRange(slider, output) < detailThreshold;
+    const hidden = updateRange(slider) < detailThreshold;
     details.inert = hidden;
     details.setAttribute("aria-hidden", String(hidden));
   }
@@ -173,15 +170,14 @@ export function setupListeningInterests(dialog, template, stored, save) {
   const preferences = new Map();
   const persist = () => save(preferences.size ? Object.fromEntries(preferences) : null);
   const local = dialog.querySelector("#local-artists");
-  const localOutput = dialog.querySelector('output[for="local-artists"]');
   const savedLocal = readLevel(stored?.[local.id]?.level);
   if (savedLocal !== null) preferences.set(local.id, { level: savedLocal });
   function showLocal() {
     local.value = preferences.get(local.id)?.level ?? 50;
-    updateRange(local, localOutput);
+    updateRange(local);
   }
   local.addEventListener("input", () => {
-    preferences.set(local.id, { level: updateRange(local, localOutput) });
+    preferences.set(local.id, { level: updateRange(local) });
     persist();
   });
   showLocal();
