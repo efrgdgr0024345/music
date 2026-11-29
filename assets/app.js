@@ -1,5 +1,6 @@
 import { selectTracks, tracks } from "./catalogue.js";
 import { setupListeningInterests } from "./listening-interests.js";
+import { setupSignupIntro } from "./signup-intro.js";
 
 const symbol = "ılIıı";
 const palettes = ["Original", "Ocean", "Earth", "Forest", "Sunset", "Electric", "Paper", "Coastal"];
@@ -45,6 +46,7 @@ const clearListeningInterests = setupListeningInterests(
   get("listening"), get("interest-panel"), getPreference("interests"),
   (interests) => setPreference("interests", interests)
 );
+const startSignupIntro = setupSignupIntro(get("signup-intro"), () => openDialog("listening"));
 
 function pickGuestChoiceTheme(previous) {
   const available = palettes
@@ -324,6 +326,7 @@ function selectAppearance(theme, dialog) {
   const root = document.documentElement;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const selected = root.dataset.theme;
+  const signup = dialog.hasAttribute("data-signup");
   const run = ++appearanceRun;
   const paint = () => {
     if (run !== appearanceRun) return;
@@ -333,7 +336,11 @@ function selectAppearance(theme, dialog) {
   const finish = () => {
     if (run !== appearanceRun) return;
     root.classList.remove("palette-transition", "palette-fallback");
-    notify("Your Bandwidth, in your colours.");
+    if (signup) {
+      if (!document.querySelector("dialog[open]")) startSignupIntro();
+    } else {
+      notify("Your Bandwidth, in your colours.");
+    }
   };
 
   dialog.close();
@@ -360,11 +367,15 @@ function selectAppearance(theme, dialog) {
   else finish();
 }
 
-function openDialog(id) {
+function openDialog(id, { signup = false } = {}) {
   if (id === "queue") drawQueue();
   if (id === "library") drawLibrary();
-  if (id === "appearance") drawAppearance();
-  get(id).showModal();
+  const dialog = get(id);
+  if (id === "appearance") {
+    dialog.toggleAttribute("data-signup", signup);
+    drawAppearance();
+  }
+  dialog.showModal();
 }
 
 function endDemo(button) {
@@ -443,6 +454,7 @@ function resetTrackListFocus(list, track, action) {
 }
 
 const actions = {
+  join: () => openDialog("appearance", { signup: true }),
   search: () => {
     get("discover").scrollIntoView({ block: "start" });
     search.focus({ preventScroll: true });

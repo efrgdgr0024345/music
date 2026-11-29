@@ -38,8 +38,10 @@ Independent HTTPS artist and starter origins need authorised hosting before netw
 
 ## Signup preferences
 
-**Join Bandwidth** opens three optional categories: Music, Poetry and Other interests. Open a category, then select an interest to reveal its slider. A rating of 85 or higher reveals optional styles or topics. The choices are editable from **Appearance → Your interests**. They stay in browser storage and the current catalogue order is independent of them.
+**Join Bandwidth** opens the palette picker. After the colour wash, the introduction fades through a John F. Kennedy quotation, the Bandwidth wordmark and the message “Giving back control to the artist is your choice”. The scenes advance automatically and use the same timing with reduced motion.
 
-## Poets
+The interest screen offers three optional categories: Music, Poetry and Other interests. Open a category, then select an interest to reveal its slider. A rating of 85 or higher reveals optional styles or topics. The choices are editable from **Appearance → Your interests**. They stay in browser storage and the current catalogue order is independent of them.
 
-Choose **Poets** on the homepage to read excerpts and open two original poems. The fictional poets’ pages are standalone HTML files with local styles and text. Each can be hosted independently.
+## Poetry alongside other artists
+
+Choose **For artists** on the homepage to find excerpts and open two original poems. The fictional poets’ pages are standalone HTML files with local styles and text. Each can be hosted independently.

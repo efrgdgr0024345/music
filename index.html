@@ -21,13 +21,12 @@
       <a class="wordmark" href="./" aria-label="Bandwidth home"><span class="mark" aria-hidden="true"><span class="sr-only">ılIıı</span><span class="mark-meter"><i></i><i></i><i></i><i></i><i></i></span></span> Bandwidth</a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#discover">Listen</a>
-        <a href="#poets">Poets</a>
         <a href="#artists">For artists</a>
         <a href="#community">Community</a>
       </nav>
       <div class="header-actions">
         <button class="icon-button" type="button" data-action="search" aria-label="Search music" title="Search music"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#search"></use></svg></button>
-        <button class="button button-light join-button" type="button" data-open="listening">Join Bandwidth</button>
+        <button class="button button-light join-button" type="button" data-action="join">Join Bandwidth</button>
       </div>
     </div>
   </header>
@@ -49,7 +48,7 @@
     <section class="section feature-panel" id="artists" aria-labelledby="artists-title">
       <div class="feature-copy">
         <h2 id="artists-title">Your cloud. Your call.</h2>
-        <p>Fans find you on Bandwidth and stream straight from your cloud. You decide where your music lives and what it costs.</p>
+        <p>People find your music, poetry and writing on Bandwidth. You decide where your work lives, how it’s shared and what it costs.</p>
         <div class="actions">
           <button class="button button-light" type="button" data-open="starter">Try free start <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow"></use></svg></button>
           <button class="button button-outline" type="button" data-open="dashboard">Preview artist dashboard</button>
@@ -61,6 +60,30 @@
           <li><strong>Connect your cloud</strong><span>Follow guided setup when you’re ready to move.</span></li>
           <li><strong>Keep sharing</strong><span>Take your site and catalogue with you.</span></li>
         </ol>
+      </div>
+      <div class="poetry-grid" id="poets">
+        <article class="poem-card">
+          <header>
+            <h3>The house I carry</h3>
+            <p class="poem-byline">Mara Fen · Fictional poet</p>
+          </header>
+          <blockquote>
+            <p>I took the key, though the lock was gone.<br>
+              By morning it had warmed to my hand.</p>
+          </blockquote>
+          <a class="button button-outline" href="./artists/mara-fen/index.html" target="_blank" rel="noopener noreferrer" aria-label="Read The house I carry by Mara Fen (opens in a new tab)">Read poem <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="poem-card">
+          <header>
+            <h3>A small weather</h3>
+            <p class="poem-byline">Rowan Quill · Fictional poet</p>
+          </header>
+          <blockquote>
+            <p>After the rain, a sparrow came down<br>
+              to wash in the broken edge of the road.</p>
+          </blockquote>
+          <a class="button button-outline" href="./artists/rowan-quill/index.html" target="_blank" rel="noopener noreferrer" aria-label="Read A small weather by Rowan Quill (opens in a new tab)">Read poem <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </section>
 
@@ -110,39 +133,6 @@
           </div>
         </article>
       </template>
-    </section>
-
-    <section class="section" id="poets" aria-labelledby="poets-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="poets-title">Poets</h2>
-          <p class="section-description">Two original poems by fictional poets.</p>
-        </div>
-      </div>
-      <div class="poetry-grid">
-        <article class="poem-card">
-          <header>
-            <h3>The house I carry</h3>
-            <p class="poem-byline">Mara Fen</p>
-          </header>
-          <blockquote>
-            <p>I took the key, though the lock was gone.<br>
-              By morning it had warmed to my hand.</p>
-          </blockquote>
-          <a class="button button-outline" href="./artists/mara-fen/index.html" target="_blank" rel="noopener noreferrer" aria-label="Read The house I carry by Mara Fen (opens in a new tab)">Read poem <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="poem-card">
-          <header>
-            <h3>A small weather</h3>
-            <p class="poem-byline">Rowan Quill</p>
-          </header>
-          <blockquote>
-            <p>After the rain, a sparrow came down<br>
-              to wash in the broken edge of the road.</p>
-          </blockquote>
-          <a class="button button-outline" href="./artists/rowan-quill/index.html" target="_blank" rel="noopener noreferrer" aria-label="Read A small weather by Rowan Quill (opens in a new tab)">Read poem <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
     </section>
 
     <section class="section" id="community" aria-labelledby="community-title">
@@ -234,6 +224,18 @@
     <button class="button button-outline" type="button" data-switch="governance">Explore creator governance</button>
   </dialog>
 
+  <dialog id="signup-intro" class="dialog signup-intro" aria-labelledby="signup-intro-title" aria-describedby="signup-intro-scenes">
+    <h2 id="signup-intro-title" class="sr-only">Welcome to Bandwidth</h2>
+    <div id="signup-intro-scenes" class="signup-intro-scenes" aria-live="polite" aria-atomic="true">
+      <figure class="signup-quote" data-intro-scene="7800" hidden>
+        <blockquote><p>“If art is to nourish the roots of our culture, society must set the artist free to follow his vision wherever it takes him.”</p></blockquote>
+        <figcaption>John F. Kennedy</figcaption>
+      </figure>
+      <p class="wordmark signup-wordmark" data-intro-scene="2600" hidden><span class="mark" aria-hidden="true"><span class="sr-only">ılIıı</span><span class="mark-meter"><i></i><i></i><i></i><i></i><i></i></span></span> Bandwidth</p>
+      <p class="signup-message" data-intro-scene="3600" hidden>Giving back control to the artist is <span>your choice</span></p>
+    </div>
+  </dialog>
+
   <dialog id="listening" class="dialog dialog-wide listening-dialog" aria-labelledby="listening-title">
     <div class="listening-content">
       <div class="dialog-heading"><h2 id="listening-title">What moves you?</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close listening interests">×</button></div>
@@ -259,7 +261,7 @@
     </div>
     <div class="actions listening-actions">
       <small class="muted">Signup preview · Saved in this browser</small>
-      <button class="button button-light" type="button" data-switch="appearance">Choose colours <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow"></use></svg></button>
+      <button class="button button-light" type="button" data-action="close">Done</button>
     </div>
   </dialog>
 
@@ -284,7 +286,7 @@
       <h3>Your world of music.</h3>
       <div class="theme-preview-row"><span>Discover</span><span>New voices</span><span>Saved music</span></div>
     </div>
-    <div class="actions dialog-actions">
+    <div class="actions dialog-actions appearance-settings">
       <button class="button button-outline" type="button" data-switch="listening">Your interests</button>
       <button class="button button-outline" type="button" data-action="end-demo">End demo and clear saved settings</button>
     </div>

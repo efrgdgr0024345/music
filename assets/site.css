@@ -279,6 +279,7 @@ html[data-personalised="true"]:not([data-theme="original"], [data-theme="paper"]
 }
 .poetry-grid {
   display: grid;
+  grid-column: 1 / -1;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(12px, 2.1vw, 25px);
 }
@@ -287,7 +288,7 @@ html[data-personalised="true"]:not([data-theme="original"], [data-theme="paper"]
   grid-template-rows: auto 1fr auto;
   justify-items: start;
   padding: clamp(20px, 3.6vw, 42px);
-  background: var(--surface);
+  background: var(--background);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
@@ -509,6 +510,55 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
 .dialog p { margin: 10px 0; }
 .close-dialog { flex: none; margin-top: -7px; margin-right: -7px; font-size: 24px; font-weight: 450; }
 .dialog-actions { margin-top: 15px; }
+.signup-intro {
+  width: min(690px, calc(100% - 28px));
+  padding: clamp(16px, 4vw, 40px);
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%), var(--surface);
+}
+.signup-intro::backdrop { background: #0005; }
+.signup-intro-scenes {
+  display: grid;
+  place-items: center;
+  min-height: clamp(234px, 42vh, 345px);
+  text-align: center;
+}
+.signup-intro-scenes > [hidden], #appearance[data-signup] .appearance-settings { display: none; }
+.signup-quote {
+  width: 100%;
+  margin: 0;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--background);
+}
+.signup-quote blockquote {
+  margin: 0;
+  font: 400 clamp(1.35rem, 4.1vw, 2.2rem)/1.35 Georgia, serif;
+  text-wrap: balance;
+}
+.signup-quote blockquote p { margin: 0; }
+.signup-quote figcaption {
+  margin-top: 18px;
+  color: var(--accent);
+  font-size: .88rem;
+  font-weight: 650;
+}
+.signup-intro .signup-wordmark {
+  gap: .26em;
+  margin: 0;
+  font-size: clamp(1.75rem, 8.5vw, 4.3rem);
+}
+.signup-wordmark .mark { color: var(--accent); }
+.signup-intro .signup-message {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(1.8rem, 6vw, 3.55rem);
+  font-weight: 750;
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.signup-message span { color: var(--accent); }
 .listening-dialog {
   --listening-gutter: clamp(16px, 3vw, 28px);
   width: min(650px, calc(100% - 28px));
