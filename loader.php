@@ -132,7 +132,7 @@ function bwArchiveFile(ZipArchive $zip, string $path, int $limit): string
 
 function bwSiteFile(string $path): bool
 {
-    return $path === 'index.html'
+    return in_array($path, ['index.html', 'why-choice-matters.html'], true)
         || preg_match('/\Aassets\/[a-z0-9][a-z0-9.-]*\.(css|js|webp|svg|woff2|txt|zip)\z/', $path) === 1
         || preg_match('/\Aartists\/[a-z0-9][a-z0-9-]{0,49}\/(index\.html|manifest\.json|cover\.webp|track\.mp3)\z/', $path) === 1;
 }
@@ -260,8 +260,8 @@ function bwRenderIndex(string $html, array $release): string
     }
     $prefix = "./bandwidth-releases/$sha/";
     $html = str_replace(
-        ['"./assets/', '"./artists/'],
-        ['"' . $prefix . 'assets/', '"' . $prefix . 'artists/'],
+        ['"./assets/', '"./artists/', '"./why-choice-matters.html"'],
+        ['"' . $prefix . 'assets/', '"' . $prefix . 'artists/', '"' . $prefix . 'why-choice-matters.html"'],
         $html
     );
     return rtrim($html) . "\n<!-- Bandwidth release: $sha $branch -->\n";
