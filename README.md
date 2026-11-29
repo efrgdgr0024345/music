@@ -18,7 +18,7 @@ Independent music discovery and sharing. We provide the connection; artists cont
 - Human connection: voluntary artist stories, culture, beliefs, history, creative work, performances and ticket links.
 - Kindness messages: short, voluntary encouragement with youth safeguards.
 - Enable established artists to support emerging talent through a transparent funding mechanism; voluntary contributions are proposed, not approved financial policy.
-- Public central site is black and white until signup; users choose their personal colours.
+- The guest view is monochrome with a rotating Why choice matters button colour. Users choose their personal colours.
 - Complete artist websites run directly on artist-controlled infrastructure; central footprint is minimal.
 - Artists, poets and writers have an equal voice in algorithm governance, assisted by AI synthesis rather than AI control.
 - Open standards, transparent recommendations, minimal costs, privacy and human control.

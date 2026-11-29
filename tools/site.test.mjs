@@ -9,7 +9,7 @@ const index = readFileSync(new URL("index.html", root), "utf8");
 
 test("the supplied Unicode mark, exact tagline and relative references are present", () => {
   const expected = [0x0131, 0x006c, 0x0049, 0x0131, 0x0131];
-  const mark = index.match(/<span class="mark" aria-hidden="true">([^<]+)/)[1];
+  const mark = index.match(/<span class="mark" aria-hidden="true"><span class="sr-only">([^<]+)/)[1];
   assert.deepEqual([...mark].map((character) => character.codePointAt(0)), expected);
   assert.match(index, /Your Bandwidth - Your ideas - Your Royalties/);
   const references = index.matchAll(/(?:href|src)="(\.\/(?:assets|artists)\/[^"#]+)(?:#[^"]*)?"/g);

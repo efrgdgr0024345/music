@@ -50,5 +50,11 @@ The founder requested Bandwidth’s usual one-file cPanel loader. The preview us
 
 The software licence, financial arrangements and identity implementation still require decisions. Any transfer involving listener data must respect their consent and privacy.
 
+## Guest appearance — 29 November 2026
+
+| ID | Status | Decision |
+|---|---|---|
+| D30 | CONFIRMED | The homepage’s Why choice matters button is the sole colour accent on the guest view. It draws a different colour from the existing palettes on each guest load. |
+
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.

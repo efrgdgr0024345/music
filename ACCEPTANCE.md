@@ -21,7 +21,7 @@ Use C01–C14 in CONSTITUTION.md as traceability IDs. Mark each check PASS/FAIL/
 | No leaked secrets, cross-tenant access or unbounded remote fetch | C09,C10 | Security review, negative tests |
 | Costs and legal rights accurately represented | C01,C10 | Updated provider assumptions, legal review and budget approval |
 
-| Public UI monochrome; after signup choose/persist/reset accessible personal palette | C12 | Guest screenshots, theme tests, no theme-derived ranking |
+| Public UI monochrome with a rotating Why choice matters button colour; after signup choose/persist/reset accessible personal palette | C12 | Guest screenshots, theme tests, no theme-derived ranking |
 | Artist's entire website runs directly from own origin with independent layout and export | C13 | Origin network trace, offline-central test, session isolation and migration |
 | Equal creator votes regardless of income, hosting or catalogue size; no AI votes | C14 | Duplicate ballot and equal weighting tests, reviewable summaries and minority views |
 | Algorithm changes are auditable, approved, tested and reversible | C14,C05,C09 | Proposal-to-release trace, rollback test, direct playback unchanged |

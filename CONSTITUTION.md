@@ -18,7 +18,7 @@ Status: founding guardrails, 28 November 2026. This document consolidates founde
 | C10 | Sustainable low-cost marketplace, open interfaces and auditable decisions | Unapproved spending, misleading free-cost promises, unnecessary centralisation |
 | C11 | Exact wordmark and sharing prefix: ılIıı Bandwidth and ılIıı Artist Name | ASCII substitution, old paired-@ branding, unrelated projects |
 
-| C12 | Public platform is monochrome; signed-up users choose their own colour scheme | Imposed corporate palette, profiling from theme choices |
+| C12 | Public platform is monochrome apart from the rotating palette colour of the Why choice matters button; signed-up users choose their own colour scheme | Imposed corporate palette, profiling from theme choices |
 | C13 | Artists control and directly host their own complete websites; central footprint is minimal | Centrally controlled artist layouts, mandatory platform runtime, relaying artist pages |
 | C14 | Equal creator votes and AI-assisted deliberation govern discovery | Company, donor or AI control of algorithm policy, weighted votes, autonomous deployment |
 

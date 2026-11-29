@@ -11,6 +11,7 @@ const search = get("catalogue-search");
 const balance = get("discovery-balance");
 const grid = get("tracks");
 const toast = get("toast");
+const choiceButton = get("choice-button");
 const iconUrl = new URL("icons.svg", import.meta.url).href;
 const storagePrefix = "bandwidth.demo.v1.";
 let toastTimer;
@@ -35,6 +36,19 @@ function setPreference(key, value) {
     // Preferences still work in the current tab when storage is unavailable.
   }
 }
+
+function pickGuestChoiceTheme() {
+  const previous = getPreference("choice-theme");
+  const available = palettes
+    .map((name) => name.toLowerCase())
+    .filter((key) => key !== "original" && key !== "paper" && key !== previous);
+  const choice = available[Math.floor(Math.random() * available.length)];
+  setPreference("choice-theme", choice);
+  return choice;
+}
+
+const guestChoiceTheme = pickGuestChoiceTheme();
+choiceButton.dataset.theme = guestChoiceTheme;
 
 const storedTracks = getPreference("saved");
 const savedTracks = new Set(Array.isArray(storedTracks) ? storedTracks.filter((id) => trackById.has(id)) : []);
@@ -250,9 +264,11 @@ function applyTheme(theme) {
   if (palettes.some((palette) => palette.toLowerCase() === theme)) {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.personalised = "true";
+    choiceButton.dataset.theme = theme;
   } else {
     delete document.documentElement.dataset.theme;
     delete document.documentElement.dataset.personalised;
+    choiceButton.dataset.theme = guestChoiceTheme;
   }
 }
 
