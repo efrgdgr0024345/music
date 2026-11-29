@@ -515,7 +515,12 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   padding: clamp(16px, 4vw, 40px);
   background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%), var(--surface);
 }
+.signup-intro[open], .signup-intro::backdrop { animation: signup-arrival 500ms ease-out both; }
 .signup-intro::backdrop { background: #0005; }
+@keyframes signup-arrival {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .signup-intro-scenes {
   display: grid;
   place-items: center;
@@ -562,6 +567,10 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
 .listening-dialog {
   --listening-gutter: clamp(16px, 3vw, 28px);
   width: min(650px, calc(100% - 28px));
+  inset-block-start: clamp(20px, 12dvh, 100px);
+  inset-block-end: auto;
+  max-height: min(82dvh, 850px);
+  margin-block: 0;
   padding: 0;
   overflow: hidden;
 }
@@ -569,11 +578,12 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
 .listening-content {
   min-height: 0;
   overflow-y: auto;
+  overflow-anchor: none;
   overscroll-behavior: contain;
   padding: var(--listening-gutter) var(--listening-gutter) 0;
   scroll-padding-block: 8px;
 }
-.interest-topics { margin-top: 20px; border-top: 1px solid var(--line); }
+.interest-topics { margin-top: 16px; border-top: 1px solid var(--line); }
 .interest-topic + .interest-topic { border-top: 1px solid var(--line); }
 .interest-topic summary {
   display: flex;
@@ -597,30 +607,78 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
 .interest-topic[open] summary::after { transform: translateY(2px) rotate(225deg); }
 .interest-topic summary:hover { background: var(--raised); }
 .interest-topic summary:focus-visible { outline-offset: -2px; }
-.interest-options { padding: 6px 2px 14px; }
+.interest-options { padding: 6px 2px 14px; align-items: flex-start; }
+.interest-options .chip { transition: background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out; }
 .interest-marker::before { content: "+"; }
 .interest-options [aria-pressed="true"] .interest-marker::before { content: "✓"; }
 .interest-marker { width: 1em; font-size: 1rem; line-height: 1; }
-.interest-panels { display: grid; gap: 8px; }
-.interest-panels:has(.interest-panel:not([hidden])) { padding: 0 2px 14px; }
 .interest-panel {
-  padding: 13px clamp(11px, 3vw, 18px);
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.interest-card, .interest-local {
+  padding: 10px clamp(12px, 3vw, 18px) 3px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--background);
 }
-.interest-label, .interest-scale {
+.interest-local { margin-top: 18px; }
+.interest-panel:not([hidden]) .interest-card { animation: interest-arrival 320ms ease-out 65ms both; }
+@keyframes interest-arrival {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.interest-label {
   display: flex;
   justify-content: space-between;
   gap: 8px;
   font-size: .85rem;
+  font-weight: 650;
 }
-.interest-label { font-weight: 650; }
-.interest-label output { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.interest-panel input { display: block; width: 100%; height: 44px; }
-.interest-scale { font-size: .79rem; }
-.interest-scale span:last-child { text-align: end; }
-.interest-styles { margin-top: 13px; padding-top: 3px; border-top: 1px solid var(--line); }
+.interest-local label { font-size: .95rem; }
+.interest-label output { color: var(--muted); font-variant-numeric: tabular-nums; }
+.listening-dialog input[type="range"] { display: block; width: 100%; height: 44px; border-radius: 8px; }
+.listening-dialog input[type="range"]:focus-visible { outline-offset: -3px; }
+@media (forced-colors: none) {
+  .listening-dialog input[type="range"] {
+    --interest-track: linear-gradient(to right, var(--accent) var(--interest-level, 50%), var(--line) var(--interest-level, 50%));
+    appearance: none;
+    background: transparent;
+  }
+  .listening-dialog input::-webkit-slider-runnable-track { height: 4px; border-radius: 8px; background: var(--interest-track); }
+  .listening-dialog input::-moz-range-track { height: 4px; border-radius: 8px; background: var(--interest-track); }
+  .listening-dialog input::-webkit-slider-thumb {
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    margin-top: -5.5px;
+    border: 2px solid var(--background);
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .listening-dialog input::-moz-range-thumb {
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--background);
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+}
+.interest-styles {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 380ms cubic-bezier(.22, .76, .24, 1), opacity 280ms ease-out 65ms;
+}
+.interest-styles[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition-delay: 0ms;
+}
+.interest-styles-clip { overflow: hidden; min-height: 0; }
+.interest-styles .chips { padding: 4px 6px 10px; }
 .listening-actions {
   flex: none;
   justify-content: space-between;
@@ -748,4 +806,5 @@ meter::-webkit-meter-optimum-value { background: var(--accent); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
   .palette-wave { display: none !important; }
+  .signup-intro[open], .signup-intro::backdrop, .interest-panel:not([hidden]) .interest-card { animation: none; }
 }

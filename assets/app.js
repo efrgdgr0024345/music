@@ -328,19 +328,32 @@ function selectAppearance(theme, dialog) {
   const selected = root.dataset.theme;
   const signup = dialog.hasAttribute("data-signup");
   const run = ++appearanceRun;
+  let introStarted = false;
   const paint = () => {
     if (run !== appearanceRun) return;
     applyTheme(theme);
     setPreference("appearance", theme);
   };
+  const showIntro = () => {
+    if (introStarted || document.querySelector("dialog[open]")) return;
+    introStarted = true;
+    startSignupIntro();
+  };
+  const cueIntro = (animation) => {
+    if (!signup || !animation) return;
+    const cueTime = animation.effect.getComputedTiming().endTime - 500;
+    const checkProgress = () => {
+      if (run !== appearanceRun || ["idle", "finished"].includes(animation.playState)) return;
+      if (animation.currentTime >= cueTime) showIntro();
+      else requestAnimationFrame(checkProgress);
+    };
+    requestAnimationFrame(checkProgress);
+  };
   const finish = () => {
     if (run !== appearanceRun) return;
     root.classList.remove("palette-transition", "palette-fallback");
-    if (signup) {
-      if (!document.querySelector("dialog[open]")) startSignupIntro();
-    } else {
-      notify("Your Bandwidth, in your colours.");
-    }
+    if (signup) showIntro();
+    else notify("Your Bandwidth, in your colours.");
   };
 
   dialog.close();
@@ -354,7 +367,9 @@ function selectAppearance(theme, dialog) {
       && CSS.supports("mask-image", "radial-gradient(black, transparent)")) {
     root.classList.add("palette-transition");
     const transition = document.startViewTransition(paint);
-    transition.ready.catch(() => {});
+    transition.ready.then(() => {
+      cueIntro(document.getAnimations().find((item) => item.animationName === "spread-palette"));
+    }, () => {});
     transition.finished.then(finish, finish);
     return;
   }
@@ -363,6 +378,7 @@ function selectAppearance(theme, dialog) {
   root.classList.add("palette-fallback");
   const wave = document.querySelector(".palette-wave");
   const animation = wave.getAnimations().find((item) => item.animationName === "palette-fallback");
+  cueIntro(animation);
   if (animation) animation.finished.then(finish, finish);
   else finish();
 }

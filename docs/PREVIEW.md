@@ -38,9 +38,9 @@ Independent HTTPS artist and starter origins need authorised hosting before netw
 
 ## Signup preferences
 
-**Join Bandwidth** opens the palette picker. After the colour wash, the introduction fades through a John F. Kennedy quotation, the Bandwidth wordmark and the message “Giving back control to the artist is your choice”. The scenes advance automatically and use the same timing with reduced motion.
+**Join Bandwidth** opens the palette picker. The John F. Kennedy quotation starts to fade in half a second before the colour wash ends. The Bandwidth wordmark and “Giving back control to the artist is your choice” follow automatically. With reduced motion, the palette applies instantly and the scenes hold without fades.
 
-The interest screen offers three optional categories: Music, Poetry and Other interests. Open a category, then select an interest to reveal its slider. A rating of 85 or higher reveals optional styles or topics. The choices are editable from **Appearance → Your interests**. They stay in browser storage and the current catalogue order is independent of them.
+The interest screen starts with the **Local artists** slider, followed by Music, Poetry and Other interests. Selecting an interest makes space for its slider directly below the selected button. At 85 or higher, optional styles or topics fade in. The choices are editable from **Appearance → Your interests**. They stay in browser storage and the current catalogue order is independent of them.
 
 ## Poetry alongside other artists
 

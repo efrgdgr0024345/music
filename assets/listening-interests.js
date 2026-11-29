@@ -33,6 +33,47 @@ const topics = {
 };
 
 const detailThreshold = 85;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const movements = new WeakMap();
+
+function moveInterestOptions(topic, options, update) {
+  if (reducedMotion.matches || !options.animate) {
+    update();
+    return;
+  }
+
+  const neighbours = [...topic.parentElement.children].filter((item) => item !== topic);
+  const before = [...options.children, ...neighbours]
+    .filter((item) => !item.hidden)
+    .map((item) => [item, item.getBoundingClientRect()]);
+  for (const [item] of before) movements.get(item)?.cancel();
+  update();
+
+  const offsets = before.filter(([item]) => !item.hidden).map(([item, previous]) => {
+    const next = item.getBoundingClientRect();
+    return [item, previous.left - next.left, previous.top - next.top];
+  });
+  for (const [item, x, y] of offsets) {
+    if (!x && !y) continue;
+    const animation = item.animate([
+      { transform: `translate(${x}px, ${y}px)` },
+      { transform: "none" },
+    ], { duration: 380, easing: "cubic-bezier(.22, .76, .24, 1)", id: "interest-reflow" });
+    movements.set(item, animation);
+  }
+}
+
+function readLevel(level) {
+  return Number.isInteger(level) && level >= 0 && level <= 100 && level % 5 === 0 ? level : null;
+}
+
+function updateRange(slider, output) {
+  const level = slider.valueAsNumber;
+  output.value = level + "%";
+  slider.style.setProperty("--interest-level", output.value);
+  slider.setAttribute("aria-valuetext", level + " out of 100");
+  return level;
+}
 
 function interestButton(name, marker = false) {
   const button = document.createElement("button");
@@ -52,6 +93,7 @@ function interestButton(name, marker = false) {
 function addInterest(topic, template, definition, stored, preferences, persist) {
   const [id, name, styles] = definition;
   const button = interestButton(name, true);
+  const options = topic.querySelector(".interest-options");
   const panel = template.content.firstElementChild.cloneNode(true);
   const slider = panel.querySelector("input");
   const label = panel.querySelector("label");
@@ -62,8 +104,9 @@ function addInterest(topic, template, definition, stored, preferences, persist) 
   panel.id = "interest-" + id;
   button.setAttribute("aria-controls", panel.id);
   slider.id = panel.id + "-level";
+  slider.setAttribute("aria-label", name + " interest");
   label.htmlFor = slider.id;
-  label.textContent = name + " interest";
+  label.textContent = name;
   output.htmlFor.add(slider.id);
   styleGroup.setAttribute("aria-label", name + " details");
 
@@ -83,10 +126,9 @@ function addInterest(topic, template, definition, stored, preferences, persist) 
   styleGroup.append(...styleButtons);
 
   function updateLevel() {
-    const level = slider.valueAsNumber;
-    output.value = level + " / 100";
-    slider.setAttribute("aria-valuetext", level + " out of 100");
-    details.hidden = level < detailThreshold;
+    const hidden = updateRange(slider, output) < detailThreshold;
+    details.inert = hidden;
+    details.setAttribute("aria-hidden", String(hidden));
   }
 
   function showPreference() {
@@ -101,16 +143,20 @@ function addInterest(topic, template, definition, stored, preferences, persist) 
     });
   }
 
-  if (Number.isInteger(stored?.level) && stored.level >= 0 && stored.level <= 100 && stored.level % 5 === 0) {
+  const savedLevel = readLevel(stored?.level);
+  if (savedLevel !== null) {
     const savedStyles = Array.isArray(stored.styles) ? stored.styles : [];
-    preferences.set(id, { level: stored.level, styles: styles.filter((style) => savedStyles.includes(style)) });
+    preferences.set(id, { level: savedLevel, styles: styles.filter((style) => savedStyles.includes(style)) });
   }
   showPreference();
 
-  button.addEventListener("click", () => {
+  button.addEventListener("click", (event) => {
     if (preferences.has(id)) preferences.delete(id);
     else preferences.set(id, { level: 50, styles: [] });
-    showPreference();
+    moveInterestOptions(topic, options, showPreference);
+    if (!panel.hidden && event.detail > 0) {
+      slider.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "instant" : "smooth" });
+    }
     persist();
   });
   slider.addEventListener("input", () => {
@@ -119,14 +165,26 @@ function addInterest(topic, template, definition, stored, preferences, persist) 
     persist();
   });
 
-  topic.querySelector(".interest-options").append(button);
-  topic.querySelector(".interest-panels").append(panel);
+  options.append(button, panel);
   return showPreference;
 }
 
 export function setupListeningInterests(dialog, template, stored, save) {
   const preferences = new Map();
   const persist = () => save(preferences.size ? Object.fromEntries(preferences) : null);
+  const local = dialog.querySelector("#local-artists");
+  const localOutput = dialog.querySelector('output[for="local-artists"]');
+  const savedLocal = readLevel(stored?.[local.id]?.level);
+  if (savedLocal !== null) preferences.set(local.id, { level: savedLocal });
+  function showLocal() {
+    local.value = preferences.get(local.id)?.level ?? 50;
+    updateRange(local, localOutput);
+  }
+  local.addEventListener("input", () => {
+    preferences.set(local.id, { level: updateRange(local, localOutput) });
+    persist();
+  });
+  showLocal();
   const refresh = [];
   for (const topic of dialog.querySelectorAll("[data-topic]")) {
     for (const definition of topics[topic.dataset.topic]) {
@@ -137,6 +195,7 @@ export function setupListeningInterests(dialog, template, stored, save) {
   return () => {
     preferences.clear();
     persist();
+    showLocal();
     for (const update of refresh) update();
     for (const topic of dialog.querySelectorAll("details[open]")) topic.open = false;
   };

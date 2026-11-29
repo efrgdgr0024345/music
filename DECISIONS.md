@@ -63,6 +63,7 @@ The software licence, financial arrangements and identity implementation still r
 | D31 | CONFIRMED | Keep signup minimal and optional. Reveal music genres, poetry and wider interests on request. A selected interest opens a slider, and high ratings can offer more specific styles or topics. |
 | D32 | CONFIRMED | Start signup with palette selection and the existing colour wash. Present the Kennedy quote, the Bandwidth wordmark and the artist-control message in an automatic sequence, followed by the optional interests. |
 | D33 | CONFIRMED | Include poets alongside other creators under For artists and remove their separate homepage section and menu item. |
+| D34 | CONFIRMED | Begin the quote in the last half-second of the wash. Lead the interest screen with Local artists and let interest buttons make space for their sliders and finer choices. |
 
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.

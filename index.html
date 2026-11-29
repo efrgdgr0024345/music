@@ -239,22 +239,22 @@
   <dialog id="listening" class="dialog dialog-wide listening-dialog" aria-labelledby="listening-title">
     <div class="listening-content">
       <div class="dialog-heading"><h2 id="listening-title">What moves you?</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close listening interests">×</button></div>
-      <p class="muted">Explore what you love. All choices are optional.</p>
+      <div class="interest-local">
+        <div class="interest-label"><label for="local-artists">Local artists</label><output for="local-artists" aria-hidden="true">50%</output></div>
+        <input id="local-artists" type="range" min="0" max="100" step="5" value="50" autofocus>
+      </div>
       <div class="interest-topics">
         <details class="interest-topic" name="listening-topic" data-topic="music">
           <summary>Music</summary>
           <div class="chips interest-options" role="group" aria-label="Music genres"></div>
-          <div class="interest-panels"></div>
         </details>
         <details class="interest-topic" name="listening-topic" data-topic="poetry">
           <summary>Poetry</summary>
           <div class="chips interest-options" role="group" aria-label="Kinds of poetry"></div>
-          <div class="interest-panels"></div>
         </details>
         <details class="interest-topic" name="listening-topic" data-topic="other">
           <summary>Other interests</summary>
           <div class="chips interest-options" role="group" aria-label="Other topics"></div>
-          <div class="interest-panels"></div>
         </details>
       </div>
       <p id="interest-slider-hint" class="sr-only">Set your interest to 85 or higher to explore more specific styles or topics.</p>
@@ -266,15 +266,15 @@
   </dialog>
 
   <template id="interest-panel">
-    <section class="interest-panel" hidden>
-      <div class="interest-label"><label></label><output aria-hidden="true"></output></div>
-      <input type="range" min="0" max="100" step="5" aria-describedby="interest-slider-hint">
-      <div class="interest-scale muted" aria-hidden="true"><span>A little curious</span><span>Can’t get enough</span></div>
-      <div class="interest-styles" hidden>
-        <p class="compact">What would you like to explore further?</p>
-        <div class="chips" role="group"></div>
+    <div class="interest-panel" hidden>
+      <div class="interest-card">
+        <div class="interest-label"><label></label><output aria-hidden="true"></output></div>
+        <input type="range" min="0" max="100" step="5" aria-describedby="interest-slider-hint">
+        <div class="interest-styles" aria-hidden="true" inert>
+          <div class="interest-styles-clip"><div class="chips" role="group"></div></div>
+        </div>
       </div>
-    </section>
+    </div>
   </template>
 
   <dialog id="appearance" class="dialog dialog-wide" aria-labelledby="appearance-title">
