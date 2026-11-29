@@ -79,7 +79,7 @@ function scheduleGuestChoice() {
     };
     if (animation) animation.finished.then(commit, () => {});
     else commit();
-  }, 4200);
+  }, 2400);
 }
 
 choiceButton.addEventListener("focus", pauseGuestChoice);

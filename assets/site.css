@@ -142,7 +142,7 @@ h3 { font-size: 1.18rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
   mask-image: linear-gradient(to bottom left,
     #000 calc(var(--choice-reveal) - 16%),
     transparent var(--choice-reveal));
-  animation: choice-sweep 3.6s ease-in-out both;
+  animation: choice-sweep 1.6s ease-in-out both;
   pointer-events: none;
 }
 @property --choice-reveal {
