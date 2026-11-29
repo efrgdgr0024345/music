@@ -56,5 +56,11 @@ The software licence, financial arrangements and identity implementation still r
 |---|---|---|
 | D30 | CONFIRMED | The homepage’s Why choice matters button is the sole colour accent on the guest view. It draws a different colour from the existing palettes on each guest load. |
 
+## Signup preferences — 29 November 2026
+
+| ID | Status | Decision |
+|---|---|---|
+| D31 | CONFIRMED | Keep signup minimal and optional. Reveal music genres, poetry and wider interests on request. A selected interest opens a slider, and high ratings can offer more specific styles or topics. |
+
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.

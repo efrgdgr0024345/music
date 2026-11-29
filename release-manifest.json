@@ -16,19 +16,20 @@
     "artists/soft/index.html": "7a90e54a84b196076bb19b37798291d17501839d828c6e105ee129ccc0e1e541",
     "artists/soft/manifest.json": "9edafa85f148342549de9ed895da4eab1e1c091518e5ec793b7b9fa13abf451a",
     "artists/soft/track.mp3": "dd1cf890ee8d60414f3846e805e68369e7e10b5d5208530b29a2a40e7e5f7082",
-    "assets/app.js": "5d563ed1258ec6db9523b3e9f7505f11605e09cdd9214ebf635b537eecc2e053",
+    "assets/app.js": "9fc3c928f1de737109955ad677387a82359ba655052028047f9e83abf66e4e18",
     "assets/catalogue.js": "369bd53da28db1e7c7912c95ad0957064c9564289b75241b67dd29476153d403",
     "assets/choices.css": "ae60181fd45a20002ac7e89d11d03fe4f33baf73528a5d540fb07e990919d581",
     "assets/credits.txt": "3225093e257be969d4c00f1a137e910993298eac54cecbc875ac3521a069c572",
     "assets/icons.svg": "72496033b2107ae97145a511ed312fe5e3b468eae2b4206f71d7eb6a7fd571dd",
     "assets/inter-license.txt": "5dd548d31a85f756e01d63e00d7faf1e324103ed3e9102fcbbabf2cc2db6dd39",
     "assets/inter.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "assets/listening-interests.js": "5a48b90d2c81c53ca26827c15e8e49dc7c4a6e4b6bd1751a9806dec39d7d2020",
     "assets/mark.svg": "fedab2a84c014a4ce4ab4b8cc8620bccb97e8abb6a83922f1e18dc08312c030b",
     "assets/meter.css": "33bc65b3f3debe62a0a41479ccb93e3dcaa948c4608689431b254eb1e81f1f0f",
     "assets/midnight-site.zip": "41e2f2647c2ab936c4eb836a918d3890e7168762a428786ee96d2ccc69e74d13",
-    "assets/site.css": "564bdc0a65ff057843655b23430b49dd1586779b4375c76f81938d46e5951021",
+    "assets/site.css": "ea7465754a3d63d1642d025635f887c042284a6b43f876eeb0746e05e39e3e0e",
     "assets/studio.webp": "19ed7a8c8a410af622b00049be621c984919d3b4241811048dfc61d549754521",
-    "index.html": "a9079972b1b0ec89a16f4903ccec6ffb2be83eccfb4119e9eced6257ec321b0b",
+    "index.html": "dc28ff3f6728e779a3960174daa87ddccef422b723082047ca6f6bda117d810e",
     "why-choice-matters.html": "7abd5b993f98459a4a21851881f6d53580a416c4e4ac3405838a46e3b7e503d4"
   }
 }

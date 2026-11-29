@@ -32,9 +32,13 @@ See [media credits](../assets/credits.txt) for photograph, font and generated-fi
 
 ## Preview scope
 
-The player uses original MP3 recordings. Personal themes and saved tracks stay in browser storage and can be cleared from Appearance. The free-start form previews file metadata locally. Kindness copies a note, the Forward Fund does arithmetic, and the ballot records a choice on the current page. Accounts, public upload, payments, message delivery, live performances and live voting are later work.
+The player uses original MP3 recordings. Personal themes, interests and saved tracks stay in browser storage and can be cleared from Appearance. The free-start form previews file metadata locally. Kindness copies a note, the Forward Fund does arithmetic, and the ballot records a choice on the current page. Accounts, public upload, payments, message delivery, live performances and live voting are later work.
 
 Independent HTTPS artist and starter origins need authorised hosting before network delivery, bounded prebuffer, range seeking and migration can be verified across hosts. The included tests check local manifest integrity and stable IDs with rebased fixture URLs.
+
+## Signup preferences
+
+**Join Bandwidth** opens three optional categories: Music, Poetry and Other interests. Open a category, then select an interest to reveal its slider. A rating of 85 or higher reveals optional styles or topics. The choices are editable from **Appearance → Your interests**. They stay in browser storage and the current catalogue order is independent of them.
 
 ## Poets
 

@@ -1,4 +1,5 @@
 import { selectTracks, tracks } from "./catalogue.js";
+import { setupListeningInterests } from "./listening-interests.js";
 
 const symbol = "ılIıı";
 const palettes = ["Original", "Ocean", "Earth", "Forest", "Sunset", "Electric", "Paper", "Coastal"];
@@ -39,6 +40,11 @@ function setPreference(key, value) {
     // Preferences still work in the current tab when storage is unavailable.
   }
 }
+
+const clearListeningInterests = setupListeningInterests(
+  get("listening"), get("interest-panel"), getPreference("interests"),
+  (interests) => setPreference("interests", interests)
+);
 
 function pickGuestChoiceTheme(previous) {
   const available = palettes
@@ -367,6 +373,7 @@ function endDemo(button) {
   applyTheme(null);
   setPreference("appearance", null);
   setPreference("saved", null);
+  clearListeningInterests();
   savedTracks.clear();
   balance.checked = true;
   get("starter-form").reset();
