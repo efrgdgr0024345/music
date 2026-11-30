@@ -235,7 +235,7 @@
         <p class="signup-motto">Free the artist. <em>Free the world.</em></p>
         <p class="wordmark signup-wordmark"><span class="mark" aria-hidden="true"><span class="sr-only">ılIıı</span><span class="mark-meter"><i></i><i></i><i></i><i></i><i></i></span></span> Bandwidth</p>
       </div>
-      <div class="signup-royalties" data-intro-scene="7600" hidden>
+      <div class="signup-royalties" data-intro-scene="9100" hidden>
         <p class="signup-royalties-title"><strong>100%</strong> Royalties to artists</p>
         <p class="signup-history">For generations, the people who owned <strong>the presses, the stages and the airwaves</strong> decided <em>whose voices travelled.</em></p>
       </div>
@@ -253,18 +253,24 @@
         </div>
       </div>
       <div class="interest-topics">
-        <details class="interest-topic" name="listening-topic" data-topic="music">
-          <summary>Music</summary>
-          <div class="chips interest-options" role="group" aria-label="Music genres"></div>
-        </details>
-        <details class="interest-topic" name="listening-topic" data-topic="poetry">
-          <summary>Poetry</summary>
-          <div class="chips interest-options" role="group" aria-label="Kinds of poetry"></div>
-        </details>
-        <details class="interest-topic" name="listening-topic" data-topic="other">
-          <summary>Other interests</summary>
-          <div class="chips interest-options" role="group" aria-label="Other topics"></div>
-        </details>
+        <div class="interest-topic" data-topic="music">
+          <button class="interest-topic-toggle" type="button" aria-expanded="false" aria-controls="interest-music">Music</button>
+          <div class="interest-reveal" id="interest-music" aria-hidden="true" inert>
+            <div class="interest-reveal-clip"><div class="chips interest-options" role="group" aria-label="Music genres"></div></div>
+          </div>
+        </div>
+        <div class="interest-topic" data-topic="poetry">
+          <button class="interest-topic-toggle" type="button" aria-expanded="false" aria-controls="interest-poetry">Poetry</button>
+          <div class="interest-reveal" id="interest-poetry" aria-hidden="true" inert>
+            <div class="interest-reveal-clip"><div class="chips interest-options" role="group" aria-label="Kinds of poetry"></div></div>
+          </div>
+        </div>
+        <div class="interest-topic" data-topic="other">
+          <button class="interest-topic-toggle" type="button" aria-expanded="false" aria-controls="interest-other">Other interests</button>
+          <div class="interest-reveal" id="interest-other" aria-hidden="true" inert>
+            <div class="interest-reveal-clip"><div class="chips interest-options" role="group" aria-label="Other topics"></div></div>
+          </div>
+        </div>
       </div>
       <p id="interest-slider-hint" class="sr-only">Set your interest to 85 or higher to explore more specific styles or topics.</p>
     </div>
@@ -275,15 +281,17 @@
   </dialog>
 
   <template id="interest-panel">
-    <div class="interest-panel" hidden>
-      <div class="interest-card">
-        <label class="interest-label"></label>
-        <div class="interest-scale">
-          <div class="interest-endpoints" aria-hidden="true"><span>Less</span><span>More</span></div>
-          <input type="range" min="0" max="100" step="5" aria-describedby="interest-slider-hint">
-        </div>
-        <div class="interest-styles" aria-hidden="true" inert>
-          <div class="interest-styles-clip"><div class="chips" role="group"></div></div>
+    <div class="interest-panel interest-reveal" aria-hidden="true" inert hidden>
+      <div class="interest-reveal-clip">
+        <div class="interest-card">
+          <label class="interest-label"></label>
+          <div class="interest-scale">
+            <div class="interest-endpoints" aria-hidden="true"><span>Less</span><span>More</span></div>
+            <input type="range" min="0" max="100" step="5" aria-describedby="interest-slider-hint">
+          </div>
+          <div class="interest-styles interest-reveal" aria-hidden="true" inert>
+            <div class="interest-reveal-clip"><div class="chips" role="group"></div></div>
+          </div>
         </div>
       </div>
     </div>

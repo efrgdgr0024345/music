@@ -5,12 +5,15 @@ export function setupSignupIntro(dialog, openInterests) {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let current = 0;
   let animation;
+  let exitAnimation;
   let timer;
 
   function clearScene() {
     clearTimeout(timer);
     animation?.cancel();
+    exitAnimation?.cancel();
     animation = null;
+    exitAnimation = null;
   }
 
   function advance() {
@@ -42,6 +45,13 @@ export function setupSignupIntro(dialog, openInterests) {
       { opacity: 1, offset: 1 - fade },
       { opacity: 0, offset: 1 },
     ], { duration, fill: "both", id: "signup-scene" });
+    if (index === scenes.length - 1) {
+      exitAnimation = dialog.animate([
+        { opacity: 1 },
+        { opacity: 1, offset: 1 - fade / 2 },
+        { opacity: 0 },
+      ], { duration, fill: "both", id: "signup-exit" });
+    }
     animation = active;
     active.finished.then(() => {
       if (animation === active) advance();

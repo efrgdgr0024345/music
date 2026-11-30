@@ -60,7 +60,7 @@ const clearListeningInterests = setupListeningInterests(
   get("listening"), get("interest-panel"), getPreference("interests"),
   (interests) => setPreference("interests", interests)
 );
-const startSignupIntro = setupSignupIntro(get("signup-intro"), () => openDialog("listening"));
+const startSignupIntro = setupSignupIntro(get("signup-intro"), () => openDialog("listening", { fromIntro: true }));
 
 function pickGuestChoiceTheme(previous) {
   const available = palettes
@@ -397,7 +397,7 @@ function selectAppearance(theme, dialog) {
   else finish();
 }
 
-function openDialog(id, { signup = false } = {}) {
+function openDialog(id, { signup = false, fromIntro = false } = {}) {
   if (id === "queue") drawQueue();
   if (id === "library") drawLibrary();
   const dialog = get(id);
@@ -405,6 +405,7 @@ function openDialog(id, { signup = false } = {}) {
     dialog.toggleAttribute("data-signup", signup);
     drawAppearance();
   }
+  if (id === "listening") dialog.toggleAttribute("data-from-intro", fromIntro);
   dialog.showModal();
 }
 

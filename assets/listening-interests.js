@@ -36,6 +36,17 @@ const detailThreshold = 85;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const movements = new WeakMap();
 
+function setRevealed(element, revealed) {
+  element.inert = !revealed;
+  element.setAttribute("aria-hidden", String(!revealed));
+}
+
+function afterResize(element, callback) {
+  const resize = element.getAnimations?.().find((animation) => animation.transitionProperty === "grid-template-rows");
+  if (resize) resize.finished.then(callback, () => {});
+  else callback();
+}
+
 function moveInterestOptions(topic, options, update) {
   if (reducedMotion.matches || !options.animate) {
     update();
@@ -72,6 +83,35 @@ function updateRange(slider) {
   slider.style.setProperty("--interest-level", level + "%");
   slider.setAttribute("aria-valuetext", level + " out of 100");
   return level;
+}
+
+function setupCategories(dialog, categories) {
+  let active = null;
+  const controls = categories.map((category) => ({
+    button: category.querySelector(".interest-topic-toggle"),
+    body: category.querySelector(".interest-reveal"),
+  }));
+  function open(next) {
+    active = next;
+    for (const control of controls) {
+      const expanded = control === active;
+      control.button.setAttribute("aria-expanded", String(expanded));
+      setRevealed(control.body, expanded);
+    }
+  }
+  for (const control of controls) {
+    control.button.addEventListener("click", () => {
+      open(active === control ? null : control);
+      if (!active) return;
+      const focus = document.activeElement;
+      afterResize(control.body, () => {
+        if (dialog.open && active === control && document.activeElement === focus) {
+          control.button.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "instant" : "smooth" });
+        }
+      });
+    });
+  }
+  return () => open(null);
 }
 
 function interestButton(name, marker = false) {
@@ -123,21 +163,32 @@ function addInterest(topic, template, definition, stored, preferences, persist) 
   styleGroup.append(...styleButtons);
 
   function updateLevel() {
-    const hidden = updateRange(slider) < detailThreshold;
-    details.inert = hidden;
-    details.setAttribute("aria-hidden", String(hidden));
+    setRevealed(details, updateRange(slider) >= detailThreshold);
   }
 
-  function showPreference() {
+  function showPreference(animate = false) {
     const preference = preferences.get(id);
     const selected = Boolean(preference);
     button.setAttribute("aria-pressed", String(selected));
-    panel.hidden = !selected;
-    slider.value = preference?.level ?? 50;
+    const setHidden = (hidden) => {
+      if (panel.hidden === hidden) return;
+      if (animate) moveInterestOptions(topic, options, () => { panel.hidden = hidden; });
+      else panel.hidden = hidden;
+    };
+
+    if (!selected) {
+      setRevealed(panel, false);
+      if (animate) afterResize(panel, () => { if (panel.inert) setHidden(true); });
+      else setHidden(true);
+      return;
+    }
+    slider.value = preference.level;
     updateLevel();
     styleButtons.forEach((choice, index) => {
-      choice.setAttribute("aria-pressed", String(preference?.styles.includes(styles[index]) ?? false));
+      choice.setAttribute("aria-pressed", String(preference.styles.includes(styles[index])));
     });
+    setHidden(false);
+    setRevealed(panel, true);
   }
 
   const savedLevel = readLevel(stored?.level);
@@ -150,9 +201,15 @@ function addInterest(topic, template, definition, stored, preferences, persist) 
   button.addEventListener("click", (event) => {
     if (preferences.has(id)) preferences.delete(id);
     else preferences.set(id, { level: 50, styles: [] });
-    moveInterestOptions(topic, options, showPreference);
-    if (!panel.hidden && event.detail > 0) {
-      slider.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "instant" : "smooth" });
+    showPreference(true);
+    if (!panel.inert && event.detail > 0) {
+      const focus = document.activeElement;
+      afterResize(panel, () => {
+        if (!panel.inert && !options.closest(".interest-reveal").inert && options.closest("dialog[open]")
+            && document.activeElement === focus) {
+          slider.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "instant" : "smooth" });
+        }
+      });
     }
     persist();
   });
@@ -182,7 +239,9 @@ export function setupListeningInterests(dialog, template, stored, save) {
   });
   showLocal();
   const refresh = [];
-  for (const topic of dialog.querySelectorAll("[data-topic]")) {
+  const categories = [...dialog.querySelectorAll("[data-topic]")];
+  const closeCategories = setupCategories(dialog, categories);
+  for (const topic of categories) {
     for (const definition of topics[topic.dataset.topic]) {
       refresh.push(addInterest(topic, template, definition, stored?.[definition[0]], preferences, persist));
     }
@@ -193,6 +252,6 @@ export function setupListeningInterests(dialog, template, stored, save) {
     persist();
     showLocal();
     for (const update of refresh) update();
-    for (const topic of dialog.querySelectorAll("details[open]")) topic.open = false;
+    closeCategories();
   };
 }

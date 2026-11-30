@@ -584,6 +584,7 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
 }
 .listening-dialog {
   --listening-gutter: clamp(16px, 3vw, 28px);
+  --interest-easing: cubic-bezier(.22, .76, .24, 1);
   width: min(650px, calc(100% - 28px));
   inset-block-start: clamp(20px, 12dvh, 100px);
   inset-block-end: auto;
@@ -591,8 +592,24 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   margin-block: 0;
   padding: 0;
   overflow: hidden;
+  opacity: 0;
+  translate: 0 8px;
+  transition: opacity 330ms ease, translate 440ms var(--interest-easing);
+  transition: opacity 330ms ease, translate 440ms var(--interest-easing),
+    display 440ms allow-discrete, overlay 440ms allow-discrete;
 }
-.listening-dialog[open] { display: flex; flex-direction: column; }
+.listening-dialog[open] { display: flex; flex-direction: column; opacity: 1; translate: none; }
+.listening-dialog::backdrop {
+  background-color: transparent;
+  transition: background-color 380ms ease;
+  transition: background-color 380ms ease, display 440ms allow-discrete, overlay 440ms allow-discrete;
+}
+.listening-dialog[open]::backdrop { background-color: #000b; }
+@starting-style {
+  .listening-dialog[open] { opacity: 0; translate: 0 8px; }
+  .listening-dialog[open]::backdrop { background-color: transparent; }
+  .listening-dialog[open][data-from-intro]::backdrop { background-color: #0005; }
+}
 .listening-content {
   min-height: 0;
   overflow-y: auto;
@@ -612,17 +629,22 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
 }
 .interest-topics { margin-top: 16px; border-top: 1px solid var(--line); }
 .interest-topic + .interest-topic { border-top: 1px solid var(--line); }
-.interest-topic summary {
+.interest-topic-toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  width: 100%;
   min-height: 56px;
   padding-inline: 9px;
-  list-style: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-weight: 650;
+  text-align: start;
+  transition: background-color 180ms ease-out;
 }
-.interest-topic summary::-webkit-details-marker { display: none; }
-.interest-topic summary::after {
+.interest-topic-toggle::after {
   content: "";
   width: 8px;
   height: 8px;
@@ -630,11 +652,20 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   border: solid currentColor;
   border-width: 0 1.5px 1.5px 0;
   transform: translateY(-2px) rotate(45deg);
+  transition: transform 380ms var(--interest-easing);
 }
-.interest-topic[open] summary::after { transform: translateY(2px) rotate(225deg); }
-.interest-topic summary:hover { background: var(--raised); }
-.interest-topic summary:focus-visible { outline-offset: -2px; }
-.interest-options { padding: 6px 2px 14px; align-items: flex-start; }
+.interest-topic-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.interest-topic-toggle:hover { background: var(--raised); }
+.interest-topic-toggle:focus-visible { outline-offset: -2px; }
+.interest-reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 420ms var(--interest-easing), opacity 260ms ease-out 55ms;
+}
+.interest-reveal[inert] { grid-template-rows: 0fr; opacity: 0; transition-delay: 0ms; }
+.interest-reveal-clip { overflow: clip; min-height: 0; }
+.interest-options { padding: 6px 6px 14px; align-items: flex-start; }
 .interest-options .chip { transition: background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out; }
 .interest-marker::before { content: "+"; }
 .interest-options [aria-pressed="true"] .interest-marker::before { content: "✓"; }
@@ -643,6 +674,7 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   flex: 0 0 100%;
   min-width: 0;
 }
+.interest-panel[hidden] { display: none; }
 .interest-card, .interest-local {
   padding: 10px clamp(12px, 3vw, 18px) 3px;
   border: 1px solid var(--line);
@@ -650,11 +682,6 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   background: var(--background);
 }
 .interest-local { margin-top: 18px; }
-.interest-panel:not([hidden]) .interest-card { animation: interest-arrival 320ms ease-out 65ms both; }
-@keyframes interest-arrival {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: none; }
-}
 .interest-label {
   display: block;
   font-size: .85rem;
@@ -705,18 +732,6 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
     box-shadow: 0 0 0 1px var(--accent);
   }
 }
-.interest-styles {
-  display: grid;
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transition: grid-template-rows 380ms cubic-bezier(.22, .76, .24, 1), opacity 280ms ease-out 65ms;
-}
-.interest-styles[inert] {
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition-delay: 0ms;
-}
-.interest-styles-clip { overflow: hidden; min-height: 0; }
 .interest-styles .chips { padding: 4px 6px 10px; }
 .listening-actions {
   flex: none;
@@ -845,5 +860,6 @@ meter::-webkit-meter-optimum-value { background: var(--accent); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
   .palette-wave { display: none !important; }
-  .signup-intro[open], .signup-intro::backdrop, .interest-panel:not([hidden]) .interest-card { animation: none; }
+  .signup-intro[open], .signup-intro::backdrop { animation: none; }
+  .listening-dialog::backdrop { transition: none; }
 }
