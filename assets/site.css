@@ -563,7 +563,7 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   letter-spacing: -.055em;
   text-wrap: balance;
 }
-.signup-message span { color: var(--accent); }
+.signup-message span { display: block; color: var(--accent); }
 .listening-dialog {
   --listening-gutter: clamp(16px, 3vw, 28px);
   width: min(650px, calc(100% - 28px));

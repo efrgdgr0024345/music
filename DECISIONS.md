@@ -67,5 +67,11 @@ The software licence, financial arrangements and identity implementation still r
 | D35 | CONFIRMED | Shorten the quote scene from 7.8 to 6.24 seconds and clear the demo preferences on homepage reload for fresh testing. |
 | D36 | CONFIRMED | Label the signup sliders Less and More above their tracks, and give signup a slimmer scrollbar. |
 
+## Signup message — 1 December 2026
+
+| ID | Status | Decision |
+|---|---|---|
+| D37 | CONFIRMED | Close the signup introduction with “Free the artist. Free the world.” |
+
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.
