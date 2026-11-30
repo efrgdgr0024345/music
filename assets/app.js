@@ -1,6 +1,7 @@
 import { selectTracks, tracks } from "./catalogue.js";
 import { setupListeningInterests } from "./listening-interests.js";
 import { setupSignupIntro } from "./signup-intro.js";
+import { setupSignupForm } from "./signup-form.js";
 
 const symbol = "ılIıı";
 const palettes = ["Original", "Ocean", "Earth", "Forest", "Sunset", "Electric", "Paper", "Coastal"];
@@ -61,6 +62,7 @@ const clearListeningInterests = setupListeningInterests(
   (interests) => setPreference("interests", interests)
 );
 const startSignupIntro = setupSignupIntro(get("signup-intro"), () => openDialog("listening", { fromIntro: true }));
+setupSignupForm(get("signup-final"), () => notify("Signup preview complete."));
 
 function pickGuestChoiceTheme(previous) {
   const available = palettes
@@ -486,6 +488,10 @@ function resetTrackListFocus(list, track, action) {
 
 const actions = {
   join: () => openDialog("appearance", { signup: true }),
+  "signup-back": (button) => {
+    button.closest("dialog").close();
+    openDialog("listening", { fromIntro: true });
+  },
   search: () => {
     get("discover").scrollIntoView({ block: "start" });
     search.focus({ preventScroll: true });

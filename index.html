@@ -276,7 +276,51 @@
     </div>
     <div class="actions listening-actions">
       <small class="muted">Signup preview · Reload to reset</small>
-      <button class="button button-light" type="button" data-action="close">Done</button>
+      <button class="button button-light interest-done" type="button" data-action="close">Done</button>
+      <button class="button button-light interest-continue" type="button" data-switch="signup-final">Continue</button>
+    </div>
+  </dialog>
+
+  <dialog id="signup-final" class="dialog listening-dialog signup-final" data-from-intro aria-labelledby="signup-final-title">
+    <div class="listening-content">
+      <div class="signup-final-header">
+        <button type="button" class="icon-button" data-action="signup-back" aria-label="Back to interests">←</button>
+        <span class="wordmark"><span class="mark" aria-hidden="true"><span class="sr-only">ılIıı</span><span class="mark-meter"><i></i><i></i><i></i><i></i><i></i></span></span> Bandwidth</span>
+        <button type="button" class="icon-button" data-action="close" aria-label="Close signup" autofocus>×</button>
+      </div>
+      <h2 id="signup-final-title">Sign up</h2>
+      <form id="signup-form" method="dialog" autocomplete="off">
+        <div class="signup-methods" role="group" aria-label="Choose one or more signup options">
+          <label class="signup-method">
+            <span>Email</span>
+            <input type="email" placeholder="Email" maxlength="254">
+          </label>
+          <div class="signup-or" aria-hidden="true">or</div>
+          <label class="signup-method">
+            <span>Phone number</span>
+            <input type="tel" placeholder="Phone number" maxlength="32">
+          </label>
+          <div class="signup-or" aria-hidden="true">or</div>
+          <label class="signup-method">
+            <span>Wallet ID</span>
+            <input type="text" placeholder="Wallet ID" maxlength="200" spellcheck="false" autocapitalize="none" aria-description="Use a sample public wallet ID.">
+          </label>
+        </div>
+        <p id="signup-feedback" class="signup-feedback" role="status"></p>
+        <p class="signup-privacy">
+          <span class="sr-only">Your data, never bought borrowed or sold</span>
+          <span aria-hidden="true">
+            <span class="signup-privacy-lead" data-type>Your data,</span>
+            <strong data-type>never</strong>
+            <span class="signup-privacy-word">bought</span>
+            <span class="signup-privacy-word">borrowed</span>
+            <span class="signup-privacy-word">or</span>
+            <strong class="signup-privacy-word">sold</strong>
+          </span>
+        </p>
+        <button class="button button-light signup-submit" type="submit">Continue</button>
+        <p class="signup-preview-note muted">Preview · Entries aren’t sent or saved</p>
+      </form>
     </div>
   </dialog>
 

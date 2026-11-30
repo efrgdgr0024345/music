@@ -74,6 +74,7 @@ The software licence, financial arrangements and identity implementation still r
 | D37 | CONFIRMED | Close the signup introduction with “Free the artist. Free the world.” |
 | D38 | CONFIRMED | Place “Free the artist. Free the world.” above the signup wordmark, then show “100% Royalties to artists” and the line about who owned the presses, stages and airwaves on the next screen. |
 | D39 | CONFIRMED | Hold the final signup scene for 1.5 seconds longer and ease the transitions into preferences and between categories, sliders and finer choices. |
+| D40 | CONFIRMED | Follow the preferences step with a signup form offering email, phone number and wallet ID, a moving Bandwidth wordmark, and the animated privacy line above Continue. |
 
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.

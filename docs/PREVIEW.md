@@ -42,6 +42,8 @@ Independent HTTPS artist and starter origins need authorised hosting before netw
 
 The interest screen starts with the **Local artists** slider, followed by Music, Poetry and Other interests. Categories ease open and closed, and selecting an interest makes space for its slider directly below the selected button. The track runs from **Less** to **More**. Near the **More** end, optional styles or topics fade in. The choices are editable from **Appearance → Your interests**. They stay in browser storage and the current catalogue order is independent of them.
 
+**Continue** opens the final signup preview. Enter a sample email address, phone number or public wallet ID, or try a combination. Selecting a field softens the other options, which remain available. The privacy line types in before the final **Continue** button. The preview clears those entries on close and completes locally without sending or saving them.
+
 ## Poetry alongside other artists
 
 Choose **For artists** on the homepage to find excerpts and open two original poems. The fictional poets’ pages are standalone HTML files with local styles and text. Each can be hosted independently.
