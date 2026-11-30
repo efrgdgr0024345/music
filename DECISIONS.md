@@ -72,6 +72,7 @@ The software licence, financial arrangements and identity implementation still r
 | ID | Status | Decision |
 |---|---|---|
 | D37 | CONFIRMED | Close the signup introduction with “Free the artist. Free the world.” |
+| D38 | CONFIRMED | Place “Free the artist. Free the world.” above the signup wordmark, then show “100% Royalties to artists” and the line about who owned the presses, stages and airwaves on the next screen. |
 
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.

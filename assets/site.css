@@ -554,16 +554,34 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   font-size: clamp(1.75rem, 8.5vw, 4.3rem);
 }
 .signup-wordmark .mark { color: var(--accent); }
-.signup-intro .signup-message {
-  max-width: 15ch;
-  margin: 0;
-  font-size: clamp(1.8rem, 6vw, 3.55rem);
-  font-weight: 750;
-  line-height: 1.06;
-  letter-spacing: -.055em;
+.signup-intro .signup-motto {
+  margin: 0 0 clamp(14px, 3vw, 25px);
+  font: 400 clamp(1.125rem, 3.2vw, 1.65rem)/1.25 Georgia, serif;
   text-wrap: balance;
 }
-.signup-message span { display: block; color: var(--accent); }
+.signup-motto em, .signup-history em { color: var(--accent); }
+.signup-intro .signup-royalties-title {
+  margin: 0;
+  font-size: clamp(1.4rem, 5vw, 2.6rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+.signup-royalties-title strong {
+  display: block;
+  margin-bottom: .12em;
+  color: var(--accent);
+  font-size: clamp(3.6rem, 13vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -.08em;
+  line-height: .92;
+}
+.signup-intro .signup-history {
+  max-width: 40ch;
+  margin: clamp(16px, 3.4vw, 29px) auto 0;
+  font: 400 clamp(1.04rem, 3.05vw, 1.42rem)/1.48 Georgia, serif;
+  text-wrap: pretty;
+}
 .listening-dialog {
   --listening-gutter: clamp(16px, 3vw, 28px);
   width: min(650px, calc(100% - 28px));
