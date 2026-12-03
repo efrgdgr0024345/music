@@ -25,5 +25,13 @@ Exit: reconciled sandbox ledger, consent/opt-out tests, legal/tax/rights and saf
 
 ## M6 — limited pilot, only after approval
 Small consenting artist/listener group; monitor reliability, costs, fairness, moderation and support capacity. Agree stopping conditions, budget and rollback. Do not launch public production until all gates in ACCEPTANCE.md are met.
+
+## Post-sign-in personalisation
+
+- [ ] On the first sign-in, slide **Join Bandwidth** left to make room for a Settings cog. Show a dismissible **“Personalize your experience”** tip with an arrow that bounces toward the cog.
+- [ ] In Settings, let listeners pick any colour and click or tap anywhere in a page preview to apply it from that point.
+- [ ] Let listeners upload a profile picture or choose an avatar.
+- [ ] Add **Buy avatar** at the bottom of Settings. Let artists brand, price and sell their own avatars so listeners can support their work. Prototype purchases in the M5 financial sandbox.
+
 ## Not in initial scope
 Mobile native apps, custom payment processing, blockchain, compulsory subscriptions, paid recommendation placement, advertising networks, unrelated sites, extensive microservices. Prefer reuse and attribution of compatible open-source work. Domain and trademark unresolved.

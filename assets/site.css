@@ -810,6 +810,7 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
 .signup-privacy-lead { display: block; font: italic 400 clamp(1.23rem, 5vw, 1.75rem)/1.2 Georgia, serif; }
 .signup-privacy strong { color: var(--accent); }
 .signup-privacy-word { display: inline-block; margin-inline: .045em; }
+.signup-privacy-word[data-pop="sold"] { transform: scale(1.13); }
 .signup-final[open] .signup-type-letter {
   position: relative;
   animation: signup-letter 36ms ease-out var(--privacy-cue) both;
@@ -824,8 +825,14 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   pointer-events: none;
   animation: signup-caret var(--privacy-key-hold) linear var(--privacy-cue) both;
 }
-.signup-final[open] [data-pop] {
-  animation: signup-word 280ms cubic-bezier(.22, .75, .27, 1) var(--privacy-cue) both;
+.signup-final[open] .signup-type-letter[data-blink]::after {
+  animation: signup-caret-flashes calc(var(--privacy-key-hold) / 3) linear var(--privacy-cue) 3 both;
+}
+.signup-final[open] [data-pop="never"] {
+  animation: signup-never-pop 220ms cubic-bezier(.18, .76, .28, 1) var(--privacy-cue) both;
+}
+.signup-final[open] [data-pop="sold"] {
+  animation: signup-sold-glow 1050ms ease-out var(--privacy-cue) both;
 }
 @keyframes signup-letter {
   from { opacity: 0; }
@@ -835,12 +842,20 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   from, 93% { opacity: 1; }
   to { opacity: 0; }
 }
-@keyframes signup-word {
+@keyframes signup-caret-flashes {
+  from, 45% { opacity: 1; }
+  50%, to { opacity: 0; }
+}
+@keyframes signup-never-pop {
   from, to { transform: none; }
-  42% {
-    transform: translateY(-3px) scale(1.06, 1.15);
-    text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 50%, transparent);
+  36% {
+    transform: translateY(-4px) scale(1.17, 1.31);
+    text-shadow: 0 0 13px color-mix(in srgb, var(--accent) 54%, transparent);
   }
+}
+@keyframes signup-sold-glow {
+  from { color: color-mix(in srgb, var(--accent) 72%, #000); transform: none; }
+  to { color: var(--accent); transform: scale(1.13); }
 }
 .signup-submit { width: 100%; }
 .signup-final .signup-preview-note { margin: 7px 0 0; text-align: center; font-size: .75rem; }

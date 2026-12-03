@@ -83,5 +83,11 @@ The software licence, financial arrangements and identity implementation still r
 | D41 | CONFIRMED | Type the entire privacy sentence at a natural cadence before popping each word from “never” through “sold” in sequence. |
 | D42 | CONFIRMED | Type “your data.......”, pause, then type the second line at a human pace. After a second pause, pop only “never” and “sold”. |
 
+## Privacy message — 4 December 2026
+
+| ID | Status | Decision |
+|---|---|---|
+| D43 | CONFIRMED | Type “Your data.......”, then flash the caret three times before “Never Bought Borrowed Or Sold”. Give “Never” a quick, large pop and let “Sold” slowly brighten and end slightly larger. |
+
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.

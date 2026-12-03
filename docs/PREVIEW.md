@@ -42,7 +42,7 @@ Independent HTTPS artist and starter origins need authorised hosting before netw
 
 The interest screen starts with the **Local artists** slider, followed by Music, Poetry and Other interests. Categories ease open and closed, and selecting an interest makes space for its slider directly below the selected button. The track runs from **Less** to **More**. Near the **More** end, optional styles or topics fade in. The choices are editable from **Appearance → Your interests**. They stay in browser storage and the current catalogue order is independent of them.
 
-**Continue** opens the final signup preview. Enter a sample email address, phone number or public wallet ID, or try a combination. Selecting a field softens the other options, which remain available. The privacy message types “your data.......”, pauses, then types the second line. Only “never” and “sold” pop after the text has settled. The preview clears those entries on close and completes locally without sending or saving them.
+**Continue** opens the final signup preview. Enter a sample email address, phone number or public wallet ID, or try a combination. Selecting a field softens the other options, which remain available. The privacy message types “Your data.......”, flashes the caret three times, then types “Never Bought Borrowed Or Sold”. “Never” pops quickly and “Sold” gradually brightens and grows. The preview clears those entries on close and completes locally without sending or saving them.
 
 ## Poetry alongside other artists
 
