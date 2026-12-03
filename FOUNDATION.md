@@ -26,15 +26,9 @@ A genuinely free starter allowance, with optional contributions or paid addition
 ## Trade-offs
 Direct delivery limits central bandwidth costs but does not eliminate application hosting, support, moderation, payment, compliance or shared storage costs. Provider outages, configuration mistakes, unexpected bills and migration failure must be handled. Network effects and listener acquisition are major adoption challenges. Exposure is valuable but artists must choose whether to incur delivery costs.
 
-## Existing work to evaluate
-- Faircamp: https://simonrepp.com/faircamp/ — independent artist websites.
-- Fairplayer: https://fairplayer.org/ — interoperable independent music playback.
-- Mirlo: https://mirlo.space/ — open-source music commerce.
-- Funkwhale: https://www.funkwhale.audio/ — federated music.
-- Bandcamp: https://bandcamp.com/ — direct artist sales.
-- Whereditgo: https://docs.whereditgo.diamonds/ — independent catalogue discovery.
-- TuneCamp: https://scobru.github.io/tunecamp/project-overview.html — self-hosted music.
-These are research leads from the discussion, not a verified current feature matrix. Recheck status, licences and compatibility before reuse; credit upstream authors.
+## Technical research references
+
+See the [interoperability research leads](ARCHITECTURE.md#interoperability-research-leads) for existing independent hosting, playback, commerce and discovery projects.
 
 ## Launch gates
 Confirm rights in recordings and compositions, applicable Australian licensing (APRA AMCOS/PPCA), consumer law, tax, privacy, content moderation, notice/takedown and dispute procedures. No commercial launch until reviewed. Brand/domain/trademark clearance remains open. Do not imply artists have rights they do not possess.

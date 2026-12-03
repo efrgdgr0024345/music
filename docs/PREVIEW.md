@@ -2,31 +2,9 @@
 
 The preview pairs a monochrome public catalogue with colour palettes chosen in simulated signup. Each page load starts in monochrome with one rotating colour on the Why choice matters button. While browsing as a guest, the button cycles through those colours with a diagonal fade. The button follows the selected palette during simulated signup. Reduced motion keeps the guest button colour still. Choosing a palette sends a water-like ripple across the listening space. Reloading the homepage clears the selected palette and other demo settings for a fresh test. With reduced motion, the colours apply immediately. Try the player, queue, genre filters, search, saved music, Kindness, artist dashboard and hosting export, Forward Fund calculator and creator ballot. The artist sites are separately portable examples. They bring their own layout, artwork and audio and do not need the catalogue application to run.
 
-## First install on EasyAI
+## Install, update and run
 
-1. For a fresh install, upload the [current loader.php](https://raw.githubusercontent.com/efrgdgr0024345/music/main/loader.php) into the **music/** directory under the EasyAI document root.
-2. Open [the Bandwidth installer](https://easyai.com.au/music/loader.php) over HTTPS and set and confirm a 6–12 digit installer PIN. Sign in on the next visit.
-3. Choose **Check GitHub** and **Install this checked commit**. Open [the Bandwidth preview](https://easyai.com.au/music/).
-
-The installer needs PHP 8.1 or newer, cURL and ZIP, verified HTTPS access to GitHub, and writable private storage above the document root on the same filesystem.
-
-## Updates
-
-Use the same installer and PIN. The console shows the exact commit after its **bandwidth-site** GitHub Actions check passes. It reads main once that branch has a checked Bandwidth build. Until then, the checked bandwidth-preview branch can supply the first review release.
-
-**Install this checked commit** downloads that immutable snapshot, checks the SHA-256 manifest, stages the complete website, replaces the root loader when its bytes changed, then switches the homepage. Both the website and loader can be restored with **Restore previous release**. Versioned assets are retained so open tabs and rollbacks still work. No GitHub token or new file upload is needed for ordinary updates.
-
-## Run locally
-
-From the repository root, run **python3 -m http.server 8000** and open **http://localhost:8000/**. The relative-path build also works in a static web directory. Publish just **index.html**, **why-choice-matters.html**, **assets/** and **artists/** when using static hosting.
-
-Regenerate the tracked manifest with **node tools/release-manifest.mjs** whenever website or loader files change. Local checks:
-
-- **node --check assets/app.js**
-- **node --test tools/site.test.mjs**
-- **node tools/release-manifest.mjs --check**
-- **php -l loader.php**
-- **php tools/loader.test.php**
+See [Preview deployment and local checks](../ARCHITECTURE.md#preview-deployment-and-local-checks) for EasyAI installation, updates, rollback, and local commands.
 
 See [media credits](../assets/credits.txt) for photograph, font and generated-fixture provenance. The three tracks and cover images were made for the prototype; the artist identities and financial figures are fictional.
 

@@ -19,6 +19,8 @@ Five-second test: I can listen here; discover unfamiliar music; real people are 
 ## UI
 Home, Discover, Search, Library, Artists, events; persistent player, queue and playlists. Home foregrounds emerging talent, artist stories, live events, support rather than charts. Artist page: artwork, music, biography, song stories, creative process, history, culture, beliefs (voluntary), places played, events/ticket links, direct support. Dashboard sections named for the three tagline clauses, with truthful verified hosting/payment indicators and migration control.
 ## Sharing
-Generate copyable plain label plus URL, escaped HTML anchor, QR code and Open Graph title/description/image. Ordinary Facebook posts cannot embed arbitrary HTML anchor text; share URL and preview instead. External sites control actual rendering. Use stable IDs/redirects independent of storage. Do not promise third-party automatic recognition of symbol. Normalize names safely but preserve exact logo; use separate collision-resistant IDs.
+
+Use the exact share label above and link to a stable music, artist or event page. See [sharing and link previews](ARCHITECTURE.md#sharing-and-link-previews) for formats and platform limitations.
+
 ## Open decisions
 Domain not selected; candidates include atbandwidth.com, ownbandwidth.com, bandwidth.music, bandwidth.fm, bandwidth.audio, atbandwidth.org; none confirmed available. Bandwidth.com is an existing communications brand; check Australian/international trademark clearance before public launch. No logo registration or company incorporation implied.
