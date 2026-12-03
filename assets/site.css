@@ -809,18 +809,38 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
 }
 .signup-privacy-lead { display: block; font: italic 400 clamp(1.23rem, 5vw, 1.75rem)/1.2 Georgia, serif; }
 .signup-privacy strong { color: var(--accent); }
-.signup-final[open] .signup-type-letter { animation: signup-letter 1ms step-end var(--privacy-cue) both; }
+.signup-privacy-word { display: inline-block; margin-inline: .045em; }
+.signup-final[open] .signup-type-letter {
+  position: relative;
+  animation: signup-letter 36ms ease-out var(--privacy-cue) both;
+}
+.signup-final[open] .signup-type-letter::after {
+  content: "";
+  position: absolute;
+  inset-block: .1em .04em;
+  inset-inline-start: 100%;
+  width: 1px;
+  background: var(--accent);
+  pointer-events: none;
+  animation: signup-caret var(--privacy-key-hold) linear var(--privacy-cue) both;
+}
 .signup-final[open] .signup-privacy-word {
-  display: inline-block;
-  animation: signup-word 270ms cubic-bezier(.18, .75, .35, 1.24) var(--privacy-cue) both;
+  animation: signup-word 280ms cubic-bezier(.22, .75, .27, 1) var(--privacy-cue) both;
 }
 @keyframes signup-letter {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+@keyframes signup-caret {
+  from, 93% { opacity: 1; }
+  to { opacity: 0; }
+}
 @keyframes signup-word {
-  from { opacity: 0; transform: translateY(5px) scale(.87); }
-  to { opacity: 1; transform: none; }
+  from, to { transform: none; }
+  42% {
+    transform: translateY(-3px) scale(1.06, 1.15);
+    text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
 }
 .signup-submit { width: 100%; }
 .signup-final .signup-preview-note { margin: 7px 0 0; text-align: center; font-size: .75rem; }
@@ -947,5 +967,6 @@ meter::-webkit-meter-optimum-value { background: var(--accent); }
   .palette-wave { display: none !important; }
   .signup-intro[open], .signup-intro::backdrop { animation: none; }
   .signup-final[open] :is(.signup-type-letter, .signup-privacy-word) { animation: none; }
+  .signup-final[open] .signup-type-letter::after { display: none; }
   .listening-dialog::backdrop { transition: none; }
 }

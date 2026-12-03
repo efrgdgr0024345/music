@@ -76,5 +76,11 @@ The software licence, financial arrangements and identity implementation still r
 | D39 | CONFIRMED | Hold the final signup scene for 1.5 seconds longer and ease the transitions into preferences and between categories, sliders and finer choices. |
 | D40 | CONFIRMED | Follow the preferences step with a signup form offering email, phone number and wallet ID, a moving Bandwidth wordmark, and the animated privacy line above Continue. |
 
+## Privacy message — 3 December 2026
+
+| ID | Status | Decision |
+|---|---|---|
+| D41 | CONFIRMED | Type the entire privacy sentence at a natural cadence before popping each word from “never” through “sold” in sequence. |
+
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.

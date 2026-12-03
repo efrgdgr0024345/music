@@ -1,17 +1,26 @@
 function preparePrivacyMessage(dialog) {
-  let cue = 380;
-  for (const phrase of dialog.querySelectorAll("[data-type]")) {
-    const letters = Array.from(phrase.textContent, (letter) => {
+  const cadence = [68, 46, 57, 80, 53, 73, 49, 86, 59];
+  let cue = 360;
+  let keystroke = 0;
+  const phrases = [...dialog.querySelectorAll("[data-type]")];
+  for (const phrase of phrases) {
+    const text = [...phrase.textContent];
+    const letters = text.map((letter, index) => {
       const span = document.createElement("span");
       span.className = "signup-type-letter";
       span.textContent = letter;
+      let pause = cadence[keystroke++ % cadence.length];
+      if (letter === ",") pause = 325;
+      else if (index === text.length - 1) pause = 126;
+      else if (letter === " ") pause = 86;
       span.style.setProperty("--privacy-cue", cue + "ms");
-      cue += 68;
+      span.style.setProperty("--privacy-key-hold", pause + "ms");
+      cue += pause;
       return span;
     });
     phrase.replaceChildren(...letters);
-    if (phrase.classList.contains("signup-privacy-lead")) cue += 400;
   }
+  cue += 340;
   for (const word of dialog.querySelectorAll(".signup-privacy-word")) {
     word.style.setProperty("--privacy-cue", cue + "ms");
     cue += 300;
