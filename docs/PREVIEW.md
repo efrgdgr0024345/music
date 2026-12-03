@@ -44,6 +44,8 @@ The interest screen starts with the **Local artists** slider, followed by Music,
 
 **Continue** opens the final signup preview. Enter a sample email address, phone number or public wallet ID, or try a combination. Selecting a field softens the other options, which remain available. The privacy message types “Your data.......”, flashes the caret three times, then types “Never Bought Borrowed Or Sold”. “Never” pops quickly and “Sold” gradually brightens and grows. The preview clears those entries on close and completes locally without sending or saving them.
 
+Completing the signup preview reveals the **Settings** cog and a dismissible **Personalize your experience** tip. In Settings, pick any custom colour, choose **Apply to page**, and click or tap a point to start the wash. Keyboard users can apply from the centre. Choose a starter avatar or load a local profile picture. **Buy avatar** opens the demo shop. Artists can add a sample listing with their artwork, brand and AUD price, and a demo purchase selects the avatar and records a local sample sale. Pictures, listings and sample purchases stay in the current tab. Reloading resets the preview.
+
 ## Poetry alongside other artists
 
 Choose **For artists** on the homepage to find excerpts and open two original poems. The fictional poets’ pages are standalone HTML files with local styles and text. Each can be hosted independently.

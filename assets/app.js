@@ -2,6 +2,7 @@ import { selectTracks, tracks } from "./catalogue.js";
 import { setupListeningInterests } from "./listening-interests.js";
 import { setupSignupIntro } from "./signup-intro.js";
 import { setupSignupForm } from "./signup-form.js";
+import { setupPersonalisation } from "./personalisation.js";
 
 const symbol = "ılIıı";
 const palettes = ["Original", "Ocean", "Earth", "Forest", "Sunset", "Electric", "Paper", "Coastal"];
@@ -62,7 +63,11 @@ const clearListeningInterests = setupListeningInterests(
   (interests) => setPreference("interests", interests)
 );
 const startSignupIntro = setupSignupIntro(get("signup-intro"), () => openDialog("listening", { fromIntro: true }));
-setupSignupForm(get("signup-final"), () => notify("Signup preview complete."));
+const personalisation = setupPersonalisation(tracks, selectAppearance);
+setupSignupForm(get("signup-final"), () => {
+  personalisation.complete();
+  notify("Signup preview complete.");
+});
 
 function pickGuestChoiceTheme(previous) {
   const available = palettes
@@ -325,23 +330,27 @@ function drawAppearance() {
 }
 
 function applyTheme(theme) {
-  if (palettes.some((palette) => palette.toLowerCase() === theme)) {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.dataset.personalised = "true";
-    choiceButton.dataset.theme = theme;
+  const root = document.documentElement;
+  const custom = /^#[0-9a-f]{6}$/i.test(theme ?? "");
+  if (custom) root.style.setProperty("--custom-colour", theme);
+  else root.style.removeProperty("--custom-colour");
+  if (custom || palettes.some((palette) => palette.toLowerCase() === theme)) {
+    root.dataset.theme = custom ? "custom" : theme;
+    root.dataset.personalised = "true";
+    choiceButton.dataset.theme = root.dataset.theme;
     pauseGuestChoice();
   } else {
-    delete document.documentElement.dataset.theme;
-    delete document.documentElement.dataset.personalised;
+    delete root.dataset.theme;
+    delete root.dataset.personalised;
     choiceButton.dataset.theme = guestChoiceTheme;
     scheduleGuestChoice();
   }
 }
 
-function selectAppearance(theme, dialog) {
+function selectAppearance(theme, dialog, point) {
   const root = document.documentElement;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const selected = root.dataset.theme;
+  const selected = root.style.getPropertyValue("--custom-colour") || root.dataset.theme;
   const signup = dialog.hasAttribute("data-signup");
   const run = ++appearanceRun;
   let introStarted = false;
@@ -372,6 +381,13 @@ function selectAppearance(theme, dialog) {
     else notify("Your Bandwidth, in your colours.");
   };
 
+  if (point) {
+    root.style.setProperty("--wash-x", (point.x / innerWidth * 100) + "%");
+    root.style.setProperty("--wash-y", (point.y / innerHeight * 100) + "%");
+  } else {
+    root.style.removeProperty("--wash-x");
+    root.style.removeProperty("--wash-y");
+  }
   dialog.close();
   if (reducedMotion || theme === selected) {
     paint();
@@ -400,6 +416,10 @@ function selectAppearance(theme, dialog) {
 }
 
 function openDialog(id, { signup = false, fromIntro = false } = {}) {
+  if (id === "personal-settings") {
+    personalisation.showSettings();
+    return;
+  }
   if (id === "queue") drawQueue();
   if (id === "library") drawLibrary();
   const dialog = get(id);
@@ -414,10 +434,13 @@ function openDialog(id, { signup = false, fromIntro = false } = {}) {
 function endDemo(button) {
   appearanceRun += 1;
   document.documentElement.classList.remove("palette-transition", "palette-fallback");
+  document.documentElement.style.removeProperty("--wash-x");
+  document.documentElement.style.removeProperty("--wash-y");
   applyTheme(null);
   setPreference("appearance", null);
   setPreference("saved", null);
   clearListeningInterests();
+  personalisation.reset();
   savedTracks.clear();
   balance.checked = true;
   get("starter-form").reset();

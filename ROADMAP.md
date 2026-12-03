@@ -28,10 +28,11 @@ Small consenting artist/listener group; monitor reliability, costs, fairness, mo
 
 ## Post-sign-in personalisation
 
-- [ ] On the first sign-in, slide **Join Bandwidth** left to make room for a Settings cog. Show a dismissible **“Personalize your experience”** tip with an arrow that bounces toward the cog.
-- [ ] In Settings, let listeners pick any colour and click or tap anywhere in a page preview to apply it from that point.
-- [ ] Let listeners upload a profile picture or choose an avatar.
-- [ ] Add **Buy avatar** at the bottom of Settings. Let artists brand, price and sell their own avatars so listeners can support their work. Prototype purchases in the M5 financial sandbox.
+- [x] In the signup preview, slide **Join Bandwidth** left to make room for a Settings cog and show a dismissible **“Personalize your experience”** tip with a bouncing arrow.
+- [x] In Settings, let listeners pick any colour and click or tap anywhere in the page preview to apply it from that point.
+- [x] Let listeners load a profile picture or choose an avatar in the preview.
+- [x] Add **Buy avatar** at the bottom of Settings. Demo artists can brand and price local listings, and listeners can try a simulated purchase.
+- [ ] Connect profile settings to signed-in accounts in M3 and prototype actual checkout in the M5 financial sandbox.
 
 ## Not in initial scope
 Mobile native apps, custom payment processing, blockchain, compulsory subscriptions, paid recommendation placement, advertising networks, unrelated sites, extensive microservices. Prefer reuse and attribution of compatible open-source work. Domain and trademark unresolved.

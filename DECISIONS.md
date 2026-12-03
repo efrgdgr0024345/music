@@ -88,6 +88,7 @@ The software licence, financial arrangements and identity implementation still r
 | ID | Status | Decision |
 |---|---|---|
 | D43 | CONFIRMED | Type “Your data.......”, then flash the caret three times before “Never Bought Borrowed Or Sold”. Give “Never” a quick, large pop and let “Sold” slowly brighten and end slightly larger. |
+| D44 | CONFIRMED | Add post-signup Settings, click-to-apply custom colours, profile pictures and avatars, and a demo shop for artist-made avatar listings and simulated purchases. |
 
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.

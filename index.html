@@ -27,6 +27,14 @@
       <div class="header-actions">
         <button class="icon-button" type="button" data-action="search" aria-label="Search music" title="Search music"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#search"></use></svg></button>
         <button class="button button-light join-button" type="button" data-action="join">Join Bandwidth</button>
+        <div class="header-settings-slot" id="settings-slot" aria-hidden="true" inert>
+          <button class="icon-button header-settings" id="header-settings" type="button" data-open="personal-settings" aria-label="Settings" aria-haspopup="dialog" title="Settings"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#settings"></use></svg></button>
+        </div>
+        <div class="settings-tip" id="settings-tip" hidden>
+          <svg class="icon settings-tip-arrow" aria-hidden="true"><use href="./assets/icons.svg#arrow"></use></svg>
+          <button class="text-button" type="button" data-open="personal-settings">Personalize your experience</button>
+          <button class="icon-button" id="settings-tip-dismiss" type="button" aria-label="Dismiss settings tip">×</button>
+        </div>
       </div>
     </div>
   </header>
@@ -355,6 +363,74 @@
       <button class="button button-outline" type="button" data-action="end-demo">End demo and clear saved settings</button>
     </div>
   </dialog>
+
+  <dialog id="personal-settings" class="dialog listening-dialog personal-settings" aria-labelledby="personal-settings-title">
+    <div class="listening-content">
+      <div class="dialog-heading"><h2 id="personal-settings-title">Settings</h2><button class="icon-button close-dialog" type="button" data-action="close" aria-label="Close settings">×</button></div>
+      <section class="settings-section" aria-labelledby="settings-colour-title">
+        <h3 id="settings-colour-title">Your colours</h3>
+        <div class="settings-colour-row">
+          <label class="settings-colour"><input id="personal-colour" type="color" value="#bc9bff" aria-label="Custom colour"> <output id="personal-colour-value" for="personal-colour">#BC9BFF</output></label>
+          <button id="choose-colour-point" class="button button-light" type="button">Apply to page</button>
+        </div>
+        <button class="text-button" type="button" data-switch="appearance">Browse palettes and interests</button>
+      </section>
+      <section class="settings-section" aria-labelledby="settings-avatar-title">
+        <h3 id="settings-avatar-title">Your profile</h3>
+        <div class="settings-profile">
+          <span class="avatar avatar-current" id="profile-avatar" aria-hidden="true"></span>
+          <div><strong id="profile-avatar-name"></strong><p class="muted compact">Changes stay in this tab.</p></div>
+        </div>
+        <div class="avatar-options" id="avatar-options" role="group" aria-label="Choose an avatar"></div>
+        <label class="settings-file" for="profile-photo">Upload a profile picture</label>
+        <input id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="profile-picture-format">
+        <small id="profile-picture-format" class="muted">PNG, JPEG or WebP, up to 5 MB.</small>
+        <p id="profile-photo-status" class="settings-status compact" role="status"></p>
+      </section>
+      <div class="settings-shop-link">
+        <button class="text-button" type="button" data-switch="avatar-shop">Buy avatar <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow"></use></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="colour-placement" class="colour-placement" aria-labelledby="colour-placement-title">
+    <button id="colour-point" class="colour-point" type="button" autofocus><span class="sr-only">Apply colour from the centre of the page</span></button>
+    <div class="colour-placement-bar">
+      <span id="colour-placement-title">Click or tap where you want the colour to start.</span>
+      <button class="text-button" id="cancel-colour-point" type="button">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="avatar-shop" class="dialog listening-dialog avatar-shop" aria-labelledby="avatar-shop-title">
+    <div class="listening-content">
+      <div class="dialog-heading"><h2 id="avatar-shop-title">Buy avatar</h2><button class="icon-button close-dialog" type="button" data-action="close" aria-label="Close avatar shop">×</button></div>
+      <p class="muted">Support an artist with an avatar. Try listing and buying in this demo shop. No real charges.</p>
+      <div class="avatar-listings" id="avatar-listings"></div>
+      <p class="settings-status compact" id="avatar-shop-status" role="status"></p>
+      <details class="avatar-listing-editor">
+        <summary>List your own avatar</summary>
+        <form class="stacked-form" id="avatar-listing-form" method="dialog" autocomplete="off">
+          <label>Artist or brand<input name="artist" type="text" maxlength="50" required></label>
+          <label>Avatar name<input name="title" type="text" maxlength="50" required></label>
+          <label>Price in AUD<input name="price" type="number" min=".01" max="999" step=".01" required></label>
+          <label>Avatar artwork<input name="image" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+          <button class="button button-light" type="submit">Add demo listing</button>
+          <p class="settings-status compact" id="avatar-listing-status" role="status"></p>
+        </form>
+      </details>
+    </div>
+    <div class="actions listening-actions">
+      <button class="text-button" type="button" data-switch="personal-settings">Back to Settings</button>
+    </div>
+  </dialog>
+
+  <template id="avatar-listing-template">
+    <article class="avatar-listing">
+      <img class="avatar" alt="" width="52" height="52" loading="lazy">
+      <div><h3></h3><p class="muted avatar-listing-artist"></p><p class="avatar-listing-price"></p><p class="muted avatar-listing-sales" hidden></p></div>
+      <button class="button button-outline" type="button"></button>
+    </article>
+  </template>
 
   <dialog id="kindness" class="dialog" aria-labelledby="kindness-title">
     <div class="dialog-heading"><h2 id="kindness-title">Send a little kindness</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close kindness">×</button></div>
