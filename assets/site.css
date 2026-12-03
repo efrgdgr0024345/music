@@ -911,8 +911,8 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
 }
 .signup-submit { width: 100%; }
 .signup-final .signup-preview-note { margin: 7px 0 0; text-align: center; font-size: .75rem; }
-#appearance:not([data-signup]) .signup-bypass { display: none; }
-.signup-final-bypass { display: flex; margin: 5px auto 0; }
+html[data-profile-ready] #appearance:not([data-signup]) .signup-bypass { display: none; }
+.signup-final-bypass { justify-content: center; margin: 0 0 12px; }
 .personal-settings .listening-content, .avatar-shop .listening-content { padding-bottom: var(--listening-gutter); }
 .personal-settings .listening-content { scroll-padding-top: 110px; }
 .settings-masthead {

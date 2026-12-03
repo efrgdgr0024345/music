@@ -44,7 +44,7 @@ The interest screen starts with the **Local artists** slider, followed by Music,
 
 **Continue** opens the final signup preview. Enter a sample email address, phone number or public wallet ID, or try a combination. Selecting a field softens the other options, which remain available. The privacy message types “Your data.......”, flashes the caret three times, then types “Never Bought Borrowed Or Sold”. “Never” pops quickly and “Sold” gradually brightens and grows. The preview clears those entries on close and completes locally without sending or saving them.
 
-Completing the signup preview reveals the **Settings** cog and a dismissible **Personalize your experience** tip. The temporary **Bypass** button on the palette picker and final form reaches the same end state for testing.
+Completing the signup preview reveals the **Settings** cog and a dismissible **Personalize your experience** tip. For testing, open **Join Bandwidth** or the footer’s **Appearance** while browsing as a guest. The temporary **Bypass** button above the palettes takes you straight to the completed preview. You can also use **Bypass** above the fields on the final signup form.
 
 - **Appearance** offers the same eight palettes as signup and a custom-colour picker. Colour changes wash in from the top-right corner. Pick a text sample or select a heading or paragraph on the page, then apply a colour, font or size to that kind of text throughout Bandwidth. Choose a sample background and download a CSS file with your appearance choices.
 - **Listening** uses the same controls and selections as signup, including local artists, music, poetry and other interests.

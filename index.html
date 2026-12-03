@@ -306,6 +306,10 @@
       </div>
       <h2 id="signup-final-title">Sign up</h2>
       <form id="signup-form" method="dialog" autocomplete="off">
+        <div class="actions signup-final-bypass">
+          <button class="button button-outline" type="button" data-action="bypass-signup">Bypass</button>
+          <small class="muted">Skip to the end for testing.</small>
+        </div>
         <div class="signup-methods" role="group" aria-label="Choose one or more signup options">
           <label class="signup-method">
             <span>Email</span>
@@ -336,7 +340,6 @@
         </p>
         <button class="button button-light signup-submit" type="submit">Continue</button>
         <p class="signup-preview-note muted">Preview · Entries aren’t sent or saved</p>
-        <button class="text-button signup-final-bypass" type="button" data-action="bypass-signup">Bypass</button>
       </form>
     </div>
   </dialog>
@@ -362,7 +365,7 @@
     <div class="dialog-heading"><h2 id="appearance-title">Make Bandwidth yours.</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close appearance">×</button></div>
     <p class="muted">Simulated signup. Choose the colours for your listening space.</p>
     <div class="actions dialog-actions signup-bypass">
-      <button class="button button-outline" type="button" data-action="bypass-signup">Bypass</button>
+      <button class="button button-light" type="button" data-action="bypass-signup">Bypass</button>
       <small class="muted">Skip to the end for testing.</small>
     </div>
     <div id="palette-options" class="palette-options" role="group" aria-label="Personal colour palettes"></div>
