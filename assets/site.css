@@ -824,7 +824,7 @@ input[type="range"] { accent-color: var(--accent); min-width: 0; cursor: pointer
   pointer-events: none;
   animation: signup-caret var(--privacy-key-hold) linear var(--privacy-cue) both;
 }
-.signup-final[open] .signup-privacy-word {
+.signup-final[open] [data-pop] {
   animation: signup-word 280ms cubic-bezier(.22, .75, .27, 1) var(--privacy-cue) both;
 }
 @keyframes signup-letter {
@@ -966,7 +966,7 @@ meter::-webkit-meter-optimum-value { background: var(--accent); }
   *, *::before, *::after { transition: none !important; }
   .palette-wave { display: none !important; }
   .signup-intro[open], .signup-intro::backdrop { animation: none; }
-  .signup-final[open] :is(.signup-type-letter, .signup-privacy-word) { animation: none; }
+  .signup-final[open] :is(.signup-type-letter, [data-pop]) { animation: none; }
   .signup-final[open] .signup-type-letter::after { display: none; }
   .listening-dialog::backdrop { transition: none; }
 }

@@ -81,6 +81,7 @@ The software licence, financial arrangements and identity implementation still r
 | ID | Status | Decision |
 |---|---|---|
 | D41 | CONFIRMED | Type the entire privacy sentence at a natural cadence before popping each word from “never” through “sold” in sequence. |
+| D42 | CONFIRMED | Type “your data.......”, pause, then type the second line at a human pace. After a second pause, pop only “never” and “sold”. |
 
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.
