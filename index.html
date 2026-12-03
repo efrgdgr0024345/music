@@ -213,6 +213,10 @@
   </aside>
   <div class="palette-wave" aria-hidden="true"></div>
   <div id="toast" class="toast" role="status"></div>
+  <div id="pick-text-tip" class="pick-text-tip" hidden>
+    <span>Choose a heading or paragraph on the page.</span>
+    <button id="cancel-text-pick" class="text-button" type="button">Cancel</button>
+  </div>
 
   <dialog id="queue" class="dialog" aria-labelledby="queue-title">
     <div class="dialog-heading"><h2 id="queue-title">Play queue</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close queue">×</button></div>
@@ -253,34 +257,38 @@
   <dialog id="listening" class="dialog dialog-wide listening-dialog" aria-labelledby="listening-title">
     <div class="listening-content">
       <div class="dialog-heading"><h2 id="listening-title">What moves you?</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close listening interests">×</button></div>
-      <div class="interest-local">
-        <label class="interest-label" for="local-artists">Local artists</label>
-        <div class="interest-scale">
-          <div class="interest-endpoints" aria-hidden="true"><span>Less</span><span>More</span></div>
-          <input id="local-artists" type="range" min="0" max="100" step="5" value="50" autocomplete="off" autofocus>
+      <div id="signup-interest-slot">
+        <div id="interest-editor">
+          <div class="interest-local">
+            <label class="interest-label" for="local-artists">Local artists</label>
+            <div class="interest-scale">
+              <div class="interest-endpoints" aria-hidden="true"><span>Less</span><span>More</span></div>
+              <input id="local-artists" type="range" min="0" max="100" step="5" value="50" autocomplete="off" autofocus>
+            </div>
+          </div>
+          <div class="interest-topics">
+            <div class="interest-topic" data-topic="music">
+              <button class="interest-topic-toggle" type="button" aria-expanded="false" aria-controls="interest-music">Music</button>
+              <div class="interest-reveal" id="interest-music" aria-hidden="true" inert>
+                <div class="interest-reveal-clip"><div class="chips interest-options" role="group" aria-label="Music genres"></div></div>
+              </div>
+            </div>
+            <div class="interest-topic" data-topic="poetry">
+              <button class="interest-topic-toggle" type="button" aria-expanded="false" aria-controls="interest-poetry">Poetry</button>
+              <div class="interest-reveal" id="interest-poetry" aria-hidden="true" inert>
+                <div class="interest-reveal-clip"><div class="chips interest-options" role="group" aria-label="Kinds of poetry"></div></div>
+              </div>
+            </div>
+            <div class="interest-topic" data-topic="other">
+              <button class="interest-topic-toggle" type="button" aria-expanded="false" aria-controls="interest-other">Other interests</button>
+              <div class="interest-reveal" id="interest-other" aria-hidden="true" inert>
+                <div class="interest-reveal-clip"><div class="chips interest-options" role="group" aria-label="Other topics"></div></div>
+              </div>
+            </div>
+          </div>
+          <p id="interest-slider-hint" class="sr-only">Set your interest to 85 or higher to explore more specific styles or topics.</p>
         </div>
       </div>
-      <div class="interest-topics">
-        <div class="interest-topic" data-topic="music">
-          <button class="interest-topic-toggle" type="button" aria-expanded="false" aria-controls="interest-music">Music</button>
-          <div class="interest-reveal" id="interest-music" aria-hidden="true" inert>
-            <div class="interest-reveal-clip"><div class="chips interest-options" role="group" aria-label="Music genres"></div></div>
-          </div>
-        </div>
-        <div class="interest-topic" data-topic="poetry">
-          <button class="interest-topic-toggle" type="button" aria-expanded="false" aria-controls="interest-poetry">Poetry</button>
-          <div class="interest-reveal" id="interest-poetry" aria-hidden="true" inert>
-            <div class="interest-reveal-clip"><div class="chips interest-options" role="group" aria-label="Kinds of poetry"></div></div>
-          </div>
-        </div>
-        <div class="interest-topic" data-topic="other">
-          <button class="interest-topic-toggle" type="button" aria-expanded="false" aria-controls="interest-other">Other interests</button>
-          <div class="interest-reveal" id="interest-other" aria-hidden="true" inert>
-            <div class="interest-reveal-clip"><div class="chips interest-options" role="group" aria-label="Other topics"></div></div>
-          </div>
-        </div>
-      </div>
-      <p id="interest-slider-hint" class="sr-only">Set your interest to 85 or higher to explore more specific styles or topics.</p>
     </div>
     <div class="actions listening-actions">
       <small class="muted">Signup preview · Reload to reset</small>
@@ -328,6 +336,7 @@
         </p>
         <button class="button button-light signup-submit" type="submit">Continue</button>
         <p class="signup-preview-note muted">Preview · Entries aren’t sent or saved</p>
+        <button class="text-button signup-final-bypass" type="button" data-action="bypass-signup">Bypass</button>
       </form>
     </div>
   </dialog>
@@ -352,6 +361,10 @@
   <dialog id="appearance" class="dialog dialog-wide" aria-labelledby="appearance-title">
     <div class="dialog-heading"><h2 id="appearance-title">Make Bandwidth yours.</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close appearance">×</button></div>
     <p class="muted">Simulated signup. Choose the colours for your listening space.</p>
+    <div class="actions dialog-actions signup-bypass">
+      <button class="button button-outline" type="button" data-action="bypass-signup">Bypass</button>
+      <small class="muted">Skip to the end for testing.</small>
+    </div>
     <div id="palette-options" class="palette-options" role="group" aria-label="Personal colour palettes"></div>
     <div id="theme-preview" class="theme-preview" data-personalised="true" data-theme="original">
       <span class="wordmark"><span class="mark" aria-hidden="true"><span class="sr-only">ılIıı</span><span class="mark-meter"><i></i><i></i><i></i><i></i><i></i></span></span> Bandwidth</span>
@@ -366,38 +379,80 @@
 
   <dialog id="personal-settings" class="dialog listening-dialog personal-settings" aria-labelledby="personal-settings-title">
     <div class="listening-content">
-      <div class="dialog-heading"><h2 id="personal-settings-title">Settings</h2><button class="icon-button close-dialog" type="button" data-action="close" aria-label="Close settings">×</button></div>
-      <section class="settings-section" aria-labelledby="settings-colour-title">
-        <h3 id="settings-colour-title">Your colours</h3>
-        <div class="settings-colour-row">
-          <label class="settings-colour"><input id="personal-colour" type="color" value="#bc9bff" aria-label="Custom colour"> <output id="personal-colour-value" for="personal-colour">#BC9BFF</output></label>
-          <button id="choose-colour-point" class="button button-light" type="button">Apply to page</button>
-        </div>
-        <button class="text-button" type="button" data-switch="appearance">Browse palettes and interests</button>
-      </section>
-      <section class="settings-section" aria-labelledby="settings-avatar-title">
-        <h3 id="settings-avatar-title">Your profile</h3>
-        <div class="settings-profile">
-          <span class="avatar avatar-current" id="profile-avatar" aria-hidden="true"></span>
-          <div><strong id="profile-avatar-name"></strong><p class="muted compact">Changes stay in this tab.</p></div>
-        </div>
-        <div class="avatar-options" id="avatar-options" role="group" aria-label="Choose an avatar"></div>
-        <label class="settings-file" for="profile-photo">Upload a profile picture</label>
-        <input id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="profile-picture-format">
-        <small id="profile-picture-format" class="muted">PNG, JPEG or WebP, up to 5 MB.</small>
-        <p id="profile-photo-status" class="settings-status compact" role="status"></p>
-      </section>
-      <div class="settings-shop-link">
-        <button class="text-button" type="button" data-switch="avatar-shop">Buy avatar <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow"></use></svg></button>
+      <div class="settings-masthead">
+        <div class="dialog-heading"><h2 id="personal-settings-title">Settings</h2><button class="icon-button close-dialog" type="button" data-action="close" aria-label="Close settings">×</button></div>
+        <nav class="settings-nav" aria-label="Settings sections">
+          <button class="chip" type="button" data-settings-page="appearance" aria-controls="settings-appearance" aria-pressed="true">Appearance</button>
+          <button class="chip" type="button" data-settings-page="listening" aria-controls="settings-listening" aria-pressed="false">Listening</button>
+          <button class="chip" type="button" data-settings-page="discovery" aria-controls="settings-discovery" aria-pressed="false">Discovery</button>
+          <button class="chip" type="button" data-settings-page="profile" aria-controls="settings-profile" aria-pressed="false">Profile</button>
+        </nav>
       </div>
-    </div>
-  </dialog>
-
-  <dialog id="colour-placement" class="colour-placement" aria-labelledby="colour-placement-title">
-    <button id="colour-point" class="colour-point" type="button" autofocus><span class="sr-only">Apply colour from the centre of the page</span></button>
-    <div class="colour-placement-bar">
-      <span id="colour-placement-title">Click or tap where you want the colour to start.</span>
-      <button class="text-button" id="cancel-colour-point" type="button">Cancel</button>
+      <div id="settings-appearance" data-settings-panel="appearance">
+        <section class="settings-section" aria-labelledby="settings-colour-title">
+          <h3 id="settings-colour-title">Your colours</h3>
+          <div id="settings-palettes" class="palette-options" role="group" aria-label="Personal colour palettes"></div>
+          <div class="settings-colour-row">
+            <label class="settings-colour"><input id="personal-colour" type="color" value="#bc9bff" aria-label="Custom colour"> <output id="personal-colour-value" for="personal-colour">#BC9BFF</output></label>
+            <button id="apply-custom-colour" class="button button-outline" type="button">Apply custom colour</button>
+          </div>
+        </section>
+        <section class="settings-section" aria-labelledby="settings-text-title">
+          <h3 id="settings-text-title">Make the text yours</h3>
+          <p class="muted compact">Pick a type of text and a colour in either order. Then apply your changes.</p>
+          <button id="pick-page-text" class="text-button" type="button">Pick text on the page</button>
+          <div class="text-samples" id="text-samples" role="group" aria-label="Text to customise">
+            <button type="button" data-text-sample="title" aria-pressed="true">Page title <small>H1</small></button>
+            <button type="button" data-text-sample="section" aria-pressed="false">Section heading <small>H2</small></button>
+            <button type="button" data-text-sample="card" aria-pressed="false">Card title <small>H3</small></button>
+            <button type="button" data-text-sample="body" aria-pressed="false">Body text</button>
+          </div>
+          <div class="text-controls">
+          <div class="text-control"><label for="text-colour">Text colour</label><input id="text-colour" type="color" value="#f5f5f5"></div>
+          <div class="text-control"><label for="text-font">Font</label><select id="text-font"><option value="">Site default</option><option value="inter">Inter</option><option value="georgia">Georgia</option><option value="system">System sans</option><option value="mono">Monospace</option></select></div>
+          <div class="text-control"><label for="text-size">Size</label><select id="text-size"><option value="85">85%</option><option value="100" selected>100%</option><option value="115">115%</option><option value="130">130%</option><option value="150">150%</option></select></div>
+          </div>
+          <div class="actions"><button class="button button-light" id="apply-text-style" type="button">Apply text style</button><button class="text-button" id="reset-text-style" type="button">Reset selected text</button></div>
+          <p id="text-style-status" class="settings-status compact" role="status"></p>
+        </section>
+        <section class="settings-section" aria-labelledby="settings-bg-title">
+          <h3 id="settings-bg-title">Page background</h3>
+          <div id="settings-backgrounds" class="settings-backgrounds" role="group" aria-label="Background images"></div>
+        </section>
+        <div class="settings-shop-link"><button class="text-button" id="export-personal-css" type="button">Download my CSS</button></div>
+      </div>
+      <section id="settings-listening" data-settings-panel="listening" hidden><div id="settings-interest-slot"></div></section>
+      <section id="settings-discovery" data-settings-panel="discovery" hidden>
+        <div class="settings-section">
+          <h3>How discovery works</h3>
+          <p class="muted compact">Less-heard artists can rise in automatic suggestions. A direct search follows what you type.</p>
+          <div id="discovery-model" class="chips" role="group" aria-label="Compare discovery rankings">
+            <button type="button" class="chip" data-discovery-order="balanced" aria-pressed="true">Less-heard first</button>
+            <button type="button" class="chip" data-discovery-order="catalogue" aria-pressed="false">Catalogue order</button>
+          </div>
+          <label class="model-search">Try a search <input id="discovery-model-search" type="search" autocomplete="off" placeholder="Track, artist or genre"></label>
+          <p class="muted compact" id="discovery-model-note" role="status"></p>
+          <ol class="discovery-model-results" id="discovery-model-results"></ol>
+          <button class="text-button" type="button" data-switch="governance">Explore community proposals</button>
+        </div>
+      </section>
+      <div id="settings-profile" data-settings-panel="profile" hidden>
+        <section class="settings-section" aria-labelledby="settings-avatar-title">
+          <h3 id="settings-avatar-title">Your profile</h3>
+          <div class="settings-profile">
+            <span class="avatar avatar-current" id="profile-avatar" aria-hidden="true"></span>
+            <div><strong id="profile-avatar-name"></strong><p class="muted compact">Changes stay in this tab.</p></div>
+          </div>
+          <div class="avatar-options" id="avatar-options" role="group" aria-label="Choose an avatar"></div>
+          <label class="settings-file" for="profile-photo">Upload a profile picture</label>
+          <input id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="profile-picture-format">
+          <small id="profile-picture-format" class="muted">PNG, JPEG or WebP, up to 5 MB.</small>
+          <p id="profile-photo-status" class="settings-status compact" role="status"></p>
+        </section>
+        <div class="settings-shop-link">
+          <button class="text-button" type="button" data-switch="avatar-shop">Buy avatar <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow"></use></svg></button>
+        </div>
+      </div>
     </div>
   </dialog>
 

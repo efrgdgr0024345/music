@@ -85,7 +85,7 @@ function updateRange(slider) {
   return level;
 }
 
-function setupCategories(dialog, categories) {
+function setupCategories(categories) {
   let active = null;
   const controls = categories.map((category) => ({
     button: category.querySelector(".interest-topic-toggle"),
@@ -105,7 +105,7 @@ function setupCategories(dialog, categories) {
       if (!active) return;
       const focus = document.activeElement;
       afterResize(control.body, () => {
-        if (dialog.open && active === control && document.activeElement === focus) {
+        if (control.body.closest("dialog[open]") && active === control && document.activeElement === focus) {
           control.button.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "instant" : "smooth" });
         }
       });
@@ -240,7 +240,7 @@ export function setupListeningInterests(dialog, template, stored, save) {
   showLocal();
   const refresh = [];
   const categories = [...dialog.querySelectorAll("[data-topic]")];
-  const closeCategories = setupCategories(dialog, categories);
+  const closeCategories = setupCategories(categories);
   for (const topic of categories) {
     for (const definition of topics[topic.dataset.topic]) {
       refresh.push(addInterest(topic, template, definition, stored?.[definition[0]], preferences, persist));

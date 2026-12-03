@@ -44,7 +44,14 @@ The interest screen starts with the **Local artists** slider, followed by Music,
 
 **Continue** opens the final signup preview. Enter a sample email address, phone number or public wallet ID, or try a combination. Selecting a field softens the other options, which remain available. The privacy message types “Your data.......”, flashes the caret three times, then types “Never Bought Borrowed Or Sold”. “Never” pops quickly and “Sold” gradually brightens and grows. The preview clears those entries on close and completes locally without sending or saving them.
 
-Completing the signup preview reveals the **Settings** cog and a dismissible **Personalize your experience** tip. In Settings, pick any custom colour, choose **Apply to page**, and click or tap a point to start the wash. Keyboard users can apply from the centre. Choose a starter avatar or load a local profile picture. **Buy avatar** opens the demo shop. Artists can add a sample listing with their artwork, brand and AUD price, and a demo purchase selects the avatar and records a local sample sale. Pictures, listings and sample purchases stay in the current tab. Reloading resets the preview.
+Completing the signup preview reveals the **Settings** cog and a dismissible **Personalize your experience** tip. The temporary **Bypass** button on the palette picker and final form reaches the same end state for testing.
+
+- **Appearance** offers the same eight palettes as signup and a custom-colour picker. Colour changes wash in from the top-right corner. Pick a text sample or select a heading or paragraph on the page, then apply a colour, font or size to that kind of text throughout Bandwidth. Choose a sample background and download a CSS file with your appearance choices.
+- **Listening** uses the same controls and selections as signup, including local artists, music, poetry and other interests.
+- **Discovery** compares catalogue order with less-heard-first recommendations using the demo catalogue. Try a direct search to see how it bypasses recommendation ordering. Community proposals are linked from the comparison.
+- **Profile** offers starter avatars and local profile pictures. **Buy avatar** opens the demo shop. Artists can add a sample listing with their artwork, brand and AUD price, and a demo purchase selects the avatar and records a local sample sale.
+
+Pictures, style changes, listings and sample purchases stay in the current tab. Reloading resets the preview.
 
 ## Poetry alongside other artists
 

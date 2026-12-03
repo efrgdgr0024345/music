@@ -45,7 +45,6 @@ export function setupPersonalisation(tracks, applyColour) {
   const settings = get("personal-settings");
   const picker = get("personal-colour");
   const pickerValue = get("personal-colour-value");
-  const placement = get("colour-placement");
   const avatarOptions = get("avatar-options");
   const profilePhoto = get("profile-photo");
   const photoStatus = get("profile-photo-status");
@@ -191,22 +190,8 @@ export function setupPersonalisation(tracks, applyColour) {
     settings.showModal();
   }
   picker.addEventListener("input", updateColourValue);
-  get("choose-colour-point").addEventListener("click", () => {
-    settings.close();
-    placement.showModal();
-  });
-  get("colour-point").addEventListener("click", (event) => {
-    const point = event.detail ? { x: event.clientX, y: event.clientY } : { x: innerWidth / 2, y: innerHeight / 2 };
-    applyColour(picker.value, placement, point);
-  });
-  function cancelColour() {
-    placement.close();
-    showSettings();
-  }
-  get("cancel-colour-point").addEventListener("click", cancelColour);
-  placement.addEventListener("cancel", (event) => {
-    event.preventDefault();
-    cancelColour();
+  get("apply-custom-colour").addEventListener("click", () => {
+    applyColour(picker.value, settings);
   });
   get("settings-tip-dismiss").addEventListener("click", () => {
     tip.hidden = true;

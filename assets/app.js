@@ -3,6 +3,7 @@ import { setupListeningInterests } from "./listening-interests.js";
 import { setupSignupIntro } from "./signup-intro.js";
 import { setupSignupForm } from "./signup-form.js";
 import { setupPersonalisation } from "./personalisation.js";
+import { setupSettingsWorkspace } from "./settings-workspace.js";
 
 const symbol = "ılIıı";
 const palettes = ["Original", "Ocean", "Earth", "Forest", "Sunset", "Electric", "Paper", "Coastal"];
@@ -64,10 +65,12 @@ const clearListeningInterests = setupListeningInterests(
 );
 const startSignupIntro = setupSignupIntro(get("signup-intro"), () => openDialog("listening", { fromIntro: true }));
 const personalisation = setupPersonalisation(tracks, selectAppearance);
-setupSignupForm(get("signup-final"), () => {
+const settingsWorkspace = setupSettingsWorkspace();
+function finishSignup() {
   personalisation.complete();
   notify("Signup preview complete.");
-});
+}
+setupSignupForm(get("signup-final"), finishSignup);
 
 function pickGuestChoiceTheme(previous) {
   const available = palettes
@@ -305,8 +308,7 @@ function changeTrack(offset, play) {
   }
 }
 
-function drawAppearance() {
-  const root = get("palette-options");
+function drawPaletteOptions(root) {
   const selected = document.documentElement.dataset.theme;
   const options = palettes.map((name) => {
     const key = name.toLowerCase();
@@ -324,6 +326,11 @@ function drawAppearance() {
     return button;
   });
   root.replaceChildren(...options);
+}
+
+function drawAppearance() {
+  drawPaletteOptions(get("palette-options"));
+  const selected = document.documentElement.dataset.theme;
   const remembered = getPreference("appearance");
   get("theme-preview").dataset.theme = selected
     ?? (palettes.some((palette) => palette.toLowerCase() === remembered) ? remembered : "original");
@@ -347,7 +354,7 @@ function applyTheme(theme) {
   }
 }
 
-function selectAppearance(theme, dialog, point) {
+function selectAppearance(theme, dialog) {
   const root = document.documentElement;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const selected = root.style.getPropertyValue("--custom-colour") || root.dataset.theme;
@@ -381,13 +388,6 @@ function selectAppearance(theme, dialog, point) {
     else notify("Your Bandwidth, in your colours.");
   };
 
-  if (point) {
-    root.style.setProperty("--wash-x", (point.x / innerWidth * 100) + "%");
-    root.style.setProperty("--wash-y", (point.y / innerHeight * 100) + "%");
-  } else {
-    root.style.removeProperty("--wash-x");
-    root.style.removeProperty("--wash-y");
-  }
   dialog.close();
   if (reducedMotion || theme === selected) {
     paint();
@@ -417,6 +417,8 @@ function selectAppearance(theme, dialog, point) {
 
 function openDialog(id, { signup = false, fromIntro = false } = {}) {
   if (id === "personal-settings") {
+    drawPaletteOptions(get("settings-palettes"));
+    settingsWorkspace.open();
     personalisation.showSettings();
     return;
   }
@@ -427,20 +429,22 @@ function openDialog(id, { signup = false, fromIntro = false } = {}) {
     dialog.toggleAttribute("data-signup", signup);
     drawAppearance();
   }
-  if (id === "listening") dialog.toggleAttribute("data-from-intro", fromIntro);
+  if (id === "listening") {
+    get("signup-interest-slot").append(get("interest-editor"));
+    dialog.toggleAttribute("data-from-intro", fromIntro);
+  }
   dialog.showModal();
 }
 
 function endDemo(button) {
   appearanceRun += 1;
   document.documentElement.classList.remove("palette-transition", "palette-fallback");
-  document.documentElement.style.removeProperty("--wash-x");
-  document.documentElement.style.removeProperty("--wash-y");
   applyTheme(null);
   setPreference("appearance", null);
   setPreference("saved", null);
   clearListeningInterests();
   personalisation.reset();
+  settingsWorkspace.reset();
   savedTracks.clear();
   balance.checked = true;
   get("starter-form").reset();
@@ -511,6 +515,14 @@ function resetTrackListFocus(list, track, action) {
 
 const actions = {
   join: () => openDialog("appearance", { signup: true }),
+  "bypass-signup": (button) => {
+    if (!document.documentElement.dataset.personalised) {
+      applyTheme("original");
+      setPreference("appearance", "original");
+    }
+    button.closest("dialog").close();
+    finishSignup();
+  },
   "signup-back": (button) => {
     button.closest("dialog").close();
     openDialog("listening", { fromIntro: true });

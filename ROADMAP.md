@@ -29,7 +29,9 @@ Small consenting artist/listener group; monitor reliability, costs, fairness, mo
 ## Post-sign-in personalisation
 
 - [x] In the signup preview, slide **Join Bandwidth** left to make room for a Settings cog and show a dismissible **“Personalize your experience”** tip with a bouncing arrow.
-- [x] In Settings, let listeners pick any colour and click or tap anywhere in the page preview to apply it from that point.
+- [x] In Settings, let listeners choose the signup palettes or any custom colour and apply it with the top-corner wash.
+- [x] Add page text selection, colour and typography controls, sample backgrounds and a personal CSS download.
+- [x] Put listening preferences and an interactive discovery explanation in Settings. Keep proposals for shared policy in creator governance.
 - [x] Let listeners load a profile picture or choose an avatar in the preview.
 - [x] Add **Buy avatar** at the bottom of Settings. Demo artists can brand and price local listings, and listeners can try a simulated purchase.
 - [ ] Connect profile settings to signed-in accounts in M3 and prototype actual checkout in the M5 financial sandbox.
