@@ -1,6 +1,6 @@
 # Requirements and acceptance checks
 
-Use C01–C14 in CONSTITUTION.md as traceability IDs. Mark each check PASS/FAIL/BLOCKED/NOT RUN with evidence, environment and commit. Do not turn a design demo into a production claim.
+Use C01–C14 in CONSTITUTION.md as traceability IDs. Mark each check PASS/FAIL/BLOCKED/NOT RUN with evidence, environment and commit. Do not turn a design demo into a production claim. Use the [technical reference](ARCHITECTURE.md) for implementation and local check commands.
 
 | Check | Commitment | Evidence |
 |---|---|---|

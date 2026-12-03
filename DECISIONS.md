@@ -33,14 +33,14 @@ D12's palette is superseded as the default by D18; it is retained only as inspir
 
 | D24 | CONFIRMED | Explore artist-controlled cryptographic evidence of creative provenance and later verification; research side note, not a claim of conclusive copyright proof |
 | D25 | CONFIRMED | Explore voluntary listener check-ins at local live performances to support human creativity and small venues; research side note |
-| D26 | PROPOSED | Signing keys, trusted timestamps, portable verification, signed event codes and bounded creator-approved discovery signals; see RESEARCH_NOTES.md. Protocols and scoring remain open. No expansion of M1 scope. |
+| D26 | PROPOSED | Signing keys, trusted timestamps, portable verification, signed event codes and bounded creator-approved discovery signals; see the [technical research](ARCHITECTURE.md#technical-research). Protocols and scoring remain open. No expansion of M1 scope. |
 
 | D27 | CONFIRMED | Explore artist-controlled Open Studios where audiences voluntarily observe artists creating music together live; future research, not an M1 requirement |
 | D28 | PROPOSED | Independent live delivery, consent-based collaboration, optional kindness/questions, portable signed creative history and artist-controlled archives; protocols and costs remain open |
 
 ## Prototype delivery — 28 November 2026
 
-The founder requested Bandwidth’s usual one-file cPanel loader. The preview uses a checked GitHub commit and SHA-256 manifest to install the site and update the loader together. The AI Admin Research workspace is the temporary launch point. The website and installer use a dedicated child directory. This preserves the independent Bandwidth repository and the confirmed brand and hosting commitments (C09–C13).
+The founder requested Bandwidth’s usual one-file cPanel loader. The [deployment reference](ARCHITECTURE.md#preview-deployment-and-local-checks) describes how the preview and loader update together. The AI Admin Research workspace is the temporary launch point. The website and installer use a dedicated child directory. This preserves the independent Bandwidth repository and the confirmed brand and hosting commitments (C09–C13).
 
 ## Design rationale — 29 November 2026
 

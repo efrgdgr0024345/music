@@ -14,6 +14,8 @@ One person, one equally weighted vote; not one vote per track, account, band, re
 ## Authority transition
 During prototype, founder approves milestones and changes to founding commitments. For routine algorithm policy, the intended long-term authority is the equal-vote creator community, not founder, company, donors or AI. Before launch approve a governance charter setting eligibility (including band members and younger creators), identity deduplication, privacy, voting windows, quorum, thresholds, appeals, conflicts, emergency safety rollback and independent oversight. No permanent unilateral operator veto over musical taste; narrowly scoped legal/security/safety holds must be documented, time-limited where feasible and reviewable. Constitutional changes follow an explicitly approved procedure, not a routine algorithm vote. Until charter approved, simulate only; do not imply live democracy or silently delegate founder authority.
 ## Data footprint
-Artist-hosted opinion section where practical, optional consented proposal submission to a minimal governance service; store only necessary proposal, eligibility, ballot and audit data. Separate identity verification from ballot choices. No central collection of unrelated artist-site activity. Allow export and correction, defined retention, no public personal-data dumps. Publish algorithm code and non-sensitive rules; prevent ballot stuffing and coercion without mandatory public legal names.
+
+See the [governance data design](ARCHITECTURE.md#governance-data) for storage, ballot privacy and auditability.
+
 ## Acceptance
 Equal weighting verified regardless of revenue, host or catalogue size; duplicate votes prevented; minority perspectives retained and source summaries correctable; AI cannot cast votes or deploy changes; direct search/playback unaffected; proposal->vote->test->review->release traceable and reversible. No actual voting or AI deployment in static prototype; labelled simulation only.
