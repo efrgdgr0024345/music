@@ -11,6 +11,7 @@ Read [Constitution](CONSTITUTION.md) → [Decisions](DECISIONS.md) → [README](
 ## Hard constraints
 
 - Preserve `ılIıı` (U+0131 U+006C U+0049 U+0131 U+0131), the wordmark and tagline above, and the sharing convention in D02.
+- Use the moving five-bar mark in Bandwidth UI wordmarks (D51). Match its geometry and motion to the [animated SVG reference](reference/bandwidth-logo.svg). Use its resting pose for reduced motion and static formats.
 - Keep Bandwidth standalone (D01). Protect artist ownership, zero-cost entry, direct artist hosting and reversible migration (C01–C03, C13).
 - Preserve deliberate listener choices, fair automatic discovery and equal creator votes. AI assists deliberation. Human approval controls deployment (C05, C14).
 

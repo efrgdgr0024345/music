@@ -107,3 +107,11 @@ Date / proposed by / decision ID / status / context / alternatives / consequence
 The 4 December Phase 1 instructions approved this structure for AGENTS.md, README.md, ROADMAP.md, ARCHITECTURE.md, COMMUNITY.md, DISCOVERY.md and PERSONALISATION.md. The guides distinguish the M1 static prototype from M2 independent-origin proof and trace binding requirements to C01–C14 and confirmed decisions. Mechanisms for payments, settlement, ownership proofs and portable identity remain OPEN.
 
 The rationale and research consolidation require a separate go-ahead after review of the Phase 1 diff and agent guide. Reverting the documentation commits restores the earlier layout.
+
+## Animated logo — 4 December 2026
+
+| ID | Status | Decision |
+|---|---|---|
+| D51 | CONFIRMED | Use the existing moving five-bar mark for Bandwidth UI wordmarks. Keep a single scalable [SVG reference](reference/bandwidth-logo.svg) for its shape and motion. Preserve the exact brand text and sharing convention in C11 and D02. |
+
+The 4 December branding instruction approved the moving logo and the shared reference. Use the resting pose for reduced motion and static formats, and keep the exact Unicode symbol available as text.
