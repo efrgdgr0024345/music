@@ -1,17 +1,39 @@
-# Access, kindness and paying opportunity forward
+# Access, Kindness and paying opportunity forward
 
-Founder additions — 28 November 2026. These are core project requirements; implementation choices below are proposals, not approved financial arrangements.
+## Community commitments
 
-## Zero-cost entry
-Artists with no money, including younger people, must be able to publish permitted music using a borrowed/shared laptop, PC or phone, with a genuinely free shared starter allowance and no credit card required. Hosting status and financial means must not reduce discovery eligibility. Support browser uploads, low-bandwidth connections, resumable uploads, clear quotas and safe sign-out on shared devices. Never require a personal cloud account to participate. Migration to artist-owned hosting is voluntary, reversible and encouraged when ready; no forced upgrade. Budget and fund free hosting sustainably. Optional artist-owned PC hosting may be investigated only through a secure isolated HTTPS delivery architecture; never require exposing a shared/personal device or router to the internet. Avoid storing credentials locally on shared computers.
+Status: CONFIRMED
 
-## Kindness button
-A clearly labelled Kindness action on player, track and artist profile enables short messages of encouragement to artists, including listeners who cannot pay. Proposed limit 250 characters, preset messages plus optional custom text. Private by default; opt-in receipt, mute, block, report, rate limits, moderation and no obligation to reply. No public leaderboards, no ranking boost from kindness, no links/contact details or attachments in messages by default. For minors use age-appropriate safeguards, guardian consent where required, preset-only moderated one-way messages as safe default; no unrestricted stranger DMs, contact exchange or exposure of personal information. Review safeguarding and privacy before launch. Prototype must clearly distinguish simulation from delivery.
+| Topic | Implication for implementers | Authority |
+|---|---|---|
+| Zero-cost entry | Keep a path to publish permitted music on a borrowed or shared device without requiring a card, a paid plan or a personal cloud account. Keep discovery eligibility independent of hosting and ability to pay. | [Constitution, C02–C03](CONSTITUTION.md), [Decisions, D03–D04](DECISIONS.md) |
+| Kindness | Offer a voluntary, free way to send short encouragement. Prevent unrestricted stranger contact with minors. Keep Kindness out of ranking and public competition. | [Constitution, C05, C07](CONSTITUTION.md), [Decisions, D08](DECISIONS.md) |
+| Support for emerging artists | Enable established artists to help emerging artists promote their work. Require consent for deductions, keep donors out of ranking and keep raw popularity from determining support. | [Constitution, C05, C08](CONSTITUTION.md), [Decisions, D09](DECISIONS.md) |
 
-## Forward funding
-Founder objective: enable established artists' funds to support proven emerging artists in positive ways, including promotion and advertising. Proposed name Bandwidth Forward Fund. Recommend explicit voluntary opt-in rather than compulsory levy or automatic diversion of royalties. No payment deduction without informed consent; artist can change or stop future contributions. Candidate contributions: fixed amount, percentage of eligible net proceeds, one-off donations, listener/sponsor gifts. Separate from platform revenue and discovery rankings. No donor preferential promotion or influence over grants. No real money before founder approval and Australian legal, tax, payment and safeguarding review; use sandbox only.
-Eligible uses may include ethical advertising, recording, equipment, hosting, performances, education, collaboration and artwork. No paid ranking inside Bandwidth, bot streams or deceptive promotion. Consider direct vendor payment or receipts, proportionate checks, conflict-of-interest policy, aggregate transparent accounting and independent human review/appeals. Protect recipient privacy. Assess evidence of potential relative to opportunities received, financial barriers, creative commitment and practical plan; never raw popularity alone. Reserve a route for undiscovered artists with little evidence. Voluntary mentorship is a separate candidate feature.
-Open decisions: funding mechanism and legal structure, contribution rates, grant sizes, governance, eligibility, age policy, budget and moderation staffing.
+## Starter access and Kindness design
 
-## Prototype and acceptance
-Show free-start onboarding, kindness control and clearly fictional Forward Fund opt-in/impact concepts. Demonstrate upload without paid account, artist controls and safe shared-device sign-out. Test no payment or message is actually sent in static demo; later test consent, moderation, limits, minor safety, opt-outs and separation from discovery. Preserve exact brand: ılIıı Bandwidth — Your Bandwidth - Your ideas - Your Royalties.
+Status: PROPOSED
+
+- **Starter access.** Consider low-bandwidth, resumable browser uploads and clear usage quotas. Plan safe sign-out without saved credentials on shared devices. [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md)
+- **Kindness controls.** Consider presets and optional text capped at 250 characters. Use opt-in receipt, private delivery, mute, block, report, rate limits and moderation. Keep replies voluntary and exclude contact details, links and attachments by default.
+- **Youth safeguards.** Use preset-only, moderated one-way messages as the candidate default for minors. Apply guardian consent where required and review privacy and safeguarding before real delivery. [Security](SECURITY.md) · [Acceptance](ACCEPTANCE.md)
+
+## Forward Fund design
+
+Status: PROPOSED
+
+D10 proposes a voluntary Forward Fund with independent review and non-financial mentoring. Let artists stop future contributions. Keep the fund separate from platform revenue and keep donors out of grant selection. [Decisions](DECISIONS.md)
+
+Evaluate support for promotion, recording, equipment, hosting, performances, education, collaboration and artwork. Exclude bot streams and deceptive promotion. Consider independent human review, conflicts and appeals, proportionate checks, recipient privacy and public aggregate reporting. Assess potential relative to barriers and opportunities, and keep a route for creators with little evidence of prior exposure.
+
+## Open decisions
+
+Status: OPEN
+
+Starter budget and quotas, age and moderation policy, and safe artist-owned PC hosting need decisions (D15, D17). Fund eligibility, sizes, governance, contribution rates, payments, settlement and legal and accounting structure remain open (D10, D13, D16). Obtain founder approval and Australian legal, tax, rights and safeguarding review before real money moves. [Decisions](DECISIONS.md) · [Roadmap, M5](ROADMAP.md#m5--financial-sandbox)
+
+## M1 community demo
+
+Status: CONFIRMED
+
+Show the free-start path, Kindness control and a labelled Forward Fund simulation. Use fictional profiles and inputs. Test that the preview sends no messages or payments. [Constitution, C02, C07–C08](CONSTITUTION.md) · [Roadmap, M1](ROADMAP.md#m1--browser-prototype-github-pages-compatible) · [Preview scope](docs/PREVIEW.md#preview-scope) · [Acceptance](ACCEPTANCE.md)

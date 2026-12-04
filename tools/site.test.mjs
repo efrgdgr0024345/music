@@ -64,13 +64,35 @@ test("portable artist manifests identify original, intact audio without changing
 });
 
 
-test("standalone Bandwidth wordmarks use the shared meter and keep the exact symbol", () => {
+test("Bandwidth wordmarks match the scalable animated reference", () => {
   const css = readFileSync(new URL("assets/meter.css", root), "utf8").trimEnd();
-  for (const path of ["loader.php", "artists/field/index.html", "artists/midnight/index.html", "artists/soft/index.html", "artists/mara-fen/index.html", "artists/rowan-quill/index.html"]) {
+  const reference = readFileSync(new URL("reference/bandwidth-logo.svg", root), "utf8");
+  const compact = (text) => text.replace(/\s+/g, " ").trim();
+  const animationRules = (text) => compact(text.slice(text.indexOf("transform: scaleY(var(--rest));")));
+  const svgStyle = reference.match(/<style>([\s\S]*?)<\/style>/)[1].replaceAll(".mark-meter rect", ".mark-meter i");
+  assert.equal(animationRules(svgStyle), animationRules(css));
+  assert.match(reference, />ılIıı Bandwidth<\/title>/);
+
+  const svgUnits = (rule) => Math.round(Number(css.match(rule)[1]) * 100);
+  const height = svgUnits(/height: ([.\d]+)em/);
+  const width = svgUnits(/width: ([.\d]+)em/);
+  const gap = svgUnits(/gap: ([.\d]+)em/);
+  const restingScales = [...css.matchAll(/--rest: ([.\d]+);/g)].map(([, scale]) => Number(scale));
+  const viewWidth = restingScales.length * width + (restingScales.length - 1) * gap;
+  assert.ok(reference.includes(`viewBox="0 0 ${viewWidth} ${height}"`));
+  assert.ok(reference.includes(`transform="translate(0 ${height})"`));
+  const bars = [...reference.matchAll(/<rect x="(\d+)" y="(-\d+)" width="(\d+)" height="(\d+)" transform="scale\(1 ([.\d]+)\)"\/>/g)];
+  assert.deepEqual(bars.map(([, ...values]) => values.map(Number)), restingScales.map((scale, index) => [
+    index * (width + gap), -height, width, height, scale,
+  ]));
+
+  const standalonePages = ["loader.php", ...["after-hours", "coastline", "field", "midnight", "soft", "mara-fen", "rowan-quill"]
+    .map((artist) => `artists/${artist}/index.html`)];
+  for (const path of standalonePages) {
     const page = readFileSync(new URL(path, root), "utf8");
     const mirrored = page.split("/* Bandwidth meter: start */\n")[1]?.split("    /* Bandwidth meter: end */")[0];
     assert.ok(mirrored, path);
-    assert.equal(mirrored.replace(/^ {4}/gm, "").trimEnd(), css, path);
+    assert.equal(compact(mirrored), compact(css), path);
     assert.match(page, /<span hidden>ılIıı<\/span><span class="mark-meter" aria-hidden="true">(?:<i><\/i>){5}<\/span>/, path);
   }
 });

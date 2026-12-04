@@ -1,19 +1,48 @@
-# Fair discovery — proposed algorithm design
+# Fair discovery
 
-Founder requirement: popular artists should progressively receive less platform-allocated promotion so new creators can be heard. Never block organic success. Direct search, follows, saved libraries, requested playlists and purchases remain unaffected.
+## Discovery and creator authority
 
-## Creator governance — confirmed direction
-Each creator has a dedicated section to express views about the algorithm. Every eligible person has one equal vote, including artists, poets and writers, regardless of popularity, income or hosting. AI synthesises proposals, preserves dissent and assists with candidate changes; it has no vote or autonomous deployment authority. Creators review summaries and explicitly vote. Approved versions are tested, publicly documented and reversible. See GOVERNANCE.md for proposed procedure and outstanding decisions. Existing fair exposure and deliberate listener choice protections remain founding commitments.
+Status: CONFIRMED
+
+Counterbalance accumulated popularity in automatic promotion so underexposed creators have a chance to be heard. Preserve deliberate search, follows, saved libraries, requested playlists, purchases and playback. Keep paid placements, Kindness and donor status out of ranking. [Constitution, C05, C07–C08](CONSTITUTION.md) · [Decisions, D06](DECISIONS.md)
+
+Equal creator votes and AI-assisted deliberation govern discovery. Use the creator governance guide for the proposed process and open charter questions. [Constitution, C14](CONSTITUTION.md) · [Decisions, D20–D22](DECISIONS.md) · [Governance](GOVERNANCE.md)
+
+**Implications for implementers.** Keep user-directed selection separate from recommendation ordering. The M1 comparison uses the demo catalogue and labelled governance simulation. [Preview](docs/PREVIEW.md) · [Roadmap](ROADMAP.md)
 
 ## Candidate policy
-Separate user-directed playback from automatic recommendations. Use recent qualified recommendation impressions per artist, not lifetime streams alone. Allocate an explicit exploration budget to eligible underexposed artists. Sample among relevant candidates with inverse exposure weighting, bounded minimum and maximum weights, per-artist caps and rotating exposure windows. Reserve some genuinely random discovery and human curated options. Treat all numeric settings as experiments.
-Illustrative starting distribution for automatic discovery: 35% undiscovered, 25% emerging, 20% growing, 15% established, 5% major. Not fixed policy or guaranteed outcomes. Targets depend on eligible catalogue and audience size. Avoid forcing irrelevant tracks.
 
-## Evaluation
-Compare responses relative to opportunities, not raw totals: distinct listeners, qualified listens, voluntary replay, saves, follows, direct support. Use uncertainty-aware estimates for small samples; avoid systematically punishing long or experimental music. Distinguish exposure, preload and listens. Do not treat sensitive identity or beliefs as inferred ranking signals; artist-controlled cultural descriptors are optional.
-Allow listener controls for familiar/discovery balance, language, genres, local exploration, experimental and random modes; explain why a song was suggested and allow disabling personalisation.
-Monitor repeat-upload/Sybil abuse, bots, coordinated streams, identity duplication, exposure concentration and unfair outcomes. Rate-limit eligibility, use proportionate verification, appeal and correction processes. Never publish private listener data.
-## Accountability
-Open recommendation logic and version history; publish aggregate exposure distribution, coverage, concentration, opt-outs, and artist-specific explanations. No paid ranking placements. Define what counts as exposure and qualify tests before rollout.
-## Test cases
-Equal-relevance underexposed artist receives greater chance; organic search unchanged; new artist gets opportunities with sparse data; popular artist still eligible; changing host doesn't reset exposure; skipped preload isn't a listen; listener controls respected; no infinite loop when eligible candidates are exhausted.
+Status: PROPOSED
+
+Use recent qualified recommendation impressions and reserve an exploration budget for underexposed artists. Sample among relevant candidates with bounded inverse-exposure weights, per-artist caps and rotating windows. Include random discovery and human-curated options. [Decisions, D13](DECISIONS.md)
+
+| Illustrative cohort | Example share of automatic discovery |
+|---|---:|
+| Undiscovered | 35% |
+| Emerging | 25% |
+| Growing | 20% |
+| Established | 15% |
+| Major | 5% |
+
+These are experiment inputs. Check relevance and eligible catalogue size before using them in a test.
+
+## Evaluation and transparency
+
+Status: PROPOSED
+
+- Measure unique listeners, qualified listens, replay, saves, follows and support relative to opportunity. Distinguish exposure, preloads and listens. Account for sparse data and varied track lengths and styles.
+- Offer controls for familiarity, exploration, language, genres, locality and experimental or random listening. Explain suggestions and provide a personalisation opt-out. Keep beliefs and sensitive identity out of inferred ranking signals. Artist-provided cultural descriptors are voluntary.
+- Monitor bots, repeat uploads, duplicate identities, coordinated streams and exposure concentration. Consider rate limits, proportionate verification and appeals.
+- Publish versioned logic, aggregate exposure, coverage, concentration and opt-outs, and give artists explanations without disclosing private listener data.
+
+## Policy checks
+
+Status: PROPOSED
+
+Check that underexposed artists gain opportunities at equal relevance, including with sparse data. Verify that popular artists remain eligible, direct choices and listener controls work, changing hosts preserves exposure, skipped preload counts as no listen, and exhausted candidate sets terminate. Record results with the [acceptance checks](ACCEPTANCE.md).
+
+## Open policy questions
+
+Status: OPEN
+
+Agree on exposure definitions, targets and weights through the approved creator process before rollout. D13 supplies candidates, and D22 leaves eligibility, quorum and the transition of authority open. [Decisions](DECISIONS.md) · [Governance](GOVERNANCE.md)
