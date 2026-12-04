@@ -1,40 +1,54 @@
 # Roadmap — small, demonstrable milestones
 
+**M1 is the current focus.** Use the [Constitution](CONSTITUTION.md) and [Decisions](DECISIONS.md) for rules and decision status, and [Acceptance](ACCEPTANCE.md) for evidence and release gates.
+
 ## M0 — documentation baseline
-Deliver founding documents, constitution, threat model, requirements, decision register and contribution process. Status: documentation committed; no assertion of working software.
+
+The founding documents, constitution, threat model, requirements, decision register and contribution process are committed.
 
 ## M1 — browser prototype, GitHub Pages compatible
-Build a responsive home/discover screen, artist pages, library/queue, persistent audio player, artist ownership dashboard and free-start onboarding. Use exact brand, monochrome public UI and post-signup colour selection. Include portable independent artist-site fixtures, artist-defined design and simulated creator proposal/equal-vote governance. Include emerging artist discovery, a kindness UI and an explicitly simulated Forward Fund. Use fictional artist profiles and original generated or expressly licensed demo audio. Player controls must actually work; mark other unavailable actions as demo. No secrets, login simulation that claims authentication, real message delivery or payments.
-Exit: keyboard and mobile checks, permitted audio playback, readable brand, meaningful navigation, screenshots and simple run instructions. Founder reviews UX before expanding.
+
+- Build a responsive static home/discover screen, artist pages, library and queue, and a persistent player with working controls. Use relative paths, fictional profiles and original or expressly licensed demo audio.
+- Use the confirmed brand and appearance (C11–C12, D02, D18, D30). Keep the signup and Settings demos aligned with their confirmed decisions and the [preview walkthrough](docs/PREVIEW.md).
+- Show the zero-cost starter path, artist ownership dashboard and migration concept. Use labelled, portable artist-site fixtures with artist-defined design.
+- Show emerging-artist discovery, Kindness, Forward Fund and creator proposals and equal voting as labelled demonstrations. Accounts, public uploads, message delivery, live AI, live votes and real payments are outside the static demo.
+
+**Exit evidence.** Keyboard and mobile checks, permitted audio playback, readable brand, meaningful navigation, screenshots and run instructions. Founder reviews the experience before expanding scope.
 
 ## M2 — distributed delivery laboratory
-Use authorised test origins (shared starter plus at least two independently controlled HTTPS origins where feasible). Test range support, CORS, seek, buffering, cancellation, error recovery and network evidence of direct delivery. Prove complete artist website and audio are delivered directly from artist origin, with no privileged central session sharing. Demonstrate stable IDs and migration with hashes, rollback and explicit cleanup approval. No paid resources without approval.
-Exit: measured evidence, not assertions; document browser/device limits and costs. If hosts are unavailable use local fixtures and label limitation.
+
+- Use authorised test origins, including a shared starter origin and at least two independently controlled HTTPS origins where feasible. Trace complete artist websites and audio to their origins and verify session isolation.
+- Test manifests, range support, CORS, seek, bounded prebuffer, skip, cancellation and error recovery. Verify stable IDs and links across migration with hashes, rollback and explicit cleanup approval.
+- If test hosts are unavailable, label local fixtures and the evidence still needed. Get approval before provisioning paid resources.
+
+**Exit evidence.** Network traces and test results, with browser and device limits and costs documented.
 
 ## M3 — secure minimum backend
-Accounts, scoped permissions, tenant quotas, upload signing, file safety, catalogue validation, abuse reporting, secure sessions and deletion/export. Provide no-credit-card free-start path, shared-device sign-out, optional safe self-hosting research. Establish sustainable budget before public signup.
-Exit: security tests, restore test, threat review and privacy/rights review.
+
+Plan accounts, scoped permissions, quotas, upload signing, file safety, catalogue validation, abuse reporting, secure sessions, saved profile settings and deletion/export. Provide the no-credit-card starter path and safe shared-device sign-out.
+
+**Exit evidence.** Security and restore tests, threat review, privacy and rights review, and a sustainable budget before public signup.
 
 ## M4 — fair discovery and community
-Implement transparent exposure policy and approved creator governance workflow (equal ballots, reviewed AI summaries, versioned policy and human release approval) with user-directed playback untouched; simulate distribution, then test against pilot data. Implement artist-controlled stories, events and safe kindness workflow. No unrestricted minor DMs. Test opt-outs, moderation and reporting.
-Exit: fairness tests, published metrics definitions, safeguards and founder review.
+
+Implement approved exposure policy and creator governance, with deliberate listener choices protected. Test with simulations before pilot data. Add artist-controlled stories and events and safe Kindness delivery. [Discovery](DISCOVERY.md) · [Governance](GOVERNANCE.md)
+
+**Exit evidence.** Fairness tests, published metric definitions, opt-outs, moderation and reporting tests, youth safeguards and founder review.
 
 ## M5 — financial sandbox
-Artist-selected prices, hosted checkout, verified webhooks, refunds and entitlements. Distinguish royalties, gross sales and net proceeds. Design opt-in Forward Fund with independent selection and public aggregate accounting. No real payments or transfers.
-Exit: reconciled sandbox ledger, consent/opt-out tests, legal/tax/rights and safeguarding review before real funds.
+
+Exercise artist-selected prices, simulated checkout, refunds, entitlements and Forward Fund consent and accounting. Distinguish royalties, gross sales and net proceeds. Payment and settlement mechanisms, fees, and the fund’s legal and accounting arrangements remain OPEN (D16).
+
+**Exit evidence.** Reconciled sandbox ledger, consent and opt-out tests, and legal, tax, rights and safeguarding review before any real payments or transfers.
 
 ## M6 — limited pilot, only after approval
-Small consenting artist/listener group; monitor reliability, costs, fairness, moderation and support capacity. Agree stopping conditions, budget and rollback. Do not launch public production until all gates in ACCEPTANCE.md are met.
 
-## Post-sign-in personalisation
+Invite a small consenting artist and listener group. Monitor reliability, costs, fairness, moderation and support capacity. Agree on stopping conditions, budget and rollback.
 
-- [x] In the signup preview, slide **Join Bandwidth** left to make room for a Settings cog and show a dismissible **“Personalize your experience”** tip with a bouncing arrow.
-- [x] In Settings, let listeners choose the signup palettes or any custom colour and apply it with the top-corner wash.
-- [x] Add page text selection, colour and typography controls, sample backgrounds and a personal CSS download.
-- [x] Put listening preferences and an interactive discovery explanation in Settings. Keep proposals for shared policy in creator governance.
-- [x] Let listeners load a profile picture or choose an avatar in the preview.
-- [x] Add **Buy avatar** at the bottom of Settings. Demo artists can brand and price local listings, and listeners can try a simulated purchase.
-- [ ] Connect profile settings to signed-in accounts in M3 and prototype actual checkout in the M5 financial sandbox.
+**Exit evidence.** Meet the applicable [release gates](ACCEPTANCE.md#release-gates) and obtain approval before public production.
 
-## Not in initial scope
-Mobile native apps, custom payment processing, blockchain, compulsory subscriptions, paid recommendation placement, advertising networks, unrelated sites, extensive microservices. Prefer reuse and attribution of compatible open-source work. Domain and trademark unresolved.
+## Scope boundaries
+
+Mechanisms for ownership proofs and portable identity remain OPEN. Provenance, live check-ins, Open Studios and artist-owned PC hosting are outside M1. [Research notes](RESEARCH_NOTES.md) · [Decisions, D17, D24–D29](DECISIONS.md)
+
+Initial scope excludes native mobile apps, custom payment processing, compulsory subscriptions, paid recommendation placement, advertising networks, unrelated sites and extensive microservices. Prefer compatible licensed work with attribution. Domain and trademark remain OPEN (D14).
