@@ -11,6 +11,11 @@ The homepage displays the covers in grayscale until the visitor chooses a palett
 The artist names and stories are fictional. See tools/generate-fixtures.py in
 the source repository for the synthesis and image-generation process.
 
+The Mixing desk, Record shop and Rehearsal room backgrounds and the example
+portfolio artworks A tide in print and After hours were generated for the
+Bandwidth prototype using OpenAI ImageGen. These and the three generated
+record sleeves display the on-image label “AI created placeholders”.
+
 The house I carry and A small weather are original poems written for this demo.
 Mara Fen and Rowan Quill are fictional poets.
 

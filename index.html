@@ -21,7 +21,7 @@
       <a class="wordmark" href="./" aria-label="Bandwidth home"><span class="mark" aria-hidden="true"><span class="sr-only">ılIıı</span><span class="mark-meter"><i></i><i></i><i></i><i></i><i></i></span></span> Bandwidth</a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#discover">Listen</a>
-        <a href="#artists">For artists</a>
+        <a href="#artists">Creators</a>
         <a href="#community">Community</a>
       </nav>
       <div class="header-actions">
@@ -42,7 +42,7 @@
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content">
-        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Music, poetry and writing</p>
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Music, visual art, poetry and writing</p>
         <h1 id="hero-title">Keep your work<br>yours.</h1>
         <p class="hero-description">Host it in your own cloud. Share it on your terms.</p>
         <div class="actions">
@@ -56,10 +56,11 @@
     <section class="section feature-panel" id="artists" aria-labelledby="artists-title">
       <div class="feature-copy">
         <h2 id="artists-title">Your cloud. Your call.</h2>
-        <p>People find your music, poetry and writing on Bandwidth. You decide where your work lives, how it’s shared and what it costs.</p>
+        <p>Share music, visual art, poetry and writing on your terms. You decide where your work lives and what it costs.</p>
         <div class="actions">
           <button class="button button-light" type="button" data-open="starter">Try free start <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow"></use></svg></button>
           <button class="button button-outline" type="button" data-open="dashboard">Preview artist dashboard</button>
+          <a class="text-button" href="#visual-art">Visual art and collaborations</a>
         </div>
       </div>
       <div class="artist-path">
@@ -93,6 +94,38 @@
           <a class="button button-outline" href="./artists/rowan-quill/index.html" target="_blank" rel="noopener noreferrer" aria-label="Read A small weather by Rowan Quill (opens in a new tab)">Read poem <span aria-hidden="true">↗</span></a>
         </article>
       </div>
+    </section>
+
+    <section class="section" id="visual-art" aria-labelledby="visual-art-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Creators</p>
+          <h2 id="visual-art-title">Visual art</h2>
+          <p class="section-description">Show your work, sell through your own shop, or find someone to make something with.</p>
+        </div>
+        <div class="actions">
+          <button class="button button-light" type="button" data-open="visual-listing">Showcase your work</button>
+          <button class="button button-outline" type="button" data-open="collaborate">Find collaborators</button>
+        </div>
+      </div>
+      <div class="visual-grid" id="visual-gallery"></div>
+      <p class="sr-only" id="visual-gallery-status" role="status"></p>
+      <template id="visual-card">
+        <article class="visual-card">
+          <img width="886" height="886" loading="lazy" alt="">
+          <div class="visual-card-body">
+            <p class="eyebrow visual-medium"></p>
+            <h3></h3>
+            <p class="muted visual-byline"></p>
+            <div class="actions">
+              <a class="button button-outline visual-portfolio" target="_blank" rel="noopener noreferrer">View portfolio</a>
+              <a class="button button-light visual-shop" target="_blank" rel="noopener noreferrer">Shop or support</a>
+              <button class="text-button visual-connect" type="button">Draft a collaboration</button>
+              <button class="text-button visual-remove" type="button">Remove preview</button>
+            </div>
+          </div>
+        </article>
+      </template>
     </section>
 
     <section class="section" id="discover" aria-labelledby="discover-title">
@@ -211,12 +244,75 @@
       <audio id="audio" preload="none"></audio>
     </div>
   </aside>
+  <span id="background-placeholder" class="placeholder-caption background-credit" hidden>AI created placeholders</span>
+  <button class="development-trigger" type="button" data-open="development-admin" aria-label="Development admin" title="Development admin"></button>
   <div class="palette-wave" aria-hidden="true"></div>
   <div id="toast" class="toast" role="status"></div>
   <div id="pick-text-tip" class="pick-text-tip" hidden>
     <span>Choose a heading or paragraph on the page.</span>
     <button id="cancel-text-pick" class="text-button" type="button">Cancel</button>
   </div>
+
+  <dialog id="development-admin" class="dialog dialog-wide" aria-labelledby="development-title">
+    <div class="dialog-heading"><h2 id="development-title">Development admin</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close development admin">×</button></div>
+    <section class="style-guide" aria-labelledby="style-guide-title">
+      <h3 id="style-guide-title">Style guide</h3>
+      <p>Active palette <strong id="guide-palette"></strong></p>
+      <ul id="guide-colours" class="guide-colours" aria-label="Active palette colours"></ul>
+      <div class="guide-examples" aria-label="Examples of palette roles">
+        <article class="guide-creator"><h4>Creator sections</h4><p>Supporting colour</p></article>
+        <article class="guide-release"><h4>Release cards</h4><p>Subtle detail colour</p></article>
+        <article class="guide-community"><h4>Community</h4><p>Richer detail colour</p></article>
+      </div>
+      <p class="muted">Listeners can choose a palette, generate a harmony, or edit the supporting colours in Settings. Photos keep their original hues under a neutral grey overlay.</p>
+    </section>
+  </dialog>
+
+  <dialog id="visual-listing" class="dialog" aria-labelledby="visual-listing-title">
+    <div class="dialog-heading"><h2 id="visual-listing-title">Showcase your work</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close showcase">×</button></div>
+    <p class="muted">Preview a gallery card in this tab. Link to your own shop or support page to let people pay you directly.</p>
+    <form id="visual-form" class="stacked-form" autocomplete="off">
+      <label>Creator name <input name="creator" required maxlength="70"></label>
+      <label>Artwork title <input name="title" required maxlength="90"></label>
+      <div class="creator-form-pair">
+        <label>Medium <select name="medium"><option>Illustration</option><option>Photography</option><option>Graphic design</option><option>Painting</option><option>Other visual art</option></select></label>
+        <label>City or region <input name="city" maxlength="70" placeholder="Optional"></label>
+      </div>
+      <label>Describe the image <input name="description" required maxlength="160"></label>
+      <label>Artwork image <input name="image" type="file" accept="image/png,image/jpeg,image/webp" required aria-describedby="visual-file-format"></label>
+      <small class="muted" id="visual-file-format">PNG, JPEG or WebP, up to 5 MB.</small>
+      <label>Portfolio URL <input name="portfolio" type="url" maxlength="300" placeholder="https:// · optional"></label>
+      <label>Shop or support URL <input name="shop" type="url" maxlength="300" placeholder="https:// · optional"></label>
+      <p class="compact" id="visual-form-status" role="status"></p>
+      <button class="button button-light" type="submit">Add to gallery preview</button>
+    </form>
+  </dialog>
+
+  <dialog id="collaborate" class="dialog dialog-wide" aria-labelledby="collaborate-title">
+    <div class="dialog-heading"><h2 id="collaborate-title">Find collaborators</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close collaborations">×</button></div>
+    <p class="muted">Browse example collaborators and draft a brief you can share yourself.</p>
+    <form class="stacked-form" id="collaborator-filters">
+      <div class="creator-form-pair">
+        <label>Where <select name="scope"><option value="worldwide">Worldwide</option><option value="local">Near a city or region</option></select></label>
+        <label>Creative practice <select name="craft"><option value="">Any practice</option><option value="visual">Visual art</option><option value="music">Music and vocals</option><option value="writing">Poetry and writing</option></select></label>
+      </div>
+      <div id="collaborator-region" hidden><label>City or region <input name="city" maxlength="70" placeholder="Try Perth or London"></label></div>
+    </form>
+    <p id="collaborator-status" class="muted compact" role="status"></p>
+    <ul id="collaborator-results" class="collaborator-results"></ul>
+    <section class="collaboration-brief" aria-labelledby="collaboration-brief-title">
+      <h3 id="collaboration-brief-title">Draft a collaboration brief</h3>
+      <form class="stacked-form" id="collaboration-form" autocomplete="off">
+        <p id="collaboration-recipient" class="muted compact" role="status"></p>
+        <label>Project title <input name="title" required maxlength="90"></label>
+        <label>What would you like to make? <textarea name="idea" rows="3" required maxlength="700"></textarea></label>
+        <label>Budget, credit or rights <input name="terms" maxlength="180" placeholder="Optional"></label>
+        <button class="button button-light" type="submit">Copy brief</button>
+        <p id="collaboration-status" class="compact" role="status"></p>
+        <textarea id="collaboration-copy" rows="5" readonly hidden aria-label="Collaboration brief to copy"></textarea>
+      </form>
+    </section>
+  </dialog>
 
   <dialog id="queue" class="dialog" aria-labelledby="queue-title">
     <div class="dialog-heading"><h2 id="queue-title">Play queue</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close queue">×</button></div>
@@ -394,8 +490,27 @@
           <div id="settings-palettes" class="palette-options" role="group" aria-label="Personal colour palettes"></div>
           <div class="settings-colour-row">
             <label class="settings-colour"><input id="personal-colour" type="color" value="#bc9bff" aria-label="Custom colour"> <output id="personal-colour-value" for="personal-colour">#BC9BFF</output></label>
+            <label class="harmony-control" for="colour-harmony">Colour harmony
+              <select id="colour-harmony">
+                <option value="split" selected>Split complementary</option>
+                <option value="analogous">Analogous</option>
+                <option value="triadic">Triadic</option>
+                <option value="monochrome">Monochromatic</option>
+              </select>
+            </label>
             <button id="apply-custom-colour" class="button button-outline" type="button">Apply custom colour</button>
           </div>
+          <details class="support-colours">
+            <summary>Edit supporting colours</summary>
+            <div class="settings-colour-row">
+              <label class="settings-colour"><input id="palette-support" type="color" value="#aeaeae"> Supporting</label>
+              <label class="settings-colour"><input id="palette-detail" type="color" value="#7e7e7e"> Detail</label>
+            </div>
+            <div class="actions">
+              <button class="button button-outline" id="apply-support-colours" type="button">Apply supporting colours</button>
+              <button class="text-button" id="reset-support-colours" type="button">Reset supporting colours</button>
+            </div>
+          </details>
         </section>
         <section class="settings-section" aria-labelledby="settings-text-title">
           <h3 id="settings-text-title">Make the text yours</h3>
@@ -418,6 +533,10 @@
         <section class="settings-section" aria-labelledby="settings-bg-title">
           <h3 id="settings-bg-title">Page background</h3>
           <div id="settings-backgrounds" class="settings-backgrounds" role="group" aria-label="Background images"></div>
+          <label class="settings-file" for="background-photo">Choose your own image</label>
+          <input id="background-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="background-photo-format">
+          <small id="background-photo-format" class="muted">PNG, JPEG or WebP, up to 5 MB. Stays in this tab.</small>
+          <p id="background-photo-status" class="settings-status compact" role="status"></p>
         </section>
         <div class="settings-shop-link"><button class="text-button" id="export-personal-css" type="button">Download my CSS</button></div>
       </div>

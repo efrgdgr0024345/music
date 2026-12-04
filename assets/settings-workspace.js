@@ -1,4 +1,6 @@
 import { selectTracks, tracks } from "./catalogue.js";
+import { paletteTokens } from "./palettes.js";
+import { previewImage } from "./personalisation.js";
 
 const textStyles = {
   title: { name: "Page title", selector: "main h1", size: [2.65, 8.4, 6.8] },
@@ -16,9 +18,32 @@ const sizes = [85, 100, 115, 130, 150];
 const backgrounds = [
   { name: "Site default" },
   { name: "In the studio", image: new URL("studio.webp", import.meta.url).href },
-  ...tracks.map((track) => ({ name: track.title, image: track.cover })),
+  ...[
+    ["Mixing desk", "console"], ["Record shop", "record-shop"], ["Rehearsal room", "rehearsal"],
+  ].map(([name, key]) => ({ name, image: new URL("background-" + key + ".webp", import.meta.url).href, generated: true })),
 ];
-const paletteTokens = ["background", "surface", "raised", "line", "text", "muted", "accent", "on-accent"];
+
+function backgroundCSS(image) {
+  return `html:root body { isolation: isolate; }
+html:root body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(#d4d4d4e0, #d4d4d4e6), url("${image}") center / cover no-repeat;
+}
+html:root :is(.section-heading, .discover-tools, .site-footer, .empty-state) {
+  --text: #171717;
+  --muted: #353535;
+  --line: #707070;
+  color: var(--text);
+}
+html:root .search-field { background: #f6f6f6bd; }
+html:root .discover-tools :focus-visible,
+html:root .discover-tools .search-field:focus-within,
+html:root .site-footer :focus-visible { outline-color: #252525; }`;
+}
 
 function declarations(style, choice) {
   const rules = [];
@@ -42,6 +67,8 @@ export function setupSettingsWorkspace() {
   const sizeInput = get("text-size");
   const styleStatus = get("text-style-status");
   const backgroundOptions = get("settings-backgrounds");
+  const backgroundUpload = get("background-photo");
+  const backgroundStatus = get("background-photo-status");
   const pickerTip = get("pick-text-tip");
   const cancelPick = get("cancel-text-pick");
   const customCSS = document.createElement("style");
@@ -50,6 +77,7 @@ export function setupSettingsWorkspace() {
   let selected = "title";
   let draftColour;
   let background = backgrounds[0];
+  let backgroundRequest = 0;
   let selectingPageText = false;
 
   function openSection(section) {
@@ -64,14 +92,9 @@ export function setupSettingsWorkspace() {
       const style = textStyles[id];
       return style.selector + " { " + declarations(style, choice).join("; ") + "; }";
     });
-    if (background.image) {
-      rules.unshift(`html:root body, html:root[data-personalised] body {
-  background-image: linear-gradient(color-mix(in srgb, var(--background) 88%, transparent), color-mix(in srgb, var(--background) 90%, transparent)), url("${background.image}");
-  background-position: center;
-  background-size: cover;
-  background-attachment: fixed;
-}`);
-    }
+    if (background.image) rules.unshift(backgroundCSS(background.image));
+    document.documentElement.toggleAttribute("data-page-background", Boolean(background.image));
+    get("background-placeholder").hidden = !background.generated;
     customCSS.textContent = rules.join("\n\n");
     for (const sample of samples) {
       const choice = choices.get(sample.dataset.textSample);
@@ -155,11 +178,21 @@ export function setupSettingsWorkspace() {
     const button = document.createElement("button");
     button.type = "button";
     if (option.image) {
+      const preview = document.createElement("span");
+      preview.className = "background-thumbnail";
       const thumbnail = document.createElement("img");
       thumbnail.alt = "";
       thumbnail.loading = "lazy";
       thumbnail.src = option.image;
-      button.append(thumbnail);
+      preview.append(thumbnail);
+      if (option.generated) {
+        const label = document.createElement("span");
+        label.className = "placeholder-caption";
+        label.textContent = "AI created placeholders";
+        label.setAttribute("aria-hidden", "true");
+        preview.append(label);
+      }
+      button.append(preview);
     } else {
       const blank = document.createElement("span");
       blank.className = "background-blank";
@@ -167,11 +200,30 @@ export function setupSettingsWorkspace() {
     }
     button.append(option.name);
     button.addEventListener("click", () => {
+      backgroundRequest += 1;
+      backgroundUpload.value = "";
+      backgroundStatus.textContent = "";
       background = option;
       renderCSS();
     });
     backgroundOptions.append(button);
   }
+  backgroundUpload.addEventListener("change", async () => {
+    const file = backgroundUpload.files[0];
+    if (!file) return;
+    const request = ++backgroundRequest;
+    try {
+      const image = await previewImage(file, { portable: true });
+      if (request !== backgroundRequest) return;
+      background = { image };
+      renderCSS();
+      backgroundStatus.textContent = "Your background is active.";
+    } catch (error) {
+      if (request === backgroundRequest) backgroundStatus.textContent = error.message;
+    } finally {
+      if (request === backgroundRequest) backgroundUpload.value = "";
+    }
+  });
   renderCSS();
 
   get("export-personal-css").addEventListener("click", () => {
@@ -231,6 +283,9 @@ export function setupSettingsWorkspace() {
       choices.clear();
       draftColour = undefined;
       background = backgrounds[0];
+      backgroundRequest += 1;
+      backgroundStatus.textContent = "";
+      backgroundUpload.value = "";
       balanced = true;
       search.value = "";
       showDiscovery();

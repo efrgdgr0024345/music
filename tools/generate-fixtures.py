@@ -10,6 +10,7 @@ import zipfile
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from placeholder_label import mark_placeholder
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -141,7 +142,7 @@ def cover(index, target):
 
     shadow, midtone, highlight = COVER_PALETTES[index]
     colour = ImageOps.colorize(frame, shadow, highlight, midtone)
-    colour.save(target, "WEBP", quality=83)
+    mark_placeholder(colour).save(target, "WEBP", quality=83)
 
 
 def main():
@@ -169,6 +170,10 @@ def main():
         }
         (path / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    package_midnight()
+
+
+def package_midnight():
     with zipfile.ZipFile(ROOT / "assets" / "midnight-site.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for item in sorted((ROOT / "artists" / "midnight").iterdir()):
             info = zipfile.ZipInfo("midnight-collective/" + item.name)

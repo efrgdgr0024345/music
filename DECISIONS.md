@@ -91,6 +91,9 @@ The software licence, financial arrangements and identity implementation still r
 | D44 | CONFIRMED | Add post-signup Settings, click-to-apply custom colours, profile pictures and avatars, and a demo shop for artist-made avatar listings and simulated purchases. |
 | D45 | CONFIRMED | Add a temporary signup bypass for testing. Expand Settings with the signup palettes and top-corner wash, per-text styling and CSS download, sample backgrounds, listening preferences and an interactive discovery explanation. |
 | D46 | CONFIRMED | Put the temporary Bypass in the Kennedy quote scene. Keep the appearance controls open above the colour wave, and give Settings a wider frosted-glass panel. |
+| D47 | CONFIRMED | Give palettes supporting colours and a development style guide. Keep image backgrounds under a consistent light-grey overlay and add full-frame music imagery. |
+| D48 | CONFIRMED | Rename For artists to Creators. Add a visual art showcase with links to creator-owned shops and a local or worldwide collaboration preview. |
+| D49 | CONFIRMED | Place the label “AI created placeholders” in the lower-left corner of generated images. |
 
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.

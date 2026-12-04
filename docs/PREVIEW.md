@@ -46,13 +46,19 @@ The interest screen starts with the **Local artists** slider, followed by Music,
 
 Completing the signup preview reveals the **Settings** cog and a dismissible **Personalize your experience** tip. For testing, open **Join Bandwidth**, choose a palette and press **Bypass** in the John F. Kennedy quote box. This completes the preview with the selected palette.
 
-- **Appearance** offers the same eight palettes as signup and a custom-colour picker. The colour wave runs from the top-right corner behind the open panel. Pick a text sample or select a heading or paragraph on the page, then apply a colour, font or size to that kind of text throughout Bandwidth. Choose a sample background and download a CSS file with your appearance choices.
+- **Appearance** offers the same eight palettes as signup. Choose a primary colour and an analogous, split complementary, triadic or monochromatic harmony. You can edit the supporting colours directly. The colour wave runs from the top-right corner behind the open panel. Pick a text sample or select a heading or paragraph on the page, then apply a colour, font or size throughout Bandwidth. Choose a studio image or a local photo and download a CSS file with your appearance choices. Images retain their hues beneath a light grey overlay.
 - **Listening** uses the same controls and selections as signup, including local artists, music, poetry and other interests.
 - **Discovery** compares catalogue order with less-heard-first recommendations using the demo catalogue. Try a direct search to see how it bypasses recommendation ordering. Community proposals are linked from the comparison.
 - **Profile** offers starter avatars and local profile pictures. **Buy avatar** opens the demo shop. Artists can add a sample listing with their artwork, brand and AUD price, and a demo purchase selects the avatar and records a local sample sale.
 
 Pictures, style changes, listings and sample purchases stay in the current tab. Reloading resets the preview.
 
+The white circle above the player opens **Development admin**. Its read-only **Style guide** shows the active palette and examples of the roles used across Bandwidth.
+
 ## Poetry alongside other artists
 
-Choose **For artists** on the homepage to find excerpts and open two original poems. The fictional poets’ pages are standalone HTML files with local styles and text. Each can be hosted independently.
+Choose **Creators** on the homepage to find excerpts and open two original poems. The fictional poets’ pages are standalone HTML files with local styles and text. Each can be hosted independently.
+
+## Visual art and collaborations
+
+Open **Creators** and scroll to **Visual art** for two portable example portfolios. Use **Showcase your work** to preview a gallery card with a local image, an optional portfolio and an optional artist-owned shop or support link. The gallery card stays in the current tab. **Find collaborators** filters example creators by practice and by a city you enter, or shows worldwide matches. You can copy a brief to share yourself, including optional budget, credit and rights details.

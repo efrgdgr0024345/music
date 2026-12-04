@@ -14,3 +14,5 @@ Pexels references are offered under the Pexels licence; review https://www.pexel
 
 ## Art direction by surface
 Home: intimate recording details, hands and instruments, independently supplied album artwork; square cover crop and 16:9 editorial story crop. Artist sites: entirely artist-selected photography and colours; consent from identifiable people. Open Studios: unobtrusive wide studio angle, collaborators in frame, avoid private location clues. Local venues: small room and audience rather than arena celebrity shots. For future actual platform media, label generated or stock placeholders clearly; prioritise real artist-supplied media when permission exists. In public central UI use grayscale derivative/CSS filter; retain originals artist-side, and apply attribution as necessary.
+
+Label each generated raster image “AI created placeholders” in the lower-left corner. The release art uses the shared label in `tools/placeholder_label.py`. Generated backgrounds also display a lower-left caption when the image is cropped to fit the viewport. Keep creator-supplied images and credited photography under their own attribution.

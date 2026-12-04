@@ -5,9 +5,7 @@ const starters = [
 ];
 
 const money = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD", currencyDisplay: "narrowSymbol" });
-const hexColour = /^#[0-9a-f]{6}$/i;
-
-async function previewImage(file) {
+export async function previewImage(file, { portable = false } = {}) {
   if (!file?.size || file.size > 5 * 1024 * 1024 || !/^image\/(jpeg|png|webp)$/.test(file.type)) {
     throw new Error("Choose a PNG, JPEG or WebP image up to 5 MB.");
   }
@@ -16,11 +14,18 @@ async function previewImage(file) {
   image.src = url;
   try {
     await image.decode();
-    return url;
   } catch {
     URL.revokeObjectURL(url);
     throw new Error("This image could not be opened. Try another file.");
   }
+  if (!portable) return url;
+  URL.revokeObjectURL(url);
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => resolve(reader.result), { once: true });
+    reader.addEventListener("error", () => reject(new Error("This image could not be read.")), { once: true });
+    reader.readAsDataURL(file);
+  });
 }
 
 function paintAvatar(element, avatar) {
@@ -36,15 +41,13 @@ function paintAvatar(element, avatar) {
   }
 }
 
-export function setupPersonalisation(tracks, applyColour) {
+export function setupPersonalisation(tracks) {
   const get = (id) => document.getElementById(id);
   const root = document.documentElement;
   const slot = get("settings-slot");
   const gear = get("header-settings");
   const tip = get("settings-tip");
   const settings = get("personal-settings");
-  const picker = get("personal-colour");
-  const pickerValue = get("personal-colour-value");
   const avatarOptions = get("avatar-options");
   const profilePhoto = get("profile-photo");
   const photoStatus = get("profile-photo-status");
@@ -179,20 +182,10 @@ export function setupPersonalisation(tracks, applyColour) {
     }
   });
 
-  function updateColourValue() {
-    pickerValue.value = picker.value.toUpperCase();
-  }
   function showSettings() {
     tip.hidden = true;
-    const accent = root.style.getPropertyValue("--custom-colour") || getComputedStyle(root).getPropertyValue("--accent").trim();
-    if (hexColour.test(accent)) picker.value = accent;
-    updateColourValue();
     settings.showModal();
   }
-  picker.addEventListener("input", updateColourValue);
-  get("apply-custom-colour").addEventListener("click", () => {
-    applyColour(picker.value, settings);
-  });
   get("settings-tip-dismiss").addEventListener("click", () => {
     tip.hidden = true;
     gear.focus();

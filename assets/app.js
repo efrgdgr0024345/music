@@ -4,6 +4,8 @@ import { setupSignupIntro } from "./signup-intro.js";
 import { setupSignupForm } from "./signup-form.js";
 import { setupPersonalisation } from "./personalisation.js";
 import { setupSettingsWorkspace } from "./settings-workspace.js";
+import { harmonyColours, renderStyleGuide, setupPaletteControls } from "./palettes.js";
+import { setupCreators } from "./creators.js";
 
 const symbol = "ılIıı";
 const palettes = ["Original", "Ocean", "Earth", "Forest", "Sunset", "Electric", "Paper", "Coastal"];
@@ -65,8 +67,10 @@ const clearListeningInterests = setupListeningInterests(
   (interests) => setPreference("interests", interests)
 );
 const startSignupIntro = setupSignupIntro(get("signup-intro"), () => openDialog("listening", { fromIntro: true }));
-const personalisation = setupPersonalisation(tracks, selectAppearance);
+const personalisation = setupPersonalisation(tracks);
 const settingsWorkspace = setupSettingsWorkspace();
+const syncPaletteControls = setupPaletteControls(selectAppearance);
+const creators = setupCreators(() => openDialog("collaborate"));
 function finishSignup() {
   personalisation.complete();
   notify("Signup preview complete.");
@@ -322,7 +326,7 @@ function drawPaletteOptions(root) {
     const colours = document.createElement("span");
     colours.className = "palette-colours";
     colours.setAttribute("aria-hidden", "true");
-    colours.append(document.createElement("span"), document.createElement("span"));
+    for (let index = 0; index < 4; index += 1) colours.append(document.createElement("span"));
     button.append(colours, name);
     return button;
   });
@@ -337,11 +341,20 @@ function drawAppearance() {
     ?? (palettes.some((palette) => palette.toLowerCase() === remembered) ? remembered : "original");
 }
 
-function applyTheme(theme) {
+function applyTheme(theme, harmony) {
   const root = document.documentElement;
   const custom = /^#[0-9a-f]{6}$/i.test(theme ?? "");
-  if (custom) root.style.setProperty("--custom-colour", theme);
-  else root.style.removeProperty("--custom-colour");
+  for (const role of ["support", "detail"]) root.style.removeProperty("--" + role);
+  if (custom) {
+    const [support, detail] = harmonyColours(theme, harmony);
+    root.style.setProperty("--custom-colour", theme);
+    root.style.setProperty("--generated-support", support);
+    root.style.setProperty("--generated-detail", detail);
+    root.dataset.harmony = harmony;
+  } else {
+    for (const token of ["custom-colour", "generated-support", "generated-detail"]) root.style.removeProperty("--" + token);
+    delete root.dataset.harmony;
+  }
   if (custom || palettes.some((palette) => palette.toLowerCase() === theme)) {
     root.dataset.theme = custom ? "custom" : theme;
     root.dataset.personalised = "true";
@@ -355,10 +368,11 @@ function applyTheme(theme) {
   }
 }
 
-function selectAppearance(theme, dialog) {
+function selectAppearance(theme, dialog, harmony = "split") {
   const root = document.documentElement;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const selected = root.style.getPropertyValue("--custom-colour") || root.dataset.theme;
+  const unchanged = selected === theme && (!theme.startsWith("#") || root.dataset.harmony === harmony);
   const signup = dialog.hasAttribute("data-signup");
   const run = ++appearanceRun;
   appearanceTransition?.skipTransition();
@@ -367,8 +381,9 @@ function selectAppearance(theme, dialog) {
   let introStarted = false;
   const paint = () => {
     if (run !== appearanceRun) return;
-    applyTheme(theme);
+    if (!unchanged) applyTheme(theme, harmony);
     setPreference("appearance", theme);
+    if (dialog.id === "personal-settings") syncPaletteControls();
     if (!signup) {
       let paletteName = "Custom colour";
       for (const button of dialog.querySelectorAll(".palette-button")) {
@@ -403,7 +418,7 @@ function selectAppearance(theme, dialog) {
   };
 
   if (signup) dialog.close();
-  if (reducedMotion || theme === selected) {
+  if (reducedMotion || unchanged) {
     paint();
     finish();
     return;
@@ -437,12 +452,16 @@ function selectAppearance(theme, dialog) {
 function openDialog(id, { signup = false, fromIntro = false } = {}) {
   if (id === "personal-settings") {
     drawPaletteOptions(get("settings-palettes"));
+    syncPaletteControls();
     settingsWorkspace.open();
     personalisation.showSettings();
     return;
   }
   if (id === "queue") drawQueue();
   if (id === "library") drawLibrary();
+  if (id === "development-admin") renderStyleGuide(get("guide-colours"), get("guide-palette"));
+  if (id === "collaborate") creators.openCollaboration();
+  if (id === "visual-listing") creators.openShowcase();
   const dialog = get(id);
   if (id === "appearance") {
     dialog.toggleAttribute("data-signup", signup);
@@ -464,6 +483,7 @@ function endDemo(button) {
   clearListeningInterests();
   personalisation.reset();
   settingsWorkspace.reset();
+  creators.reset();
   savedTracks.clear();
   balance.checked = true;
   get("starter-form").reset();
