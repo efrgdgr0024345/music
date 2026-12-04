@@ -115,3 +115,11 @@ The rationale and research consolidation require a separate go-ahead after revie
 | D51 | CONFIRMED | Use the existing moving five-bar mark for Bandwidth UI wordmarks. Keep a single scalable [SVG reference](reference/bandwidth-logo.svg) for its shape and motion. Preserve the exact brand text and sharing convention in C11 and D02. |
 
 The 4 December branding instruction approved the moving logo and the shared reference. Use the resting pose for reduced motion and static formats, and keep the exact Unicode symbol available as text.
+
+## Constitution revisions for review — 4 December 2026
+
+| ID | Status | Decision |
+|---|---|---|
+| D52 | PROPOSED | Revise C02–C05, C08, C10, C13 and authority in [CONSTITUTION.md](CONSTITUTION.md) to cover artist-controlled cloud hosting, proportional network contributions, listener-led discovery, voluntary platform support and equal-vote community governance. |
+
+If adopted, the artist cloud replaces D19’s complete-website requirement. D03’s shared starter can support artist-controlled instances. Artist-to-artist support under D09 is separate from voluntary platform donations. The download threshold, capacity calculation, safe device support, boost duration, donation administration and governance charter remain OPEN.
