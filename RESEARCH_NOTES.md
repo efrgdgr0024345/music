@@ -1,6 +1,8 @@
-# Research side notes — creative provenance and live human connection
+# Research side notes
 
-Date: 28 November 2026. Founder-requested ideas for later exploration. These are not M1 deliverables or approved production mechanisms; do not delay the working demo. Preserve the existing constitution, creator governance and listener choice.
+Status: RESEARCH ONLY
+
+The first notes were recorded on 28 November 2026. These topics are for exploration outside M1. Follow the Constitution and decision register for approved direction.
 
 ## 1. Artist-owned cryptographic identity and creative provenance
 Objective: artists can use personalised cryptographic keys to establish evidence linking their identity to their artwork, music, writing and other creative work, and independently verify that evidence at a later date.
@@ -44,3 +46,18 @@ Research gates: test artist-origin streaming, consent withdrawal and stop contro
 
 ## Later research gates
 Prototype with synthetic signed manifests and fictional events; test tampering, wrong key, timestamp validation, rotation, offline verification, replay, shared codes, privacy and unequal access. Before production, review threat model, legal/privacy and youth safeguards, accessibility and venue workload. Any ranking impact must follow GOVERNANCE.md: creator proposals, AI-assisted summaries, equal votes, approved versioned tests and rollback. No live check-ins, actual keys, paid infrastructure or change to discovery policy in M1. Exact protocols, eligibility, retention and scoring remain open.
+
+## 4. Shared resources and lower-energy payments
+
+Status: RESEARCH ONLY
+
+Draw on Bitcoin’s independently operated peers and signed records for inspiration. Explore encrypted connections for shared resources and independent verification of catalogue updates. Keep payment optional and evaluate settlement independently of music delivery and discovery. [Decisions, D53–D56](DECISIONS.md#artist-entry-points-and-open-standards--4-december-2026)
+
+| Option | Fit for the ecosystem |
+|---|---|
+| Fiat payment providers | Support optional payments through existing bank rails. Compare provider availability, total fees and refund handling. Australia’s New Payments Platform is one example. [Reserve Bank of Australia](https://www.rba.gov.au/payments-and-infrastructure/new-payments-platform/) |
+| Proof of stake | Offer optional crypto settlement through a network that uses staking to secure consensus. Compare fees, custody and validator concentration. [Ethereum energy overview](https://ethereum.org/en/energy-consumption/) |
+| Quorum-based consensus | Use agreement among trusted groups of validators in place of mining. Compare payment-provider coverage and the concentration of trust. [Stellar Consensus Protocol](https://developers.stellar.org/docs/learn/fundamentals/stellar-consensus-protocol) |
+| Bitcoin payment channels | Move transfers off-chain while retaining the underlying mining network for settlement. Use as a comparison for fees, liquidity and energy demand. [Lightning paper](https://lightning.network/lightning-network-paper.pdf) |
+
+Compare the full payment path, including electricity use, emissions, fees, settlement, refunds and provider choice. Keep fee-setting with each provider and give artists and listeners clear quotes before they choose. Payment and settlement mechanisms remain OPEN.

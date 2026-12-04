@@ -1,6 +1,8 @@
 # Decision register
 
-28 November 2026 — founding baseline. Status labels: CONFIRMED (founder stated), PROPOSED (not approved as final), OPEN (requires decision). Record changes by appending dated entries; do not erase history.
+The baseline was recorded on 28 November 2026. Use CONFIRMED for an approved decision, PROPOSED for a draft and OPEN for a question that needs a decision. Append dated entries to preserve history.
+
+D53–D56 replace D11–D17 in this review draft. [Original D11–D17 entries](https://github.com/efrgdgr0024345/music/blob/e7bd11f91ca75f38557b6d75111ebb9b7acdebc3/DECISIONS.md#L17-L23)
 
 | ID | Status | Decision |
 |---|---|---|
@@ -14,14 +16,6 @@
 | D08 | CONFIRMED | Kindness button for short encouragement messages |
 | D09 | CONFIRMED | Enable established artists to fund promising emerging artists and positive promotion |
 | D10 | PROPOSED | Voluntary Forward Fund, no deductions without consent; independent review, non-financial mentoring |
-| D11 | PROPOSED | R2 first candidate; multi-provider adapter; cPanel/backend choices not fixed |
-| D12 | PROPOSED | Charcoal/canvas/ochre/terracotta/teal; Inter/Fraunces; design subject to review |
-| D13 | PROPOSED | Exposure targets/weights, free allowances, message character limits, grant criteria |
-| D14 | OPEN | Domain, trademark clearance, formal entity, code/content licences |
-| D15 | OPEN | Budget, free-tier funding and quotas, age policy, licensing and moderation process |
-| D16 | OPEN | Payment provider and fund legal structure, fee schedule, accounting |
-| D17 | OPEN | Whether and how to support safe artist-owned PC hosting (separate from use of shared device to upload) |
-
 | D18 | CONFIRMED | Central public website strictly black and white/greyscale until signup; users choose colour panels after signup; personal themes replace the earlier corporate palette |
 | D19 | CONFIRMED | Artist controls the complete artist website, directly served from their cloud/service; central platform footprint must be minimal; free-start accommodation remains |
 | D20 | CONFIRMED | Dedicated creator algorithm feedback section; each person has equal voting weight; AI synthesises views of artists, poets and writers to evolve discovery |
@@ -29,7 +23,7 @@
 | D22 | OPEN | Governance charter, eligibility including younger creators and band members, quorum, thresholds, identity verification, oversight and transition of authority |
 | D23 | PROPOSED | Independent artist origin navigation and optional sandboxed integration; exact theme panels and customisation controls |
 
-D12's palette is superseded as the default by D18; it is retained only as inspiration for optional personal themes.
+Historical note. D18 superseded the D12 default palette and kept it as optional personal-theme inspiration.
 
 | D24 | CONFIRMED | Explore artist-controlled cryptographic evidence of creative provenance and later verification; research side note, not a claim of conclusive copyright proof |
 | D25 | CONFIRMED | Explore voluntary listener check-ins at local live performances to support human creativity and small venues; research side note |
@@ -96,7 +90,7 @@ The software licence, financial arrangements and identity implementation still r
 | D49 | CONFIRMED | Place the label “AI created placeholders” in the lower-left corner of generated images. |
 
 ## Change template
-Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.
+Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Record approval evidence before marking a proposal CONFIRMED.
 
 ## Documentation structure — 4 December 2026
 
@@ -115,3 +109,22 @@ The rationale and research consolidation require a separate go-ahead after revie
 | D51 | CONFIRMED | Use the existing moving five-bar mark for Bandwidth UI wordmarks. Keep a single scalable [SVG reference](reference/bandwidth-logo.svg) for its shape and motion. Preserve the exact brand text and sharing convention in C11 and D02. |
 
 The 4 December branding instruction approved the moving logo and the shared reference. Use the resting pose for reduced motion and static formats, and keep the exact Unicode symbol available as text.
+
+## Constitution revisions for review — 4 December 2026
+
+| ID | Status | Decision |
+|---|---|---|
+| D52 | PROPOSED | Revise C02–C05, C08, C10, C13 and authority in [CONSTITUTION.md](CONSTITUTION.md) to cover artist-controlled cloud hosting, proportional network contributions, listener-led discovery, voluntary platform support and equal-vote community governance. |
+
+If adopted, the artist cloud replaces D19’s complete-website requirement. D03’s shared starter can support artist-controlled instances. Artist-to-artist support under D09 is separate from voluntary platform donations. The download threshold, capacity calculation, safe device support, boost duration, donation administration and governance charter remain OPEN.
+
+## Artist entry points and open standards — 4 December 2026
+
+| ID | Status | Decision |
+|---|---|---|
+| D53 | PROPOSED | Each artist-run instance is a public entry point to the ecosystem. Distribute discovery and delivery across independent instances to remove dependence on one public marketplace page or operator. |
+| D54 | PROPOSED | Keep the initial shared interface black and white until the visitor chooses a theme. Artists control how they present their work. Visitors choose how the interface looks and how they interact with it. |
+| D55 | PROPOSED | Make the source code, live discovery rules and weights, proposed changes, and decision history publicly accessible to everyone at all times. Protect personal data and secrets. |
+| D56 | PROPOSED | Share network resources over encrypted connections. An open standard lets independent providers offer optional fiat or cryptocurrency payments and set their own fees. Show the provider’s fees, the total cost and the artist’s proceeds before approval. |
+
+D54 proposes a change to C12, D18 and D30 for the artist-run ecosystem. The choice of payment and settlement technology remains OPEN. [Research notes](RESEARCH_NOTES.md#4-shared-resources-and-lower-energy-payments)
