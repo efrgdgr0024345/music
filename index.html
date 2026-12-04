@@ -239,10 +239,13 @@
   <dialog id="signup-intro" class="dialog signup-intro" aria-labelledby="signup-intro-title" aria-describedby="signup-intro-scenes">
     <h2 id="signup-intro-title" class="sr-only">Welcome to Bandwidth</h2>
     <div id="signup-intro-scenes" class="signup-intro-scenes" aria-live="polite" aria-atomic="true">
-      <figure class="signup-quote" data-intro-scene="6240" hidden>
-        <blockquote><p>“If art is to nourish the roots of our culture, society must set the artist free to follow his vision wherever it takes him.”</p></blockquote>
-        <figcaption>John F. Kennedy</figcaption>
-      </figure>
+      <div class="signup-quote" data-intro-scene="6240" hidden>
+        <figure>
+          <blockquote><p>“If art is to nourish the roots of our culture, society must set the artist free to follow his vision wherever it takes him.”</p></blockquote>
+          <figcaption>John F. Kennedy</figcaption>
+        </figure>
+        <button class="button button-outline signup-bypass" type="button" data-action="bypass-signup" aria-description="Complete the signup preview for testing.">Bypass</button>
+      </div>
       <div class="signup-brand" data-intro-scene="3600" hidden>
         <p class="signup-motto">Free the artist. <em>Free the world.</em></p>
         <p class="wordmark signup-wordmark"><span class="mark" aria-hidden="true"><span class="sr-only">ılIıı</span><span class="mark-meter"><i></i><i></i><i></i><i></i><i></i></span></span> Bandwidth</p>
@@ -306,10 +309,6 @@
       </div>
       <h2 id="signup-final-title">Sign up</h2>
       <form id="signup-form" method="dialog" autocomplete="off">
-        <div class="actions signup-final-bypass">
-          <button class="button button-outline" type="button" data-action="bypass-signup">Bypass</button>
-          <small class="muted">Skip to the end for testing.</small>
-        </div>
         <div class="signup-methods" role="group" aria-label="Choose one or more signup options">
           <label class="signup-method">
             <span>Email</span>
@@ -364,11 +363,8 @@
   <dialog id="appearance" class="dialog dialog-wide" aria-labelledby="appearance-title">
     <div class="dialog-heading"><h2 id="appearance-title">Make Bandwidth yours.</h2><button type="button" class="icon-button close-dialog" data-action="close" aria-label="Close appearance">×</button></div>
     <p class="muted">Simulated signup. Choose the colours for your listening space.</p>
-    <div class="actions dialog-actions signup-bypass">
-      <button class="button button-light" type="button" data-action="bypass-signup">Bypass</button>
-      <small class="muted">Skip to the end for testing.</small>
-    </div>
     <div id="palette-options" class="palette-options" role="group" aria-label="Personal colour palettes"></div>
+    <p class="sr-only" role="status" data-palette-status></p>
     <div id="theme-preview" class="theme-preview" data-personalised="true" data-theme="original">
       <span class="wordmark"><span class="mark" aria-hidden="true"><span class="sr-only">ılIıı</span><span class="mark-meter"><i></i><i></i><i></i><i></i><i></i></span></span> Bandwidth</span>
       <h3>Your world of music.</h3>
@@ -381,16 +377,17 @@
   </dialog>
 
   <dialog id="personal-settings" class="dialog listening-dialog personal-settings" aria-labelledby="personal-settings-title">
+    <div class="settings-masthead">
+      <div class="dialog-heading"><h2 id="personal-settings-title">Settings</h2><button class="icon-button close-dialog" type="button" data-action="close" aria-label="Close settings">×</button></div>
+      <nav class="settings-nav" aria-label="Settings sections">
+        <button class="chip" type="button" data-settings-page="appearance" aria-controls="settings-appearance" aria-pressed="true">Appearance</button>
+        <button class="chip" type="button" data-settings-page="listening" aria-controls="settings-listening" aria-pressed="false">Listening</button>
+        <button class="chip" type="button" data-settings-page="discovery" aria-controls="settings-discovery" aria-pressed="false">Discovery</button>
+        <button class="chip" type="button" data-settings-page="profile" aria-controls="settings-profile" aria-pressed="false">Profile</button>
+      </nav>
+    </div>
+    <p class="sr-only" role="status" data-palette-status></p>
     <div class="listening-content">
-      <div class="settings-masthead">
-        <div class="dialog-heading"><h2 id="personal-settings-title">Settings</h2><button class="icon-button close-dialog" type="button" data-action="close" aria-label="Close settings">×</button></div>
-        <nav class="settings-nav" aria-label="Settings sections">
-          <button class="chip" type="button" data-settings-page="appearance" aria-controls="settings-appearance" aria-pressed="true">Appearance</button>
-          <button class="chip" type="button" data-settings-page="listening" aria-controls="settings-listening" aria-pressed="false">Listening</button>
-          <button class="chip" type="button" data-settings-page="discovery" aria-controls="settings-discovery" aria-pressed="false">Discovery</button>
-          <button class="chip" type="button" data-settings-page="profile" aria-controls="settings-profile" aria-pressed="false">Profile</button>
-        </nav>
-      </div>
       <div id="settings-appearance" data-settings-panel="appearance">
         <section class="settings-section" aria-labelledby="settings-colour-title">
           <h3 id="settings-colour-title">Your colours</h3>

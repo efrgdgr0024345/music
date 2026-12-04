@@ -16,7 +16,7 @@
     "artists/soft/index.html": "7a90e54a84b196076bb19b37798291d17501839d828c6e105ee129ccc0e1e541",
     "artists/soft/manifest.json": "9edafa85f148342549de9ed895da4eab1e1c091518e5ec793b7b9fa13abf451a",
     "artists/soft/track.mp3": "dd1cf890ee8d60414f3846e805e68369e7e10b5d5208530b29a2a40e7e5f7082",
-    "assets/app.js": "44a353be7e627b18a748dac6c496c98e7bfff684fef27b8ff53559507696cda5",
+    "assets/app.js": "2c79ba426673eb69f7a39af8f325664919689196c6b5efbfd7bb81dacf50aca8",
     "assets/catalogue.js": "369bd53da28db1e7c7912c95ad0957064c9564289b75241b67dd29476153d403",
     "assets/choices.css": "ae60181fd45a20002ac7e89d11d03fe4f33baf73528a5d540fb07e990919d581",
     "assets/credits.txt": "3225093e257be969d4c00f1a137e910993298eac54cecbc875ac3521a069c572",
@@ -31,9 +31,9 @@
     "assets/settings-workspace.js": "220500f1b076d1afb5338b1628205c9e0bb6679f56e27cbcfb7a48a7f8d7a3fc",
     "assets/signup-form.js": "1f1fad3e6d1f33c68fe983975d726516976c42f0b5793b30a0264e1cf5a97ad1",
     "assets/signup-intro.js": "e3418b02208387108855d18b3cede54730a3d78e6c731c263ce0aff27a2dbc7f",
-    "assets/site.css": "423494972c277395d11a7edefee7c4d5160b3d9731094581b00a003b08716d71",
+    "assets/site.css": "b7e1040ada0c2d604e260063248b9395791f8e7993d4d5a9c908c83a9a809c6d",
     "assets/studio.webp": "19ed7a8c8a410af622b00049be621c984919d3b4241811048dfc61d549754521",
-    "index.html": "82bef9801536cffecc8b8b7b4322e1d49f385e9969bfadafeb74cf2b1603eecb",
+    "index.html": "9b3553c8c99ef1f5b484c6992c43d8421f0ccbd09458153703e8528c3042a5fd",
     "why-choice-matters.html": "7abd5b993f98459a4a21851881f6d53580a416c4e4ac3405838a46e3b7e503d4"
   }
 }

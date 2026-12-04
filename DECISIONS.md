@@ -90,6 +90,7 @@ The software licence, financial arrangements and identity implementation still r
 | D43 | CONFIRMED | Type “Your data.......”, then flash the caret three times before “Never Bought Borrowed Or Sold”. Give “Never” a quick, large pop and let “Sold” slowly brighten and end slightly larger. |
 | D44 | CONFIRMED | Add post-signup Settings, click-to-apply custom colours, profile pictures and avatars, and a demo shop for artist-made avatar listings and simulated purchases. |
 | D45 | CONFIRMED | Add a temporary signup bypass for testing. Expand Settings with the signup palettes and top-corner wash, per-text styling and CSS download, sample backgrounds, listening preferences and an interactive discovery explanation. |
+| D46 | CONFIRMED | Put the temporary Bypass in the Kennedy quote scene. Keep the appearance controls open above the colour wave, and give Settings a wider frosted-glass panel. |
 
 ## Change template
 Date / proposed by / decision ID / status / context / alternatives / consequences / affected constitution clauses / approval evidence / rollback. Never mark a proposal as founder-approved without explicit evidence.

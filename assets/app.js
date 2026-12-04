@@ -24,6 +24,7 @@ const storagePrefix = "bandwidth.demo.v1.";
 let toastTimer;
 let choiceTimer;
 let appearanceRun = 0;
+let appearanceTransition;
 let queryGenre = "";
 let activeTrack = tracks[0];
 let queue = tracks.slice(0, 2).map((track) => track.id);
@@ -360,11 +361,24 @@ function selectAppearance(theme, dialog) {
   const selected = root.style.getPropertyValue("--custom-colour") || root.dataset.theme;
   const signup = dialog.hasAttribute("data-signup");
   const run = ++appearanceRun;
+  appearanceTransition?.skipTransition();
+  appearanceTransition = undefined;
+  root.classList.remove("palette-transition");
   let introStarted = false;
   const paint = () => {
     if (run !== appearanceRun) return;
     applyTheme(theme);
     setPreference("appearance", theme);
+    if (!signup) {
+      let paletteName = "Custom colour";
+      for (const button of dialog.querySelectorAll(".palette-button")) {
+        const active = button.dataset.theme === theme;
+        button.setAttribute("aria-pressed", String(active));
+        if (active) paletteName = button.textContent + " palette";
+      }
+      if (dialog.id === "appearance") get("theme-preview").dataset.theme = root.dataset.theme;
+      dialog.querySelector("[data-palette-status]").textContent = paletteName + " applied.";
+    }
   };
   const showIntro = () => {
     if (introStarted || document.querySelector("dialog[open]")) return;
@@ -383,22 +397,25 @@ function selectAppearance(theme, dialog) {
   };
   const finish = () => {
     if (run !== appearanceRun) return;
+    appearanceTransition = undefined;
     root.classList.remove("palette-transition", "palette-fallback");
     if (signup) showIntro();
-    else notify("Your Bandwidth, in your colours.");
   };
 
-  dialog.close();
+  if (signup) dialog.close();
   if (reducedMotion || theme === selected) {
     paint();
     finish();
     return;
   }
 
-  if (document.startViewTransition && CSS.registerProperty
+  // Keep open dialogs in the live top layer above the page wave.
+  if (signup && document.startViewTransition && CSS.registerProperty
       && CSS.supports("mask-image", "radial-gradient(black, transparent)")) {
+    root.classList.remove("palette-fallback");
     root.classList.add("palette-transition");
     const transition = document.startViewTransition(paint);
+    appearanceTransition = transition;
     transition.ready.then(() => {
       cueIntro(document.getAnimations().find((item) => item.animationName === "spread-palette"));
     }, () => {});
@@ -410,9 +427,11 @@ function selectAppearance(theme, dialog) {
   root.classList.add("palette-fallback");
   const wave = document.querySelector(".palette-wave");
   const animation = wave.getAnimations().find((item) => item.animationName === "palette-fallback");
-  cueIntro(animation);
-  if (animation) animation.finished.then(finish, finish);
-  else finish();
+  if (animation) {
+    animation.currentTime = 0;
+    cueIntro(animation);
+    animation.finished.then(finish, finish);
+  } else finish();
 }
 
 function openDialog(id, { signup = false, fromIntro = false } = {}) {
@@ -516,10 +535,7 @@ function resetTrackListFocus(list, track, action) {
 const actions = {
   join: () => openDialog("appearance", { signup: true }),
   "bypass-signup": (button) => {
-    if (!document.documentElement.dataset.personalised) {
-      applyTheme("original");
-      setPreference("appearance", "original");
-    }
+    appearanceTransition?.skipTransition();
     button.closest("dialog").close();
     finishSignup();
   },
